@@ -25,3 +25,11 @@ pub fn short(value: &str, max: usize) -> String {
     out
 }
 
+pub fn join_non_empty(parts: &[&str], sep: &str) -> String {
+    parts
+        .iter()
+        .filter(|part| !part.is_empty())
+        .cloned()
+        .collect::<Vec<_>>()
+        .join(sep)
+}
