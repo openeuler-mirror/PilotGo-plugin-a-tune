@@ -10,3 +10,15 @@ pub struct Tasks {
     #[serde(default)]
     pub tune_id: i32,
     #[serde(default)]
+    pub task_name: String,
+    #[serde(default)]
+    pub description: String,
+    #[serde(default)]
+    pub task_status: String,
+    #[serde(default)]
+    pub create_time: String,
+    #[serde(default)]
+    pub update_time: String,
+    #[serde(default)]
+    pub tune: Tunes,
+    #[serde(default)]
