@@ -18,3 +18,12 @@ pub struct Tunes {
     #[serde(rename = "workDir", default)]
     pub work_directory: String,
     #[serde(default)]
+    pub prepare: String,
+    #[serde(default)]
+    pub tune: String,
+    #[serde(default)]
+    pub restore: String,
+    #[serde(rename = "note", default)]
+    pub notes: String,
+}
+
