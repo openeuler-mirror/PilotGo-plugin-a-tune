@@ -37,3 +37,16 @@ pub fn default_config() -> ViteConfig {
         proxy: ProxyRule {
             prefix: "/plugin/atune".to_string(),
             target: "http://localhost:8099".to_string(),
+            change_origin: true,
+        },
+        build: BuildOptions {
+            out_dir: "dist".to_string(),
+            assets_dir: "static/".to_string(),
+            sourcemap: false,
+            chunk_size_warning_limit: 1500,
+        },
+    }
+}
+
+pub fn rewrite_path(path: &str) -> String {
+    path.replacen("/plugin/atune", "", 1)
