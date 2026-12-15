@@ -14,3 +14,18 @@ use crate::commands::COMMAND_TYPE_TUNE;
 
 static RE_STEP: Lazy<Regex> = Lazy::new(|| Regex::new(r"\((\d+)/\d+\)").unwrap());
 static RE_PARAMS: Lazy<Regex> =
+    Lazy::new(|| Regex::new(r"The \d+th recommand parameters is: (.+)").unwrap());
+static RE_EVALUATION: Lazy<Regex> =
+    Lazy::new(|| Regex::new(r"evaluation value: ([^\n]+)").unwrap());
+static RE_PAIR: Lazy<Regex> = Lazy::new(|| Regex::new(r"\(([^)]+)\)\(([^)]+)\)").unwrap());
+static RE_FINAL_OPT: Lazy<Regex> =
+    Lazy::new(|| Regex::new(r"The final optimization result is: ([^\n]+)").unwrap());
+static RE_FINAL_EVAL: Lazy<Regex> =
+    Lazy::new(|| Regex::new(r"The final evaluation value is: (.+)").unwrap());
+static RE_BASELINE: Lazy<Regex> =
+    Lazy::new(|| Regex::new(r"Baseline Performance is: \(([^)]+)\)").unwrap());
+static RE_KEY_VALUE: Lazy<Regex> = Lazy::new(|| Regex::new(r"(\w+)=([\w.]+)").unwrap());
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct ParsedTuning {
+    pub iterations: Vec<TuningIterResult>,
