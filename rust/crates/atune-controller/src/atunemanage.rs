@@ -9,3 +9,14 @@ use atune_service::commands::{
 };
 
 use crate::response::{fail, param_error, success_empty, ApiJson};
+
+pub async fn atune_client_install(Json(form): Json<InstallForm>) -> ApiJson {
+    if form.uuids.is_empty() {
+        return param_error();
+    }
+    handle_batch(form.uuids, COMMAND_INSTALL_CMD, COMMAND_INSTALL_TYPE).await
+}
+
+pub async fn atune_client_remove(Json(form): Json<InstallForm>) -> ApiJson {
+    if form.uuids.is_empty() {
+        return param_error();
