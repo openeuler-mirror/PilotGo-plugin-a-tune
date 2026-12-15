@@ -8,3 +8,13 @@ pub const COMMAND_TYPE_RESTORE: &str = "环境恢复";
 pub const IS_SUCCESS_WAITING: &str = "waiting";
 pub const IS_SUCCESS_RUNNING: &str = "running";
 pub const IS_SUCCESS_FAIL: &str = "fail";
+pub const IS_SUCCESS_SUCCESS: &str = "success";
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum CommandType {
+    Prepare,
+    Tune,
+    Restore,
+}
+
