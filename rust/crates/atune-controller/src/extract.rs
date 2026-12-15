@@ -22,3 +22,15 @@ impl SearchQuery {
     pub fn keyword(&self) -> &str {
         self.search.as_str()
     }
+}
+
+pub fn pagination(page: usize, page_size: usize) -> PaginationQ {
+    PaginationQ::new(page, page_size)
+}
+
+pub fn required_task_id(value: &str) -> AtuneResult<&str> {
+    if value.trim().is_empty() {
+        Err(AtuneError::invalid("taskId 不能为空"))
+    } else {
+        Ok(value)
+    }
