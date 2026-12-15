@@ -104,3 +104,18 @@ pub fn delete_tune(tune_id: i32) -> AtuneResult<()> {
 }
 
 pub fn search_tune(search: &str, query: &PaginationQ) -> AtuneResult<(Vec<Tunes>, i64)> {
+    let (tunes, total) = with_db(|db| {
+        let matched = db
+            .tunes
+            .iter()
+            .filter(|tune| {
+                helpers::hits_any(
+                    &[tune.tune_name.as_str(), tune.description.as_str(), tune.custom_name.as_str()],
+                    search,
+                )
+            })
+            .cloned()
+            .collect::<Vec<_>>();
+        let total = matched.len() as i64;
+        (helpers::paginate(&matched, query), total)
+    });
