@@ -11,3 +11,16 @@ pub struct TableProps {
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct TablePage {
+    pub total: i64,
+    pub current_page: usize,
+    pub page_size: usize,
+    pub small: bool,
+    pub background: bool,
+}
+
+impl Default for TablePage {
+    fn default() -> Self {
+        Self { total: 0, current_page: 1, page_size: 10, small: true, background: true }
+    }
+}
+
