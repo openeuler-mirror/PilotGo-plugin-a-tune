@@ -31,3 +31,14 @@ pub async fn wait_for_shutdown() -> AtuneResult<ShutdownSignal> {
     let mut quit = signal(SignalKind::quit())
         .map_err(|err| AtuneError::remote(format!("监听 SIGQUIT 失败: {}", err)))?;
 
+    tokio::select! {
+        _ = interrupt.recv() => Ok(ShutdownSignal::Interrupt),
+        _ = terminate.recv() => Ok(ShutdownSignal::Terminate),
+        _ = quit.recv() => Ok(ShutdownSignal::Quit),
+    }
+}
+
+/// 描述某个信号的处理结果。
+pub fn describe(signal: ShutdownSignal) -> String {
+    format!("signal interrupted: {}", signal.name())
+}
