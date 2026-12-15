@@ -122,3 +122,18 @@ impl PluginClient {
     pub fn on_get_tags(&self, callback: Arc<TagCallback>) {
         let mut guard = self.tag_callback.write().unwrap_or_else(|e| e.into_inner());
         *guard = Some(callback);
+    }
+
+    pub fn get_tags(&self, uuids: Vec<String>) -> Vec<Tag> {
+        let guard = self.tag_callback.read().unwrap_or_else(|e| e.into_inner());
+        match guard.as_ref() {
+            Some(callback) => callback(uuids),
+            None => uuids.iter().map(|uuid| Tag::error(uuid)).collect(),
+        }
+    }
+
+    pub fn upload_path(dir: &str, filename: &str) -> PathBuf {
+        Path::new(dir).join(filename)
+    }
+}
+
