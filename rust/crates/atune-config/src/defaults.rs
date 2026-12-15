@@ -47,3 +47,15 @@ impl Default for LogOpts {
             max_backups: 5,
             max_age: 30,
             compress: true,
+            stdout: true,
+        }
+    }
+}
+
+pub fn server_config() -> ServerConfig {
+    ServerConfig::default()
+}
+
+pub fn mysql_database() -> String {
+    MysqlDbInfo::default().database
+}
