@@ -100,3 +100,17 @@ pub struct ResultData {
     pub ok: bool,
     #[serde(default)]
     pub page: usize,
+    #[serde(default)]
+    pub size: usize,
+    #[serde(default)]
+    pub total: i64,
+}
+
+impl ResultData {
+    pub fn is_ok(&self) -> bool {
+        self.base.code == 200
+    }
+}
+
+pub type TaskArray = Vec<Task>;
+pub type AtuneArray = Vec<Atune>;
