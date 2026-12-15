@@ -20,3 +20,14 @@ pub fn init() -> AtuneResult<()> {
 
 pub fn init_from_str(content: &str) -> AtuneResult<()> {
     let cfg: ServerConfig = serde_yaml::from_str(content)
+        .map_err(|err| AtuneError::config(format!("yaml 解析失败: {}", err)))?;
+    set_config(cfg);
+    Ok(())
+}
+
+pub fn read_config(path: &str) -> AtuneResult<ServerConfig> {
+    let content = fs::read_to_string(path)
+        .map_err(|err| AtuneError::config(format!("打开 {} 失败: {}", path, err)))?;
+    let cfg: ServerConfig = serde_yaml::from_str(&content)
+        .map_err(|err| AtuneError::config(format!("yaml 解析失败: {}", err)))?;
+    Ok(crate::env::apply_env(cfg))
