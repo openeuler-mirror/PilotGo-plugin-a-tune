@@ -43,3 +43,18 @@ pub async fn run_task(
     Ok(())
 }
 
+async fn run_machine(task_id: i32, uuid: &str, command: &TaskCommand) {
+    let prepare = run_command_and_process_result(task_id, uuid, &command.prepare_command, COMMAND_TYPE_PREPARE).await;
+    match prepare {
+        Ok(status) if status != IS_SUCCESS_FAIL => {
+            let _ = update_result_status(task_id, uuid, COMMAND_TYPE_PREPARE, IS_SUCCESS_SUCCESS);
+        }
+        _ => {
+            let _ = update_result_status_for_prepare(task_id, uuid, COMMAND_TYPE_PREPARE, IS_SUCCESS_FAIL);
+            return;
+        }
+    }
+    let tune = run_command_and_process_result(task_id, uuid, &command.tune_command, COMMAND_TYPE_TUNE).await;
+    match tune {
+        Ok(status) if status != IS_SUCCESS_FAIL => {
+            let _ = update_result_status(task_id, uuid, COMMAND_TYPE_TUNE, IS_SUCCESS_SUCCESS);
