@@ -18,3 +18,13 @@ pub struct RunResult {
     #[serde(default)]
     pub retcode: i32,
     #[serde(default)]
+    pub stdout: String,
+    #[serde(default)]
+    pub is_success: String,
+}
+
+impl RunResult {
+    pub fn waiting(task_id: i32, uuid: &str, command_type: &str) -> Self {
+        Self {
+            task_id,
+            machine_uuid: uuid.to_string(),
