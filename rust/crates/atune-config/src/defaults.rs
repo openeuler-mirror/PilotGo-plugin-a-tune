@@ -23,3 +23,15 @@ impl Default for MysqlDbInfo {
             database: "atune".to_string(),
         }
     }
+}
+
+impl Default for Etcd {
+    fn default() -> Self {
+        Self {
+            endpoints: vec!["127.0.0.1:2379".to_string()],
+            service_name: "atune".to_string(),
+            version: "v1".to_string(),
+            menu_name: "A-Tune".to_string(),
+            icon: "atune".to_string(),
+            dial_timeout: 5,
+        }
