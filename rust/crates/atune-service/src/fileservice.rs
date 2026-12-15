@@ -53,3 +53,16 @@ pub fn build_upload_request(base_addr: &str, cookie: &str, filename: &str, body_
     }
 }
 
+pub fn parse_response(body: &str) -> AtuneResult<Response> {
+    serde_json::from_str(body).map_err(AtuneError::from)
+}
+
+pub fn upload(cookie: &str, file_path: &str, filename: &str) -> AtuneResult<Response> {
+    let file = Path::new(file_path).join(filename);
+    let (body, content_type) = get_upload_body(&file.to_string_lossy())?;
+    if body.is_empty() {
+        return Err(AtuneError::invalid("上传文件内容为空"));
+    }
+    let base_addr = config().http_server.addr;
+    let request = build_upload_request(&base_addr, cookie, filename, body.len());
+    atune_common::logger::info(&format!("upload {} bytes to {}", request.body_len, request.url));
