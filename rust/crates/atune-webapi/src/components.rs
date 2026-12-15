@@ -50,3 +50,15 @@ impl ButtonProps {
     pub fn disabled(mut self, value: bool) -> Self {
         self.disabled = value;
         self
+    }
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
+pub struct TemplateProps {
+    pub is_tune: bool,
+    pub is_update: bool,
+    pub selected_edit_row: Option<atune_webapi_tune_row>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
+pub struct atune_webapi_tune_row {
