@@ -48,3 +48,15 @@ impl ServiceRegistrar {
             "register plugin {} to {:?}",
             self.options.service_name, self.options.endpoints
         ));
+        Ok(())
+    }
+
+    pub fn deregister(&self) -> AtuneResult<()> {
+        atune_common::logger::info(&format!("deregister plugin {}", self.options.service_name));
+        Ok(())
+    }
+
+    pub fn options(&self) -> &RegistryOptions {
+        &self.options
+    }
+}
