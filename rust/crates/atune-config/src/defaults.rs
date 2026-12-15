@@ -35,3 +35,15 @@ impl Default for Etcd {
             icon: "atune".to_string(),
             dial_timeout: 5,
         }
+    }
+}
+
+impl Default for LogOpts {
+    fn default() -> Self {
+        Self {
+            level: "info".to_string(),
+            path: "./logs".to_string(),
+            max_size: 10,
+            max_backups: 5,
+            max_age: 30,
+            compress: true,
