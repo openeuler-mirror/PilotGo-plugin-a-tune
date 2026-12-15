@@ -69,3 +69,17 @@ pub async fn delete_tune(Json(form): Json<DeleteIds>) -> ApiJson {
     }
 }
 
+pub async fn search_tune(Query(params): Query<SearchParams>) -> ApiJson {
+    let query = task_pagination(&params);
+    match tuneservice::search_tune(params.keyword(), &query) {
+        Ok((data, total)) => paginated(data, total, &query, "搜索成功"),
+        Err(err) => fail_error(&err),
+    }
+}
+
+pub async fn get_tune_machines() -> ApiJson {
+    match tuneservice::query_tune_machines() {
+        Ok(data) => success(data, "获取到可调优机器"),
+        Err(err) => fail_error(&err),
+    }
+}
