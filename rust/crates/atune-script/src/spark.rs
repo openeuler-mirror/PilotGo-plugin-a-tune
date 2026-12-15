@@ -54,3 +54,16 @@ pub fn set_driver_memory(memory: &str) -> String {
 /// 默认 spark 集群参数。
 pub struct SparkProfile {
     pub num_executors: u32,
+    pub executor_core: u32,
+    pub executor_memory: String,
+    pub driver_memory: String,
+    pub default_parallelism: u32,
+    pub sql_shuffle_partitions: u32,
+}
+
+impl Default for SparkProfile {
+    fn default() -> Self {
+        Self {
+            num_executors: 3,
+            executor_core: 3,
+            executor_memory: "4g".to_string(),
