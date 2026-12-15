@@ -24,3 +24,16 @@ pub const PREPARE_PLACEHOLDER: &str = "will be replaced after running prepare.sh
 /// 把 prepare 阶段生成的路径回填到脚本中。
 pub fn apply_prepare_replacements(script: &str, work_dir: &str) -> String {
     script.replace(PREPARE_PLACEHOLDER, work_dir)
+}
+
+/// mysql_sysbench 脚本使用的默认变量。
+pub fn sysbench_vars(tables: u32, table_size: u32) -> RenderVars {
+    let mut vars = RenderVars::new();
+    vars.insert("tables".to_string(), tables.to_string());
+    vars.insert("table_size".to_string(), table_size.to_string());
+    vars
+}
+
+/// 拼接 ssh 远程执行命令，处理密钥与无密钥两种情况。
+pub fn ssh_command(host: &str, key: Option<&str>, command: &str) -> String {
+    match key {
