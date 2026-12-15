@@ -31,3 +31,14 @@ pub fn install_tuning_conf(project: &str) -> String {
         "cp ./{}_server.yaml /etc/atuned/tuning/",
         project.replace('-', "_")
     )
+}
+
+/// 解压 enwik8 语料的命令，compress 与 compress_Except_example 共用。
+pub fn unzip_enwik8(path: &str) -> String {
+    format!("unzip {}/enwik8.zip", path)
+}
+
+/// 创建调优工作目录 /tmp/tune。
+pub fn ensure_tune_dir() -> String {
+    "mkdir -p /tmp/tune/".to_string()
+}
