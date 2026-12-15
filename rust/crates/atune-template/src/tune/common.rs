@@ -164,3 +164,18 @@ impl Default for TuneGroup {
             key_parameters_select: KeyParametersSelectApp,
             key_parameters_select_variant: KeyParametersSelectVariantApp,
             mariadb: MariadbApp,
+            memcached: MemcachedApp,
+            memory: MemoryApp,
+            mysql_sysbench: MysqlSysbenchApp,
+            nginx: NginxApp,
+            open_gauss: OpenGaussApp,
+            redis: RedisApp,
+            spark: SparkApp,
+            tensorflow_train: TensorflowTrainApp,
+            tidb: TidbApp,
+            tomcat: TomcatApp,
+        }
+    }
+}
+
+pub static TUNE_GROUP_APP: Lazy<TuneGroup> = Lazy::new(TuneGroup::default);
