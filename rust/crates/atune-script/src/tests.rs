@@ -57,3 +57,14 @@ fn render_replaces_placeholders() {
 
 #[test]
 fn prepare_placeholder_is_replaced() {
+    let out = apply_prepare_replacements(PREPARE_PLACEHOLDER, "/opt/spark");
+    assert_eq!(out, "/opt/spark");
+}
+
+#[test]
+fn service_unit_matches_original() {
+    let unit = service_unit();
+    assert_eq!(unit.description, "PilotGo plugin a-tune");
+    assert_eq!(unit.restart, "always");
+    assert!(service_unit_text().contains("ExecStart="));
+}
