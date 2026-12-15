@@ -41,3 +41,17 @@ pub async fn query_tunes(Query(query): Query<PaginationQ>) -> ApiJson {
         Err(err) => fail_error(&err),
     }
 }
+
+pub async fn save_tune(Json(tune): Json<Tunes>) -> ApiJson {
+    if let Some(client) = global_client() {
+        let filename = format!("{}.tar.gz", tune.tune_name);
+        if let Err(err) = client.file_upload("./template/tar", &filename) {
+            return fail_error(&err);
+        }
+    }
+    match tuneservice::save_tune(tune) {
+        Ok(()) => success_empty("已保存调优对象模板"),
+        Err(err) => fail_error(&err),
+    }
+}
+
