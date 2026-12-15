@@ -9,3 +9,13 @@ pub enum ExtentionType {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+pub struct Extention {
+    #[serde(rename = "Type")]
+    pub ext_type: ExtentionType,
+    #[serde(rename = "Name")]
+    pub name: String,
+    #[serde(rename = "URL")]
+    pub url: String,
+    #[serde(rename = "Permission")]
+    pub permission: String,
+}
