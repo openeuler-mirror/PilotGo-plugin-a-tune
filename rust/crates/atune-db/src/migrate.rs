@@ -9,3 +9,14 @@ pub struct TableMigration {
     pub table: &'static str,
     pub columns: &'static [&'static str],
 }
+
+pub fn tables() -> Vec<TableMigration> {
+    vec![
+        TableMigration {
+            table: "tunes",
+            columns: &["id", "tune_name", "custom_name", "description", "create_time",
+                "update_time", "work_directory", "prepare", "tune", "restore", "notes"],
+        },
+        TableMigration {
+            table: "run_result",
+            columns: &["id", "task_id", "machine_uuid", "command_type", "start_time",
