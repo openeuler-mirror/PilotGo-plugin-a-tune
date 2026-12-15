@@ -24,3 +24,16 @@ pub struct ViteConfig {
     pub base: String,
     pub alias: String,
     pub proxy: ProxyRule,
+    pub build: BuildOptions,
+}
+
+pub fn default_config() -> ViteConfig {
+    ViteConfig {
+        port: 8080,
+        https: false,
+        cors: true,
+        base: "/plugin/atune/".to_string(),
+        alias: "@/src".to_string(),
+        proxy: ProxyRule {
+            prefix: "/plugin/atune".to_string(),
+            target: "http://localhost:8099".to_string(),
