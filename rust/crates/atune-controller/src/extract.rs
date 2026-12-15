@@ -10,3 +10,15 @@ pub struct SearchQuery {
     pub search: String,
     #[serde(default)]
     pub page: usize,
+    #[serde(rename = "pageSize", alias = "size", default)]
+    pub page_size: usize,
+}
+
+impl SearchQuery {
+    pub fn pagination(&self) -> PaginationQ {
+        PaginationQ::new(self.page, self.page_size)
+    }
+
+    pub fn keyword(&self) -> &str {
+        self.search.as_str()
+    }
