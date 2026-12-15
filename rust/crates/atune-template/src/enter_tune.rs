@@ -42,3 +42,17 @@ pub fn get_tune_info(tune_name: &str) -> Option<Value> {
         KAFKA => serde_json::to_value(group.kafka.info()).ok()?,
         KEY_PARAMETERS_SELECT => serde_json::to_value(group.key_parameters_select.info()).ok()?,
         KEY_PARAMETERS_SELECT_VARIANT => {
+            serde_json::to_value(group.key_parameters_select_variant.info()).ok()?
+        }
+        MARIADB => serde_json::to_value(group.mariadb.info()).ok()?,
+        MEMCACHED => serde_json::to_value(group.memcached.info()).ok()?,
+        MEMORY => serde_json::to_value(group.memory.info()).ok()?,
+        MYSQL_SYSBENCH => serde_json::to_value(group.mysql_sysbench.info()).ok()?,
+        NGINX => serde_json::to_value(group.nginx.info()).ok()?,
+        OPEN_GAUSS => serde_json::to_value(group.open_gauss.info()).ok()?,
+        REDIS => serde_json::to_value(group.redis.info()).ok()?,
+        SPARK => serde_json::to_value(group.spark.info()).ok()?,
+        TENSORFLOW_TRAIN => serde_json::to_value(group.tensorflow_train.info()).ok()?,
+        TIDB => serde_json::to_value(group.tidb.info()).ok()?,
+        TOMCAT => serde_json::to_value(group.tomcat.info()).ok()?,
+        _ => return None,
