@@ -7,3 +7,12 @@ use clap::Parser;
 pub struct Cli {
     /// 配置文件路径，默认读取当前目录下的 config.yml。
     #[arg(short = 'c', long = "config", default_value = "./config.yml")]
+    pub config: String,
+
+    /// 覆盖配置中的 HTTP 监听地址。
+    #[arg(short = 'a', long = "addr")]
+    pub addr: Option<String>,
+
+    /// 跳过 etcd 服务注册，便于本地调试。
+    #[arg(long = "no-etcd", default_value_t = false)]
+    pub no_etcd: bool,
