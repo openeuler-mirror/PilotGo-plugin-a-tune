@@ -30,3 +30,19 @@ pub struct PluginClient {
 impl PluginClient {
     pub fn new(service_name: impl Into<String>, registry: impl Into<String>) -> AtuneResult<Self> {
         Ok(Self {
+            service_name: service_name.into(),
+            registry_addr: registry.into(),
+            machines: Arc::new(RwLock::new(HashMap::new())),
+            tag_callback: Arc::new(RwLock::new(None)),
+            uploads: Arc::new(RwLock::new(Vec::new())),
+        })
+    }
+
+    pub fn service_name(&self) -> &str {
+        &self.service_name
+    }
+
+    pub fn registry_addr(&self) -> &str {
+        &self.registry_addr
+    }
+
