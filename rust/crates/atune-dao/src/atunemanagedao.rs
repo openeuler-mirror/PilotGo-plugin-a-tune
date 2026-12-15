@@ -25,3 +25,11 @@ pub fn add_atune_client_list(client: &AtuneClient) -> AtuneResult<()> {
 pub fn delete_atune_client_list(client: &AtuneClient) -> AtuneResult<()> {
     with_db(|db| {
         db.atune_clients.retain(|item| item.machine_uuid != client.machine_uuid);
+    });
+    Ok(())
+}
+
+pub fn list_clients() -> AtuneResult<Vec<AtuneClient>> {
+    let clients = with_db(|db| db.atune_clients.clone());
+    Ok(clients)
+}
