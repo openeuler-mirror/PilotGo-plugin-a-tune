@@ -63,3 +63,16 @@ pub fn mark_initialized() {
 
 pub fn reset() {
     with_db(|db| db.reset());
+}
+
+pub fn counts() -> Vec<(String, usize)> {
+    with_db(|db| {
+        vec![
+            ("tunes".to_string(), db.tunes.len()),
+            ("tasks".to_string(), db.tasks.len()),
+            ("run_results".to_string(), db.run_results.len()),
+            ("atune_clients".to_string(), db.atune_clients.len()),
+            ("tuning_results".to_string(), db.tuning_results.len()),
+        ]
+    })
+}
