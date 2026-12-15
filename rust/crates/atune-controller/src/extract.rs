@@ -34,3 +34,14 @@ pub fn required_task_id(value: &str) -> AtuneResult<&str> {
     } else {
         Ok(value)
     }
+}
+
+pub fn parse_id(value: &str, field: &str) -> AtuneResult<i32> {
+    value
+        .parse::<i32>()
+        .map_err(|_| AtuneError::invalid(format!("{} 不是合法的整数", field)))
+}
+
+pub fn task_pagination(query: &atune_model::query::SearchParams) -> PaginationQ {
+    PaginationQ::new(query.page, query.page_size)
+}
