@@ -73,3 +73,18 @@ async fn run_machine(task_id: i32, uuid: &str, command: &TaskCommand) {
             let _ = update_result_status(task_id, uuid, COMMAND_TYPE_RESTORE, IS_SUCCESS_FAIL);
             return;
         }
+    }
+    if let Err(err) = result_analysis(task_id, uuid) {
+        atune_common::logger::error(&format!("解析调优结果失败: {}", err));
+    }
+}
+
+pub async fn run_command_and_process_result(
+    task_id: i32,
+    uuid: &str,
+    command: &str,
+    command_type: &str,
+) -> AtuneResult<String> {
+    update_result_status_to_running(task_id, uuid, command_type)?;
+    let client = global_client().ok_or_else(|| AtuneError::remote("插件客户端尚未初始化"))?;
+    let results = client.run_command(&Batch::one(uuid), command).await?;
