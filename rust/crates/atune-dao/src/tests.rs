@@ -47,3 +47,15 @@ fn atune_client_lifecycle() {
     assert!(!atunemanagedao::is_exist("uuid-1").unwrap());
 }
 
+#[test]
+fn run_result_count_updates_task() {
+    seed_tune();
+    let task = Tasks { tune_id: 1, task_name: "t".to_string(), uuid_count: 1, ..Tasks::default() };
+    let task_id = taskdao::save_task(&task).unwrap();
+    let mut result = RunResult::waiting(task_id, "uuid-1", "环境恢复");
+    result.is_success = "success".to_string();
+    runresultdao::save_result(&result).unwrap();
+    runresultdao::update_task_result_count(task_id).unwrap();
+    let stored = taskdao::get_task(task_id).unwrap();
+    assert_eq!(stored.success_count, 1);
+}
