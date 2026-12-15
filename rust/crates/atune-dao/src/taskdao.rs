@@ -77,3 +77,16 @@ pub fn search_task(search: &str, query: &PaginationQ) -> AtuneResult<(Vec<Tasks>
             .cloned()
             .collect::<Vec<_>>();
         let total = matched.len() as i64;
+        let page = helpers::paginate(&matched, query);
+        (page.into_iter().map(|task| hydrate(db, task)).collect::<Vec<_>>(), total)
+    });
+    Ok((tasks, total))
+}
+
+pub fn get_task(task_id: i32) -> Option<Tasks> {
+    with_db(|db| db.tasks.iter().find(|task| task.id == task_id).cloned())
+}
+
+pub fn all_tasks() -> Vec<Tasks> {
+    with_db(|db| db.tasks.clone())
+}
