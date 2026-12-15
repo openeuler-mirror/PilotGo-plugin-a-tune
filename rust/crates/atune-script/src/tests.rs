@@ -34,3 +34,15 @@ fn benchmark_scripts_are_classified() {
 
 #[test]
 fn find_nginx_benchmark() {
+    let entry = find_script("nginx", "nginx_benchmark.sh").expect("nginx benchmark 必须存在");
+    assert_eq!(entry.kind, ScriptKind::Benchmark);
+    assert!(entry.command.contains("httpress"));
+}
+
+#[test]
+fn project_names_are_unique() {
+    let names = project_names();
+    let mut dedup = names.clone();
+    dedup.sort();
+    dedup.dedup();
+    assert_eq!(names.len(), dedup.len());
