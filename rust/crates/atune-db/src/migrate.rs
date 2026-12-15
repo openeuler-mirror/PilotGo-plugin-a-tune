@@ -41,3 +41,13 @@ pub fn tables() -> Vec<TableMigration> {
 
 pub fn run_all() -> AtuneResult<Vec<String>> {
     let statements = tables()
+        .into_iter()
+        .map(|migration| sql::create_table_sql(migration.table, migration.columns))
+        .collect::<Vec<_>>();
+    store::mark_initialized();
+    Ok(statements)
+}
+
+pub fn migrate_tunes() -> String {
+    sql::create_table_sql("tunes", tables()[0].columns)
+}
