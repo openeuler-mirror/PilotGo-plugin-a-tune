@@ -38,3 +38,16 @@ pub fn save_task(task: &Tasks) -> AtuneResult<i32> {
 pub fn update_task(task_id: i32, task: &Tasks) -> AtuneResult<()> {
     with_db(|db| {
         if let Some(row) = db.tasks.iter_mut().find(|row| row.id == task_id) {
+            if !task.task_status.is_empty() {
+                row.task_status = task.task_status.clone();
+            }
+            if !task.update_time.is_empty() {
+                row.update_time = task.update_time.clone();
+            }
+            if task.success_count != 0 {
+                row.success_count = task.success_count;
+            }
+            if !task.description.is_empty() {
+                row.description = task.description.clone();
+            }
+        }
