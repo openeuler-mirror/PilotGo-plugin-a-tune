@@ -85,3 +85,17 @@ impl ScriptEntry {
     pub fn is_benchmark(&self) -> bool {
         self.kind == ScriptKind::Benchmark
     }
+
+    /// 拼接可读的相对路径。
+    pub fn relative_path(&self) -> String {
+        format!("{}/{}", self.project, self.name)
+    }
+
+    /// 返回可直接执行的命令，附带解释器。
+    pub fn executable(&self) -> String {
+        if self.shebang.is_empty() {
+            format!("sh {}", self.path)
+        } else {
+            format!("{} {}", self.shebang, self.path)
+        }
+    }
