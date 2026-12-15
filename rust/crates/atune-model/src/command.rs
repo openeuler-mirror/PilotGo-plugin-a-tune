@@ -27,3 +27,12 @@ impl CommandType {
         }
     }
 
+    pub fn parse(value: &str) -> Option<Self> {
+        match value {
+            COMMAND_TYPE_PREPARE => Some(Self::Prepare),
+            COMMAND_TYPE_TUNE => Some(Self::Tune),
+            COMMAND_TYPE_RESTORE => Some(Self::Restore),
+            _ => None,
+        }
+    }
+}
