@@ -55,3 +55,17 @@ pub async fn save_tune(Json(tune): Json<Tunes>) -> ApiJson {
     }
 }
 
+pub async fn update_tune(Json(tune): Json<Tunes>) -> ApiJson {
+    match tuneservice::update_tune(tune) {
+        Ok(()) => success_empty("已更新调优对象模板"),
+        Err(err) => fail_error(&err),
+    }
+}
+
+pub async fn delete_tune(Json(form): Json<DeleteIds>) -> ApiJson {
+    match tuneservice::delete_tune(&form.ids) {
+        Ok(()) => success_empty("已删除调优对象模板"),
+        Err(err) => fail_error(&err),
+    }
+}
+
