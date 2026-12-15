@@ -12,3 +12,17 @@ pub fn save_result(result: &RunResult) -> AtuneResult<()> {
         }
         db.run_results.push(row);
     });
+    Ok(())
+}
+
+pub fn update_task_result_count(task_id: i32) -> AtuneResult<()> {
+    with_db(|db| {
+        let success_count = db
+            .run_results
+            .iter()
+            .filter(|row| {
+                row.task_id == task_id
+                    && row.command_type == "restore"
+                    && row.is_success == "success"
+            })
+            .count() as i32;
