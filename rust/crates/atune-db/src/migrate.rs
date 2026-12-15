@@ -31,3 +31,13 @@ pub fn tables() -> Vec<TableMigration> {
             table: "atune_client",
             columns: &["id", "machine_uuid"],
         },
+        TableMigration {
+            table: "tuning_results",
+            columns: &["id", "task_id", "machine_uuid", "tuning_result",
+                "final_optimization_result", "final_evaluation_value", "baseline_performance"],
+        },
+    ]
+}
+
+pub fn run_all() -> AtuneResult<Vec<String>> {
+    let statements = tables()
