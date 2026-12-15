@@ -23,3 +23,15 @@ pub enum AtuneError {
 pub type AtuneResult<T> = Result<T, AtuneError>;
 
 impl AtuneError {
+    pub fn config(msg: impl Into<String>) -> Self {
+        Self::Config(msg.into())
+    }
+
+    pub fn database(msg: impl Into<String>) -> Self {
+        Self::Database(msg.into())
+    }
+
+    pub fn not_found(msg: impl Into<String>) -> Self {
+        Self::NotFound(msg.into())
+    }
+
