@@ -68,3 +68,17 @@ pub fn search_tune(data: Value) -> RequestSpec {
     RequestSpec::get("/plugin/atune/search_tune", Some(data))
 }
 
+/// 编辑模板更新
+pub fn update_tune(data: Value) -> RequestSpec {
+    RequestSpec::post("/plugin/atune/update_tune", Some(data))
+}
+
+pub fn endpoint_paths() -> Vec<&'static str> {
+    vec![
+        "/plugin/atune/tasks",
+        "/plugin/atune/task_search",
+        "/plugin/atune/tune_machine",
+        "/plugin/atune/task_new",
+        "/plugin/atune/task_run",
+        "/plugin/atune/task_delete",
+        "/plugin/atune/all",
