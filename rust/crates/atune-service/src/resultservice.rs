@@ -78,3 +78,16 @@ pub fn update_result_status(task_id: i32, uuid: &str, command_type: &str, status
         runresultdao::update_task_result_count(task_id)?;
     }
     Ok(())
+}
+
+pub fn search_result_by_task_id(task_id: &str) -> AtuneResult<Vec<Results>> {
+    let uuids = runresultdao::get_result_uuid_by_task_id(task_id)?;
+    if uuids.is_empty() {
+        return Ok(Vec::new());
+    }
+    let client = global_client();
+    let mut results = Vec::new();
+    for uuid in uuids {
+        let machine = match &client {
+            Some(client) => client.machine_info_by_uuid(&uuid)?,
+            None => atune_plugin::MachineNode::unknown(&uuid),
