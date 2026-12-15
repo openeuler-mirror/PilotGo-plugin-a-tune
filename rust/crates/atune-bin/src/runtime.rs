@@ -40,3 +40,17 @@ pub async fn run(cli: Cli) -> AtuneResult<()> {
 async fn serve(
     http: atune_config::server::HttpServer,
     registrar: Option<&atune_plugin::registry::ServiceRegistrar>,
+) -> AtuneResult<()> {
+    let server = atune_router::http_server_init(&http);
+    tokio::pin!(server);
+
+    tokio::select! {
+        result = &mut server => {
+            if let Err(err) = result {
+                logger::error(&format!("http server init failed: {}", err));
+                return Err(AtuneError::remote(err.to_string()));
+            }
+        }
+        signal = wait_for_shutdown() => {
+            let signal = signal?;
+            shutdown::shutdown(registrar, signal);
