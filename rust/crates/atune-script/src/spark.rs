@@ -67,3 +67,16 @@ impl Default for SparkProfile {
             num_executors: 3,
             executor_core: 3,
             executor_memory: "4g".to_string(),
+            driver_memory: "2g".to_string(),
+            default_parallelism: 50,
+            sql_shuffle_partitions: 30,
+        }
+    }
+}
+
+fn command_for(project: &str, name: &str, fallback: &str) -> String {
+    match find_script(project, name) {
+        Some(entry) => entry.executable(),
+        None => fallback.to_string(),
+    }
+}
