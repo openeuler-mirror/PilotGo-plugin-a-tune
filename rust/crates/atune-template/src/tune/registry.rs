@@ -42,3 +42,14 @@ pub fn find_entry(name: &str) -> Option<TuneEntry> {
     tune_entries().into_iter().find(|entry| entry.name == name)
 }
 
+pub fn note_tunes() -> Vec<&'static str> {
+    tune_entries()
+        .into_iter()
+        .filter(|entry| entry.has_note)
+        .map(|entry| entry.name)
+        .collect()
+}
+
+pub fn count() -> usize {
+    tune_entries().len()
+}
