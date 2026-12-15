@@ -7,3 +7,12 @@ pub struct MachineNode {
     pub uuid: String,
     #[serde(default)]
     pub ip: String,
+    #[serde(rename = "cpuArch", default)]
+    pub cpu_arch: String,
+    #[serde(default)]
+    pub os: String,
+    #[serde(default)]
+    pub hostname: String,
+}
+
+impl MachineNode {
