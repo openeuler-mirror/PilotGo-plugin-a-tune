@@ -22,3 +22,15 @@ impl<T> ApiResponse<T> {
             data: Some(data),
             msg: msg.into(),
             ok: true,
+            page: 1,
+            size: 0,
+            total: 0,
+        }
+    }
+
+    pub fn fail(msg: impl Into<String>) -> Self {
+        Self {
+            code: 500,
+            data: None,
+            msg: msg.into(),
+            ok: false,
