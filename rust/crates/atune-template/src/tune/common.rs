@@ -149,3 +149,18 @@ pub struct TuneGroup {
     pub tomcat: TomcatApp,
 }
 
+impl Default for TuneGroup {
+    fn default() -> Self {
+        Self {
+            compress: CompressApp,
+            compress_except: CompressExceptApp,
+            ffmpeg: FfmpegApp,
+            fio: FioApp,
+            gcc_compile: GccComplieApp,
+            go_gc: GoGcApp,
+            graphicsmagick: GraphicsmagickApp,
+            iozone: IozoneApp,
+            kafka: KafkaApp,
+            key_parameters_select: KeyParametersSelectApp,
+            key_parameters_select_variant: KeyParametersSelectVariantApp,
+            mariadb: MariadbApp,
