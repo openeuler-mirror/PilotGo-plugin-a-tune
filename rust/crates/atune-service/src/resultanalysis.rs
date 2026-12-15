@@ -59,3 +59,18 @@ pub fn parse_tuning_log(log: &str) -> ParsedTuning {
                     );
                     parsed.iterations.push(current.clone());
                 }
+            }
+        } else if line.contains("The final optimization result") {
+            if let Some(caps) = RE_FINAL_OPT.captures(line) {
+                let input = caps.get(1).map(|m| m.as_str()).unwrap_or_default();
+                parsed.final_optimization = to_value(extract_key_value(input));
+            }
+        } else if line.contains("The final evaluation value") {
+            if let Some(caps) = RE_FINAL_EVAL.captures(line) {
+                let input = caps.get(1).map(|m| m.as_str()).unwrap_or_default();
+                parsed.final_evaluation = to_value(extract_key_value(input));
+            }
+        } else if line.contains("Baseline Performance is:") {
+            if let Some(caps) = RE_BASELINE.captures(line) {
+                let input = caps.get(1).map(|m| m.as_str()).unwrap_or_default();
+                parsed.baseline = to_value(extract_key_value(input));
