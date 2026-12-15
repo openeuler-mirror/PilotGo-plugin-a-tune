@@ -43,3 +43,18 @@ pub struct Task {
     #[serde(default)]
     pub task_status: String,
     #[serde(default)]
+    pub create_time: String,
+    #[serde(default)]
+    pub update_time: String,
+    #[serde(default)]
+    pub results: Vec<Value>,
+    #[serde(default)]
+    pub tune_id: i32,
+    #[serde(default)]
+    pub tune: Atune,
+    #[serde(default)]
+    pub machine_uuids: Vec<String>,
+    #[serde(default)]
+    pub description: String,
+}
+
