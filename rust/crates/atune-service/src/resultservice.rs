@@ -65,3 +65,16 @@ pub fn update_result_status_for_tune(task_id: i32, uuid: &str, command_type: &st
     runresultdao::update_result(task_id, uuid, COMMAND_TYPE_RESTORE, &row)
         .map_err(|err| AtuneError::database(format!("更新执行任务状态失败: {}", err)))
 }
+
+pub fn update_result_status(task_id: i32, uuid: &str, command_type: &str, status: &str) -> AtuneResult<()> {
+    let row = RunResult {
+        is_success: status.to_string(),
+        end_time: now_string(),
+        ..RunResult::default()
+    };
+    runresultdao::update_result(task_id, uuid, command_type, &row)
+        .map_err(|err| AtuneError::database(format!("更新执行任务状态失败: {}", err)))?;
+    if command_type == COMMAND_TYPE_RESTORE {
+        runresultdao::update_task_result_count(task_id)?;
+    }
+    Ok(())
