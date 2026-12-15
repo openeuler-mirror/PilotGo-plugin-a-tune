@@ -46,3 +46,19 @@ impl PluginClient {
         &self.registry_addr
     }
 
+    pub fn register_machine(&self, node: MachineNode) {
+        let mut guard = self.machines.write().unwrap_or_else(|e| e.into_inner());
+        guard.insert(node.uuid.clone(), node);
+    }
+
+    pub fn machine_info_by_uuid(&self, uuid: &str) -> AtuneResult<MachineNode> {
+        let guard = self.machines.read().unwrap_or_else(|e| e.into_inner());
+        Ok(guard.get(uuid).cloned().unwrap_or_else(|| MachineNode::unknown(uuid)))
+    }
+
+    pub fn register_handlers(&self) -> Vec<RegisteredHandler> {
+        vec![
+            RegisteredHandler { method: "GET".to_string(), path: "/plugin/atune/all".to_string() },
+            RegisteredHandler { method: "GET".to_string(), path: "/plugin/atune/info".to_string() },
+            RegisteredHandler { method: "GET".to_string(), path: "/plugin/atune/tasks".to_string() },
+        ]
