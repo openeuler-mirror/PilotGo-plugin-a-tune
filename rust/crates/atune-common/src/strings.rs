@@ -7,3 +7,12 @@ pub fn contains_any(text: &str, needles: &[&str]) -> bool {
 pub fn contains_ignore_case(text: &str, needle: &str) -> bool {
     if needle.is_empty() {
         return true;
+    }
+    text.to_lowercase().contains(&needle.to_lowercase())
+}
+
+pub fn shell_escape(value: &str) -> String {
+    format!("'{}'", value.replace('\'', "'\\''"))
+}
+
+pub fn short(value: &str, max: usize) -> String {
