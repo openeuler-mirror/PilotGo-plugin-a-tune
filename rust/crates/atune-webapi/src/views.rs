@@ -62,3 +62,19 @@ impl Default for TaskListModel {
     }
 }
 
+impl TaskListModel {
+    pub fn start_params(&self, row: &Task) -> Value {
+        serde_json::json!({
+            "machine_uuids": row.machine_uuids,
+            "tuneId": row.tune_id,
+            "taskId": row.id,
+        })
+    }
+
+    pub fn filter_by_tune(&self, custom_name: &str) -> Vec<Task> {
+        self.tasks
+            .iter()
+            .filter(|task| task.tune.custom_name == custom_name)
+            .cloned()
+            .collect()
+    }
