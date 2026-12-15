@@ -8,3 +8,12 @@ use crate::signal::ShutdownSignal;
 pub fn report(signal: ShutdownSignal) {
     logger::info(&format!("signal interrupted: {}", signal.name()));
     logger::info("exit system, bye~");
+}
+
+/// 注销已注册的服务。
+pub fn deregister(registrar: Option<&ServiceRegistrar>) {
+    if let Some(registrar) = registrar {
+        if let Err(err) = registrar.deregister() {
+            logger::error(&format!("deregister failed: {}", err));
+        }
+    }
