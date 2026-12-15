@@ -41,3 +41,17 @@ impl RequestSpec {
         Self { url: url.to_string(), method: HttpMethod::Get, params, data: None }
     }
 
+    pub fn post(url: &str, data: Option<Value>) -> Self {
+        Self { url: url.to_string(), method: HttpMethod::Post, params: None, data }
+    }
+
+    pub fn delete(url: &str, data: Option<Value>) -> Self {
+        Self { url: url.to_string(), method: HttpMethod::Delete, params: None, data }
+    }
+
+    pub fn is_write(&self) -> bool {
+        !matches!(self.method, HttpMethod::Get)
+    }
+}
+
+#[derive(Debug, Clone)]
