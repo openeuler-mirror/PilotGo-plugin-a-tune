@@ -14,3 +14,19 @@ use crate::tag::{Tag, TagCallback};
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct RegisteredHandler {
+    pub method: String,
+    pub path: String,
+}
+
+#[derive(Clone)]
+pub struct PluginClient {
+    service_name: String,
+    registry_addr: String,
+    machines: Arc<RwLock<HashMap<String, MachineNode>>>,
+    tag_callback: Arc<RwLock<Option<Arc<TagCallback>>>>,
+    uploads: Arc<RwLock<Vec<String>>>,
+}
+
+impl PluginClient {
+    pub fn new(service_name: impl Into<String>, registry: impl Into<String>) -> AtuneResult<Self> {
+        Ok(Self {
