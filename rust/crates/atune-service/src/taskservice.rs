@@ -88,3 +88,18 @@ pub async fn run_command_and_process_result(
     update_result_status_to_running(task_id, uuid, command_type)?;
     let client = global_client().ok_or_else(|| AtuneError::remote("插件客户端尚未初始化"))?;
     let results = client.run_command(&Batch::one(uuid), command).await?;
+    let first = results
+        .first()
+        .ok_or_else(|| AtuneError::remote("远程命令没有返回结果"))?;
+    process_result(task_id, first, command_type)
+}
+
+pub fn query_task_lists(query: &PaginationQ) -> AtuneResult<(Vec<Tasks>, i64)> {
+    taskdao::query_task_lists(query)
+}
+
+pub fn update_task_status(task_id: i32, status: &str) -> AtuneResult<()> {
+    let task = Tasks {
+        task_status: status.to_string(),
+        update_time: now_string(),
+        ..Tasks::default()
