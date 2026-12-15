@@ -70,3 +70,17 @@ pub fn prepare(tune_name: &str) -> AtuneResult<()> {
 pub fn start_tune(tune_name: &str) -> AtuneResult<()> {
     match tune_name {
         GCC_COMPILE => TUNE_GROUP_APP.gcc_compile.start_tune(),
+        _ => Ok(()),
+    }
+}
+
+pub fn restore(tune_name: &str) -> AtuneResult<()> {
+    match tune_name {
+        GCC_COMPILE => TUNE_GROUP_APP.gcc_compile.restore(),
+        _ => Ok(()),
+    }
+}
+
+pub fn all_tune_names() -> Vec<&'static str> {
+    crate::tune::registry::all_names()
+}
