@@ -91,3 +91,16 @@ pub fn search_result_by_task_id(task_id: &str) -> AtuneResult<Vec<Results>> {
         let machine = match &client {
             Some(client) => client.machine_info_by_uuid(&uuid)?,
             None => atune_plugin::MachineNode::unknown(&uuid),
+        };
+        let rows = runresultdao::search_result(task_id, &uuid)?;
+        results.push(Results {
+            task_id: task_id.to_string(),
+            machine_uuid: uuid,
+            machine_ip: machine.ip,
+            cpu_arch: machine.cpu_arch,
+            os: machine.os,
+            result: rows,
+        });
+    }
+    Ok(results)
+}
