@@ -18,3 +18,12 @@ pub enum CommandType {
     Restore,
 }
 
+impl CommandType {
+    pub fn as_str(&self) -> &'static str {
+        match self {
+            Self::Prepare => COMMAND_TYPE_PREPARE,
+            Self::Tune => COMMAND_TYPE_TUNE,
+            Self::Restore => COMMAND_TYPE_RESTORE,
+        }
+    }
+
