@@ -20,3 +20,14 @@ pub async fn serve_index() -> Html<String> {
     Html(read_index())
 }
 
+pub async fn serve_static(Path(path): Path<String>) -> Response {
+    let file = PathBuf::from(STATIC_DIR).join(&path);
+    match fs::read(&file) {
+        Ok(bytes) => {
+            let content_type = content_type(&path);
+            ([(axum::http::header::CONTENT_TYPE, content_type)], bytes).into_response()
+        }
+        Err(_) => (StatusCode::NOT_FOUND, format!("static {} not found", path)).into_response(),
+    }
+}
+
