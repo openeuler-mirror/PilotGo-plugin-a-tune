@@ -168,3 +168,18 @@ pub struct HomeModel {
     pub show_detail: bool,
     pub selected: Option<Atune>,
 }
+
+impl HomeModel {
+    pub fn update_route(&mut self, full_path: &str) {
+        self.show_detail = full_path.contains("detail");
+    }
+
+    pub fn open_tune(&mut self, tune: Atune) {
+        self.selected = Some(tune);
+        self.show_dialog = true;
+    }
+
+    pub fn close(&mut self) {
+        self.show_dialog = false;
+    }
+}
