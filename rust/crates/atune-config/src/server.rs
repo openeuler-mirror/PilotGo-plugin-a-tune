@@ -65,3 +65,16 @@ impl ServerConfig {
     pub fn log_level(&self) -> String {
         self.log.level.clone()
     }
+
+    pub fn service_name(&self) -> String {
+        self.etcd.service_name.clone()
+    }
+
+    pub fn mysql_dsn(&self) -> String {
+        format!(
+            "{}:{}@({}:{})/{}?charset=utf8mb4&parseTime=true",
+            self.mysql.user, self.mysql.password, self.mysql.host_name,
+            self.mysql.port, self.mysql.database
+        )
+    }
+}
