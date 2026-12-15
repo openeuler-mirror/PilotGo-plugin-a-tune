@@ -54,3 +54,16 @@ impl MysqlManager {
         self.connected = false;
     }
 
+    pub fn is_connected(&self) -> bool {
+        self.connected
+    }
+}
+
+static GLOBAL_MANAGER: Lazy<RwLock<Option<MysqlManager>>> = Lazy::new(|| RwLock::new(None));
+
+pub fn mysqldb_init(conf: &MysqlDbInfo) -> AtuneResult<()> {
+    ensure_database(conf)?;
+    let mut manager = MysqlManager::new(conf);
+    manager.connect()?;
+    {
+        let mut guard = GLOBAL_MANAGER.write().unwrap_or_else(|e| e.into_inner());
