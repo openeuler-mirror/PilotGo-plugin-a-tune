@@ -29,3 +29,18 @@ pub const TUNE_ROOT: &str = "/tmp/tune";
 pub const TUNE_CONF_DIR: &str = "/etc/atuned/tuning/";
 pub const DOWNLOAD_PREFIX: &str = "/api/v1/download/";
 
+#[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
+pub struct TuneInfo {
+    #[serde(rename = "tuneName", default)]
+    pub tune_name: String,
+    #[serde(default)]
+    pub description: String,
+    #[serde(rename = "workDir", default)]
+    pub work_directory: String,
+    #[serde(default)]
+    pub prepare: String,
+    #[serde(default)]
+    pub tune: String,
+    #[serde(default)]
+    pub restore: String,
+}
