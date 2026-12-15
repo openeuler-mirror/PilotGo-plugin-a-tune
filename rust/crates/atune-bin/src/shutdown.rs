@@ -1,0 +1,10 @@
+//! 关闭阶段的处理，对应 main.go 中 EXIT 标签后的逻辑。
+use atune_common::logger;
+use atune_plugin::registry::ServiceRegistrar;
+
+use crate::signal::ShutdownSignal;
+
+/// 记录退出信号并打印告别日志。
+pub fn report(signal: ShutdownSignal) {
+    logger::info(&format!("signal interrupted: {}", signal.name()));
+    logger::info("exit system, bye~");
