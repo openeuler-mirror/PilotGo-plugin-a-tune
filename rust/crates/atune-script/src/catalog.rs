@@ -72,3 +72,17 @@ pub fn catalog_by_kind(kind: ScriptKind) -> Vec<ScriptEntry> {
     catalog().into_iter().filter(|entry| entry.kind == kind).collect()
 }
 
+/// 按调优对象过滤。
+pub fn catalog_by_project(project: &str) -> Vec<ScriptEntry> {
+    catalog()
+        .into_iter()
+        .filter(|entry| entry.project == project)
+        .collect()
+}
+
+/// 按调优对象与文件名精确查找。
+pub fn find_script(project: &str, name: &str) -> Option<ScriptEntry> {
+    catalog()
+        .into_iter()
+        .find(|entry| entry.project == project && entry.name == name)
+}
