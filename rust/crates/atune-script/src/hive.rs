@@ -47,3 +47,15 @@ pub fn set_rotational(value: u32) -> String {
     format!("echo {} > /sys/block/sdX/queue/rotational", value)
 }
 
+/// 设置 rq_affinity，对应 set_rq_affinity.sh。
+pub fn set_rq_affinity(value: u32) -> String {
+    format!("echo {} > /sys/block/sdX/queue/rq_affinity", value)
+}
+
+/// 设置写缓存，对应 set_write_cache.sh。
+pub fn set_write_cache(value: &str) -> String {
+    format!("/sbin/blockdev --setwc {} /dev/sdX", value)
+}
+
+/// 根据脚本名返回该脚本作用说明。
+pub fn describe(name: &str) -> &'static str {
