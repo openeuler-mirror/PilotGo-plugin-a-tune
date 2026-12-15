@@ -134,3 +134,18 @@ pub struct TuneGroup {
     pub graphicsmagick: GraphicsmagickApp,
     pub iozone: IozoneApp,
     pub kafka: KafkaApp,
+    pub key_parameters_select: KeyParametersSelectApp,
+    pub key_parameters_select_variant: KeyParametersSelectVariantApp,
+    pub mariadb: MariadbApp,
+    pub memcached: MemcachedApp,
+    pub memory: MemoryApp,
+    pub mysql_sysbench: MysqlSysbenchApp,
+    pub nginx: NginxApp,
+    pub open_gauss: OpenGaussApp,
+    pub redis: RedisApp,
+    pub spark: SparkApp,
+    pub tensorflow_train: TensorflowTrainApp,
+    pub tidb: TidbApp,
+    pub tomcat: TomcatApp,
+}
+
