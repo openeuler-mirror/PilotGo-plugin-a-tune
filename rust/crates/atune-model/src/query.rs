@@ -24,3 +24,16 @@ pub struct CreateTaskForm {
     #[serde(default)]
     pub tune_id: i32,
     #[serde(default)]
+    pub task_name: String,
+    #[serde(default)]
+    pub description: String,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct DeleteIds {
+    #[serde(default)]
+    pub ids: Vec<i32>,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct TaskIdQuery {
