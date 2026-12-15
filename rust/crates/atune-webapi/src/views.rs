@@ -108,3 +108,18 @@ impl AtuneDetailModel {
         match self.active {
             2 => self.tune.prepare.as_str(),
             3 => self.tune.tune.as_str(),
+            4 => self.tune.restore.as_str(),
+            _ => "here is every step's shell script",
+        }
+    }
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct TaskDetailModel {
+    pub task: Task,
+    pub uuids: Vec<Value>,
+    pub drawer: bool,
+    pub step_drawer: bool,
+    pub current_uuid: String,
+    pub step_command: String,
+}
