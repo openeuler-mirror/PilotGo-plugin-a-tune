@@ -89,3 +89,18 @@ pub fn update_tune(tune_name: &str, tune: &Tunes) -> AtuneResult<()> {
 }
 
 pub fn delete_tune(tune_id: i32) -> AtuneResult<()> {
+    let deleted = with_db(|db| {
+        if db.tasks.iter().any(|task| task.tune_id == tune_id) {
+            return false;
+        }
+        db.tunes.retain(|tune| tune.id != tune_id);
+        true
+    });
+    if deleted {
+        Ok(())
+    } else {
+        Err(AtuneError::database("模板已被任务绑定，不能删除"))
+    }
+}
+
+pub fn search_tune(search: &str, query: &PaginationQ) -> AtuneResult<(Vec<Tunes>, i64)> {
