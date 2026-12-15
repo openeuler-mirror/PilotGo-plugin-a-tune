@@ -16,3 +16,12 @@ pub fn add_atune_client_list(client: &AtuneClient) -> AtuneResult<()> {
         if db.atune_clients.iter().any(|item| item.machine_uuid == client.machine_uuid) {
             return;
         }
+        let id = db.next_id("atune_client");
+        db.atune_clients.push(AtuneClient { id, machine_uuid: client.machine_uuid.clone() });
+    });
+    Ok(())
+}
+
+pub fn delete_atune_client_list(client: &AtuneClient) -> AtuneResult<()> {
+    with_db(|db| {
+        db.atune_clients.retain(|item| item.machine_uuid != client.machine_uuid);
