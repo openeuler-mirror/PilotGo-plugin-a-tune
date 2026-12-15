@@ -40,3 +40,13 @@ pub fn is_exist_result_analysis(task_id: i32, machine_uuid: &str) -> AtuneResult
 }
 
 pub fn get_result_analysis(task_id: &str, machine_uuid: &str) -> AtuneResult<TuningResults> {
+    let task_id = task_id.parse::<i32>().unwrap_or_default();
+    let row = with_db(|db| {
+        db.tuning_results
+            .iter()
+            .find(|row| row.task_id == task_id && row.machine_uuid == machine_uuid)
+            .cloned()
+            .unwrap_or_default()
+    });
+    Ok(row)
+}
