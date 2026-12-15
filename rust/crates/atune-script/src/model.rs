@@ -28,3 +28,18 @@ impl ScriptKind {
         }
     }
 }
+
+impl fmt::Display for ScriptKind {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str(self.label())
+    }
+}
+
+/// 一个模板脚本条目，字段与磁盘上的脚本一一对应。
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ScriptEntry {
+    /// 所属调优对象，例如 tidb、spark、nginx。
+    pub project: String,
+    /// 脚本文件名，例如 prepare.sh。
+    pub name: String,
+    /// 脚本角色。
