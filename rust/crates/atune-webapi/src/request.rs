@@ -83,3 +83,17 @@ impl RequestClient {
             params: spec.params.clone(),
             data: spec.data.clone(),
         }
+    }
+
+    pub fn header(&self, name: &str) -> Option<&str> {
+        self.headers.get(name).map(|value| value.as_str())
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum InterceptAction {
+    Pass,
+    RedirectHome,
+}
+
+pub fn intercept_response(code: i32) -> InterceptAction {
