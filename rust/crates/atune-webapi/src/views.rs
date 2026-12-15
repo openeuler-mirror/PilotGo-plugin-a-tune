@@ -30,3 +30,19 @@ impl Default for AtuneListModel {
 }
 
 impl AtuneListModel {
+    pub fn open_create(&mut self) {
+        self.dialog_visible = true;
+        self.dialog_type = "edit".to_string();
+        self.is_update = false;
+    }
+
+    pub fn open_detail(&mut self, row: Atune) {
+        self.title = format!("{}详情", row.custom_name);
+        self.selected = Some(row);
+        self.dialog_visible = true;
+        self.dialog_type = "detail".to_string();
+        self.width = "70%".to_string();
+    }
+
+    pub fn close(&mut self) {
+        self.dialog_visible = false;
