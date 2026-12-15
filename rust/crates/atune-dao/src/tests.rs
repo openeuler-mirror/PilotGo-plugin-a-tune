@@ -23,3 +23,15 @@ pub fn seed_tune() -> i32 {
     };
     tunedao::save_tune(&tune).unwrap();
     with_db(|db| db.tunes[0].id)
+}
+
+#[test]
+fn tune_crud_roundtrip() {
+    let id = seed_tune();
+    assert!(id > 0);
+    let (page, total) = tunedao::query_tunes(&PaginationQ::default()).unwrap();
+    assert_eq!(total, 1);
+    assert_eq!(page.len(), 1);
+    let commands = tunedao::get_tune_command_by_id(id).unwrap();
+    assert!(commands.contains_key(&id));
+}
