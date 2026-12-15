@@ -37,3 +37,16 @@ pub fn init_db(cfg: &ServerConfig) -> AtuneResult<()> {
     atune_db::mysqldb_init(&cfg.mysql)
 }
 
+/// 构造 etcd 注册参数，附带扩展点与权限。
+pub fn registry_options(cfg: &ServerConfig) -> RegistryOptions {
+    RegistryOptions {
+        endpoints: cfg.etcd.endpoints.clone(),
+        service_addr: cfg.http_server.addr.clone(),
+        service_name: cfg.etcd.service_name.clone(),
+        version: cfg.etcd.version.clone(),
+        menu_name: cfg.etcd.menu_name.clone(),
+        icon: cfg.etcd.icon.clone(),
+        dial_timeout: cfg.etcd.dial_timeout,
+        extentions: get_extentions(),
+        permissions: get_permissions(),
+    }
