@@ -55,3 +55,17 @@ impl RequestSpec {
 }
 
 #[derive(Debug, Clone)]
+pub struct RequestClient {
+    pub base_url: String,
+    pub timeout: u64,
+    pub headers: HashMap<String, String>,
+}
+
+impl Default for RequestClient {
+    fn default() -> Self {
+        let mut headers = HashMap::new();
+        headers.insert("Content-Type".to_string(), "application/json".to_string());
+        headers.insert("token".to_string(), String::new());
+        headers.insert("X-Requested-With".to_string(), "XMLHttpRequest".to_string());
+        Self { base_url: String::new(), timeout: 5000, headers }
+    }
