@@ -37,3 +37,16 @@ impl Database {
             "tuning_results" => self.tuning_results.len(),
             _ => 0,
         }
+    }
+
+    pub fn reset(&mut self) {
+        self.tunes.clear();
+        self.run_results.clear();
+        self.tasks.clear();
+        self.atune_clients.clear();
+        self.tuning_results.clear();
+        self.next_ids.clear();
+        self.initialized = false;
+    }
+}
+
