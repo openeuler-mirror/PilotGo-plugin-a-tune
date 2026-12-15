@@ -77,3 +77,18 @@ impl PluginClient {
 
     pub fn uploads(&self) -> Vec<String> {
         self.uploads.read().unwrap_or_else(|e| e.into_inner()).clone()
+    }
+
+    pub async fn run_command(&self, batch: &Batch, command: &str) -> AtuneResult<Vec<CmdResult>> {
+        if batch.machine_uuids.is_empty() {
+            return Ok(Vec::new());
+        }
+        let mut results = Vec::new();
+        for uuid in &batch.machine_uuids {
+            if command.trim().is_empty() {
+                results.push(CmdResult::success(uuid, String::new()));
+                continue;
+            }
+            let output = Command::new("sh").arg("-c").arg(command).output().await;
+            match output {
+                Ok(output) => {
