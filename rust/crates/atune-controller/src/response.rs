@@ -36,3 +36,15 @@ pub fn success_empty(msg: &str) -> ApiJson {
         total: 0,
     })
 }
+
+pub fn fail(msg: &str) -> ApiJson {
+    Json(ApiResponse::<Value>::fail(msg))
+}
+
+pub fn fail_error(err: &AtuneError) -> ApiJson {
+    fail(&err.to_string())
+}
+
+pub fn paginated<T: Serialize>(data: T, total: i64, query: &PaginationQ, msg: &str) -> ApiJson {
+    Json(ApiResponse {
+        code: 200,
