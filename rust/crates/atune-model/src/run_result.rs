@@ -28,3 +28,13 @@ impl RunResult {
         Self {
             task_id,
             machine_uuid: uuid.to_string(),
+            command_type: command_type.to_string(),
+            is_success: "waiting".to_string(),
+            ..Self::default()
+        }
+    }
+
+    pub fn is_failed(&self) -> bool {
+        self.is_success == "fail"
+    }
+}
