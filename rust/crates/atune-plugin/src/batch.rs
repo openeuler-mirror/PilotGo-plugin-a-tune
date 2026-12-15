@@ -40,3 +40,13 @@ impl CmdResult {
         Self { machine_uuid: uuid.to_string(), retcode: 0, stdout, stderr: String::new() }
     }
 
+    pub fn failed(uuid: &str, stderr: String) -> Self {
+        Self { machine_uuid: uuid.to_string(), retcode: -1, stdout: String::new(), stderr }
+    }
+
+    pub fn output(&self) -> String {
+        format!("{}{}", self.stdout, self.stderr)
+    }
+}
+
+pub type ResultCallback = Arc<dyn Fn(&[CmdResult]) + Send + Sync + 'static>;
