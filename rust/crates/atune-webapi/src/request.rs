@@ -97,3 +97,17 @@ pub enum InterceptAction {
 }
 
 pub fn intercept_response(code: i32) -> InterceptAction {
+    if code == 401 {
+        InterceptAction::RedirectHome
+    } else {
+        InterceptAction::Pass
+    }
+}
+
+pub fn intercept_status(status: u16) -> InterceptAction {
+    if status == 401 {
+        InterceptAction::RedirectHome
+    } else {
+        InterceptAction::Pass
+    }
+}
