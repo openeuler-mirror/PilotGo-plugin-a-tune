@@ -37,3 +37,15 @@ pub struct DeleteIds {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct TaskIdQuery {
+    #[serde(rename = "taskId", default)]
+    pub task_id: String,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct TuneResultQuery {
+    #[serde(rename = "taskId", default)]
+    pub task_id: String,
+    #[serde(default)]
+    pub uuid: String,
+}
+
