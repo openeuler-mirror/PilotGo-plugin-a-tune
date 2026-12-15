@@ -26,3 +26,16 @@ pub fn delete_result(result_ids: &[i32]) -> AtuneResult<()> {
     }
     for id in result_ids {
         if let Err(err) = runresultdao::delete_result(*id) {
+            atune_common::logger::error(&format!("{} 未删除成功: {}", id, err));
+        }
+    }
+    Ok(())
+}
+
+pub fn update_result_status_to_running(task_id: i32, uuid: &str, command_type: &str) -> AtuneResult<()> {
+    let row = RunResult {
+        is_success: IS_SUCCESS_RUNNING.to_string(),
+        start_time: now_string(),
+        ..RunResult::default()
+    };
+    runresultdao::update_result(task_id, uuid, command_type, &row)
