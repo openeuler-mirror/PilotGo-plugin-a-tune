@@ -22,3 +22,15 @@ pub struct Tasks {
     #[serde(default)]
     pub tune: Tunes,
     #[serde(default)]
+    pub success_count: i32,
+    #[serde(default)]
+    pub uuid_count: i32,
+}
+
+impl Tasks {
+    pub fn progress(&self) -> f64 {
+        if self.uuid_count <= 0 {
+            return 0.0;
+        }
+        (self.success_count as f64) * 100.0 / (self.uuid_count as f64)
+    }
