@@ -23,3 +23,15 @@ pub fn script_paths() -> Vec<String> {
 }
 
 /// 设置预读大小，对应 set_read_ahead_kb.sh。
+pub fn set_read_ahead_kb(kb: u32) -> String {
+    format!("/sbin/blockdev --setra {} /dev/sdX", kb)
+}
+
+/// 设置队列深度，对应 set_queue_depth.sh。
+pub fn set_queue_depth(depth: u32) -> String {
+    format!("echo {} > /sys/block/sdX/device/queue_depth", depth)
+}
+
+/// 设置 nr_requests，对应 set_nr_requests.sh。
+pub fn set_nr_requests(value: u32) -> String {
+    format!("echo {} > /sys/block/sdX/queue/nr_requests", value)
