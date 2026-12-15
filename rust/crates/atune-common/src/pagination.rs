@@ -22,3 +22,15 @@ impl Default for PaginationQ {
         Self { page: 1, page_size: 10 }
     }
 }
+
+impl PaginationQ {
+    pub fn new(page: usize, page_size: usize) -> Self {
+        Self { page, page_size }.normalize()
+    }
+
+    pub fn normalize(mut self) -> Self {
+        if self.page == 0 {
+            self.page = 1;
+        }
+        if self.page_size == 0 {
+            self.page_size = 10;
