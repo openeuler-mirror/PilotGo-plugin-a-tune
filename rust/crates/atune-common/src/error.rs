@@ -11,3 +11,15 @@ pub enum AtuneError {
     #[error("未找到: {0}")]
     NotFound(String),
     #[error("参数错误: {0}")]
+    Invalid(String),
+    #[error("远程调用失败: {0}")]
+    Remote(String),
+    #[error("IO 错误: {0}")]
+    Io(#[from] std::io::Error),
+    #[error("序列化错误: {0}")]
+    Serde(#[from] serde_json::Error),
+}
+
+pub type AtuneResult<T> = Result<T, AtuneError>;
+
+impl AtuneError {
