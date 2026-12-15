@@ -26,3 +26,17 @@ pub fn add_task(data: Value) -> RequestSpec {
 /// 执行任务
 pub fn start_task(data: Value) -> RequestSpec {
     RequestSpec::post("/plugin/atune/task_run", Some(data))
+}
+
+/// 删除任务
+pub fn delete_task(data: Value) -> RequestSpec {
+    RequestSpec::delete("/plugin/atune/task_delete", Some(data))
+}
+
+/// 获取所有的调优列表名称
+pub fn get_atune_all_name() -> RequestSpec {
+    RequestSpec::get("/plugin/atune/all", None)
+}
+
+/// 获取所有的调优列表
+pub fn get_atune_all_list() -> RequestSpec {
