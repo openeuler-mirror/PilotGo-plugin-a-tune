@@ -64,3 +64,16 @@ pub fn update_tune(tune: Tunes) -> AtuneResult<()> {
         prepare: tune.prepare,
         tune: tune.tune,
         restore: tune.restore,
+        notes: tune.notes,
+        ..Tunes::default()
+    };
+    tunedao::update_tune(&tune.tune_name, &row)
+}
+
+pub fn search_tune(search: &str, query: &PaginationQ) -> AtuneResult<(Vec<Tunes>, i64)> {
+    tunedao::search_tune(search, query)
+}
+
+pub fn query_tune_machines() -> AtuneResult<Vec<MachineNode>> {
+    let clients = tunedao::query_tune_machines()?;
+    if clients.is_empty() {
