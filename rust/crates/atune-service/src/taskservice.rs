@@ -103,3 +103,18 @@ pub fn update_task_status(task_id: i32, status: &str) -> AtuneResult<()> {
         task_status: status.to_string(),
         update_time: now_string(),
         ..Tasks::default()
+    };
+    taskdao::update_task(task_id, &task)
+        .map_err(|err| AtuneError::database(format!("保存执行任务状态失败: {}", err)))
+}
+
+pub fn save_task(task_name: &str, description: &str, uuids: &[String], tune_id: i32) -> AtuneResult<()> {
+    let task = Tasks {
+        task_name: task_name.to_string(),
+        description: description.to_string(),
+        tune_id,
+        task_status: TASK_WAITING.to_string(),
+        create_time: now_string(),
+        uuid_count: uuids.len() as i32,
+        ..Tasks::default()
+    };
