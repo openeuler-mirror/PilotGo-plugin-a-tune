@@ -78,3 +78,18 @@ impl TaskListModel {
             .cloned()
             .collect()
     }
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct AtuneDetailModel {
+    pub tune: Atune,
+    pub active: usize,
+}
+
+impl Default for AtuneDetailModel {
+    fn default() -> Self {
+        Self { tune: Atune::default(), active: 1 }
+    }
+}
+
+impl AtuneDetailModel {
