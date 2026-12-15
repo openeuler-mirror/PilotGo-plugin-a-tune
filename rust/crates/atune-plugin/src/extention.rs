@@ -29,3 +29,13 @@ impl Extention {
             permission: permission.to_string(),
         }
     }
+
+    pub fn page(name: &str, url: &str, permission: &str) -> Self {
+        Self {
+            ext_type: ExtentionType::Page,
+            name: name.to_string(),
+            url: url.to_string(),
+            permission: permission.to_string(),
+        }
+    }
+}
