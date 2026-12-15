@@ -132,3 +132,17 @@ pub fn save_task(task_name: &str, description: &str, uuids: &[String], tune_id: 
 }
 
 pub fn delete_task(task_ids: &[i32]) -> AtuneResult<()> {
+    if task_ids.is_empty() {
+        return Err(AtuneError::invalid("请输入任务ID"));
+    }
+    for id in task_ids {
+        if let Err(err) = taskdao::delete_task(*id) {
+            atune_common::logger::error(&format!("{} 未删除成功: {}", id, err));
+        }
+    }
+    Ok(())
+}
+
+pub fn search_task(search: &str, query: &PaginationQ) -> AtuneResult<(Vec<Tasks>, i64)> {
+    taskdao::search_task(search, query)
+}
