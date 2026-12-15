@@ -30,3 +30,13 @@ pub struct CmdResult {
     #[serde(default)]
     pub retcode: i32,
     #[serde(default)]
+    pub stdout: String,
+    #[serde(default)]
+    pub stderr: String,
+}
+
+impl CmdResult {
+    pub fn success(uuid: &str, stdout: String) -> Self {
+        Self { machine_uuid: uuid.to_string(), retcode: 0, stdout, stderr: String::new() }
+    }
+
