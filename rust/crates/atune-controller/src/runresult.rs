@@ -7,3 +7,12 @@ use atune_service::{resultanalysis, resultservice};
 use crate::response::{fail_error, paginated, success, success_empty, ApiJson};
 use atune_common::pagination::PaginationQ;
 
+pub async fn query_results(Query(query): Query<TaskIdQuery>) -> ApiJson {
+    if query.task_id.is_empty() {
+        return crate::response::fail("taskId 不能为空");
+    }
+    match resultservice::search_result_by_task_id(&query.task_id) {
+        Ok(data) => success(data, "获取到结果详情"),
+        Err(err) => fail_error(&err),
+    }
+}
