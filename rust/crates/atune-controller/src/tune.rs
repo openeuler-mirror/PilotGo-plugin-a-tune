@@ -27,3 +27,17 @@ pub async fn get_atune_info(Query(query): Query<NameQuery>) -> ApiJson {
     }
 }
 
+pub async fn query_tunes_no_paged() -> ApiJson {
+    match tuneservice::query_tunes_no_paged() {
+        Ok(data) => success(data, "获取到结果详情"),
+        Err(err) => fail_error(&err),
+    }
+}
+
+pub async fn query_tunes(Query(query): Query<PaginationQ>) -> ApiJson {
+    let query = query.normalize();
+    match tuneservice::query_tunes(&query) {
+        Ok((data, total)) => paginated(data, total, &query, "获取到调优模板列表"),
+        Err(err) => fail_error(&err),
+    }
+}
