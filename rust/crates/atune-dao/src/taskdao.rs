@@ -51,3 +51,16 @@ pub fn update_task(task_id: i32, task: &Tasks) -> AtuneResult<()> {
                 row.description = task.description.clone();
             }
         }
+    });
+    Ok(())
+}
+
+pub fn delete_task(task_id: i32) -> AtuneResult<()> {
+    with_db(|db| {
+        db.run_results.retain(|row| row.task_id != task_id);
+        db.tasks.retain(|row| row.id != task_id);
+    });
+    Ok(())
+}
+
+pub fn search_task(search: &str, query: &PaginationQ) -> AtuneResult<(Vec<Tasks>, i64)> {
