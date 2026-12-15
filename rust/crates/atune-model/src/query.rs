@@ -49,3 +49,15 @@ pub struct TuneResultQuery {
     pub uuid: String,
 }
 
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct NameQuery {
+    #[serde(default)]
+    pub name: String,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct SearchParams {
+    #[serde(default)]
+    pub search: String,
+    #[serde(default)]
+    pub page: usize,
