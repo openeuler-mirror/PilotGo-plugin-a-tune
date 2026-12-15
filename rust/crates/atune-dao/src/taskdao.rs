@@ -64,3 +64,16 @@ pub fn delete_task(task_id: i32) -> AtuneResult<()> {
 }
 
 pub fn search_task(search: &str, query: &PaginationQ) -> AtuneResult<(Vec<Tasks>, i64)> {
+    let (tasks, total) = with_db(|db| {
+        let matched = db
+            .tasks
+            .iter()
+            .filter(|task| {
+                helpers::hits_any(
+                    &[task.task_name.as_str(), task.description.as_str(), task.task_status.as_str()],
+                    search,
+                )
+            })
+            .cloned()
+            .collect::<Vec<_>>();
+        let total = matched.len() as i64;
