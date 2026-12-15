@@ -74,3 +74,18 @@ impl TuneInfo {
 
     pub fn validate(&self) -> bool {
         !self.tune_name.trim().is_empty() && !self.work_directory.trim().is_empty()
+    }
+
+    pub fn steps(&self) -> Vec<&str> {
+        vec![self.prepare.as_str(), self.tune.as_str(), self.restore.as_str()]
+    }
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
+pub struct NotesTuneInfo {
+    #[serde(flatten)]
+    pub base: TuneInfo,
+    #[serde(rename = "note", default)]
+    pub note: String,
+}
+
