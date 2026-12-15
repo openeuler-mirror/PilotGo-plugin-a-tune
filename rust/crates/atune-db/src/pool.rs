@@ -10,3 +10,15 @@ pub struct PoolConfig {
 impl Default for PoolConfig {
     fn default() -> Self {
         Self { max_idle: 10, max_open: 100 }
+    }
+}
+
+#[derive(Debug)]
+pub struct PoolStats {
+    in_use: AtomicUsize,
+    idle: AtomicUsize,
+    max_open: u32,
+}
+
+impl PoolStats {
+    pub fn new(max_open: u32) -> Self {
