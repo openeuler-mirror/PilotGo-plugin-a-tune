@@ -26,3 +26,17 @@ pub fn benchmark_command() -> String {
 pub fn run_env_command() -> String {
     command_for("spark", "run_env.sh", "source run_env.sh")
 }
+
+/// 修改 HiBench executor 数量的 sed 命令。
+pub fn set_executor_num(num: u32) -> String {
+    format!(
+        "sed \"s/^hibench.yarn.executor.num.*/hibench.yarn.executor.num\\t{}/\" -i {}/conf/spark.conf",
+        num, HIBENCH_HOME
+    )
+}
+
+/// 修改 HiBench executor 核数的 sed 命令。
+pub fn set_executor_core(core: u32) -> String {
+    format!(
+        "sed \"s/^hibench.yarn.executor.cores.*/hibench.yarn.executor.cores\\t{}/\" -i {}/conf/spark.conf",
+        core, HIBENCH_HOME
