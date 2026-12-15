@@ -26,3 +26,17 @@ pub async fn run(cli: Cli) -> AtuneResult<()> {
 
     bootstrap::init_client(&cfg)?;
     bootstrap::init_tags();
+
+    if cli.check {
+        logger::info("check mode finished");
+        shutdown::deregister(registrar.as_ref());
+        return Ok(());
+    }
+
+    serve(cfg.http_server.clone(), registrar.as_ref()).await
+}
+
+/// 同时运行 HTTP 服务与退出信号监听。
+async fn serve(
+    http: atune_config::server::HttpServer,
+    registrar: Option<&atune_plugin::registry::ServiceRegistrar>,
