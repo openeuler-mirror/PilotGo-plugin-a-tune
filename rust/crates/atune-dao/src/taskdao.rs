@@ -25,3 +25,16 @@ pub fn query_task_lists(query: &PaginationQ) -> AtuneResult<(Vec<Tasks>, i64)> {
 }
 
 pub fn save_task(task: &Tasks) -> AtuneResult<i32> {
+    let id = with_db(|db| {
+        let mut row = task.clone();
+        row.id = db.next_id("tasks");
+        let id = row.id;
+        db.tasks.push(row);
+        id
+    });
+    Ok(id)
+}
+
+pub fn update_task(task_id: i32, task: &Tasks) -> AtuneResult<()> {
+    with_db(|db| {
+        if let Some(row) = db.tasks.iter_mut().find(|row| row.id == task_id) {
