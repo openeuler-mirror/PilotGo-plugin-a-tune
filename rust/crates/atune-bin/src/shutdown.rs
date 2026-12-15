@@ -17,3 +17,12 @@ pub fn deregister(registrar: Option<&ServiceRegistrar>) {
             logger::error(&format!("deregister failed: {}", err));
         }
     }
+}
+
+/// 关闭数据库连接。
+pub fn close_db() {
+    atune_db::reset();
+}
+
+/// 完整的关闭流程。
+pub fn shutdown(registrar: Option<&ServiceRegistrar>, signal: ShutdownSignal) {
