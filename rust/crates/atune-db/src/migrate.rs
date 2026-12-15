@@ -20,3 +20,14 @@ pub fn tables() -> Vec<TableMigration> {
         TableMigration {
             table: "run_result",
             columns: &["id", "task_id", "machine_uuid", "command_type", "start_time",
+                "end_time", "retcode", "stdout", "is_success"],
+        },
+        TableMigration {
+            table: "tasks",
+            columns: &["id", "tune_id", "task_name", "description", "task_status",
+                "create_time", "update_time", "success_count", "uuid_count"],
+        },
+        TableMigration {
+            table: "atune_client",
+            columns: &["id", "machine_uuid"],
+        },
