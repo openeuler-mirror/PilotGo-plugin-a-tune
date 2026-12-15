@@ -50,3 +50,16 @@ pub fn registry_options(cfg: &ServerConfig) -> RegistryOptions {
         extentions: get_extentions(),
         permissions: get_permissions(),
     }
+}
+
+/// 注册服务到 etcd。
+pub fn register_service(cfg: &ServerConfig) -> AtuneResult<ServiceRegistrar> {
+    let registrar = ServiceRegistrar::new(registry_options(cfg))?;
+    registrar.register()?;
+    Ok(registrar)
+}
+
+/// 创建插件客户端并写入全局。
+pub fn init_client(cfg: &ServerConfig) -> AtuneResult<PluginClient> {
+    let client = PluginClient::new(cfg.etcd.service_name.clone(), "etcd")?;
+    set_global_client(client.clone());
