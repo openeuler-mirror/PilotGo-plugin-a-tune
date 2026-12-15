@@ -42,3 +42,14 @@ pub fn unit_filename() -> &'static str {
 /// 安装单元的目录。
 pub fn unit_dir() -> &'static str {
     "/usr/lib/systemd/system"
+}
+
+/// 生成安装单元的完整命令。
+pub fn install_command() -> String {
+    format!(
+        "cp {}/{} {}",
+        INSTALL_PREFIX,
+        unit_filename(),
+        unit_dir()
+    )
+}
