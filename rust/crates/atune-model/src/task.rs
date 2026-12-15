@@ -34,3 +34,14 @@ impl Tasks {
         }
         (self.success_count as f64) * 100.0 / (self.uuid_count as f64)
     }
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
+pub struct TaskCommand {
+    #[serde(default)]
+    pub prepare_command: String,
+    #[serde(default)]
+    pub tune_command: String,
+    #[serde(default)]
+    pub restore_command: String,
+}
