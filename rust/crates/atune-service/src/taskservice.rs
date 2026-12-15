@@ -28,3 +28,18 @@ pub async fn run_task(
     let mut handles = Vec::new();
     for uuid in machine_uuids.iter().cloned() {
         let command = command.clone();
+        handles.push(tokio::spawn(async move {
+            run_machine(task_id, &uuid, &command).await;
+        }));
+    }
+    tokio::spawn(async move {
+        for handle in handles {
+            let _ = handle.await;
+        }
+        if let Err(err) = update_task_status(task_id, TASK_END) {
+            atune_common::logger::error(&format!("更新任务状态失败: {}", err));
+        }
+    });
+    Ok(())
+}
+
