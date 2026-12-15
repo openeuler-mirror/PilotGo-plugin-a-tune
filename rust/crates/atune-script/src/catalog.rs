@@ -58,3 +58,17 @@ static CATALOG_TEXT: &[(&str, &str, ScriptKind, &str, &str, &str, &str)] = &[
     ("redis", "prepare.sh", ScriptKind::Prepare, "redis/prepare.sh", "/usr/bin/bash", "准备 redis 压测节点", "cp redis_server.yaml /etc/atuned/tuning/"),
     ("redis", "redis_benchmark.sh", ScriptKind::Benchmark, "redis/redis_benchmark.sh", "/usr/bin/bash", "远程执行 redis 压测", "ssh root@$redis_benchmark_ip -t /usr/bin/python3 /root/benchmark.py"),
 ];
+
+/// 全部脚本条目。
+pub fn catalog() -> Vec<ScriptEntry> {
+    CATALOG_TEXT
+        .iter()
+        .map(|item| ScriptEntry::new(item.0, item.1, item.2, item.3, item.4, item.5, item.6))
+        .collect()
+}
+
+/// 按脚本角色过滤。
+pub fn catalog_by_kind(kind: ScriptKind) -> Vec<ScriptEntry> {
+    catalog().into_iter().filter(|entry| entry.kind == kind).collect()
+}
+
