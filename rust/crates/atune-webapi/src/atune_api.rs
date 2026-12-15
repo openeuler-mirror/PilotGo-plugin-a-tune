@@ -54,3 +54,17 @@ pub fn get_tune_lists(data: Value) -> RequestSpec {
 }
 
 /// 保存调优模板
+pub fn save_tune(data: Value) -> RequestSpec {
+    RequestSpec::post("/plugin/atune/save_tune", Some(data))
+}
+
+/// 删除调优模板
+pub fn delete_tune(data: Value) -> RequestSpec {
+    RequestSpec::delete("/plugin/atune/delete_tune", Some(data))
+}
+
+/// 高级搜索模板列表分页
+pub fn search_tune(data: Value) -> RequestSpec {
+    RequestSpec::get("/plugin/atune/search_tune", Some(data))
+}
+
