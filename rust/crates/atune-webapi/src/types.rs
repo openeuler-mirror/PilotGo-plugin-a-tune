@@ -13,3 +13,18 @@ pub struct Atune {
     #[serde(default)]
     pub update_time: String,
     #[serde(rename = "tuneName", default)]
+    pub tune_name: String,
+    #[serde(default)]
+    pub custom_name: String,
+    #[serde(rename = "workDir", default)]
+    pub work_dir: String,
+    #[serde(default)]
+    pub prepare: String,
+    #[serde(default)]
+    pub tune: String,
+    #[serde(default)]
+    pub restore: String,
+    #[serde(default)]
+    pub note: String,
+}
+
