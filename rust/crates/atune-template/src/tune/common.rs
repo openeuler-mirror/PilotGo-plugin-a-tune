@@ -104,3 +104,18 @@ impl NotesTuneInfo {
 }
 
 pub fn work_directory(tar: &str, addr: &str) -> String {
+    format!(
+        "mkdir -p /tmp/tune/ && cd /tmp/tune/ && [ -e {tar} ] && tar -xzvf {tar} || ( curl -OJ http://{addr}{prefix}{tar} && tar -xzvf {tar})",
+        tar = tar,
+        addr = addr,
+        prefix = DOWNLOAD_PREFIX
+    )
+}
+
+pub fn compose_command(project: &str, detail: &str) -> String {
+    format!(
+        "cd /tmp/tune/{project} && atune-adm tuning --project {project} --detail {detail}",
+        project = project,
+        detail = detail
+    )
+}
