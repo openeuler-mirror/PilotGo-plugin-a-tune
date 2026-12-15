@@ -13,3 +13,17 @@ pub enum HttpMethod {
 }
 
 impl HttpMethod {
+    pub fn as_str(&self) -> &'static str {
+        match self {
+            Self::Get => "get",
+            Self::Post => "post",
+            Self::Delete => "delete",
+        }
+    }
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct RequestSpec {
+    pub url: String,
+    pub method: HttpMethod,
+    #[serde(skip_serializing_if = "Option::is_none")]
