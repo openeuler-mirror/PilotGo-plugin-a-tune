@@ -74,3 +74,15 @@ impl TemplateProps {
 
     pub fn detail() -> Self {
         Self { is_tune: false, is_update: false, selected_edit_row: None }
+    }
+}
+
+pub fn validate_table_props(props: &TableProps) -> Result<(), String> {
+    if props.get_data.is_empty() {
+        return Err("getData 必填".to_string());
+    }
+    if props.search_func.is_empty() {
+        return Err("searchFunc 必填".to_string());
+    }
+    Ok(())
+}
