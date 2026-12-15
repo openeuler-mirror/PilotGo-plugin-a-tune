@@ -24,3 +24,15 @@ pub struct ServiceRegistrar {
     options: RegistryOptions,
 }
 
+impl ServiceRegistrar {
+    pub fn new(options: RegistryOptions) -> AtuneResult<Self> {
+        if options.service_name.is_empty() {
+            return Err(AtuneError::invalid("service_name 不能为空"));
+        }
+        if options.endpoints.is_empty() {
+            return Err(AtuneError::invalid("etcd endpoints 不能为空"));
+        }
+        Ok(Self { options })
+    }
+
+    pub fn service_addr(&self) -> &str {
