@@ -40,3 +40,16 @@ pub struct UploadRequest {
 pub fn get_upload_body(filename: &str) -> AtuneResult<(Vec<u8>, String)> {
     let bytes = fs::read(filename)
         .map_err(|err| AtuneError::invalid(format!("读取 {} 失败: {}", filename, err)))?;
+    Ok((bytes, "multipart/form-data".to_string()))
+}
+
+pub fn build_upload_request(base_addr: &str, cookie: &str, filename: &str, body_len: usize) -> UploadRequest {
+    UploadRequest {
+        method: "POST".to_string(),
+        url: format!("http://{}/api/v1/upload?filename={}", base_addr, filename),
+        content_type: "multipart/form-data".to_string(),
+        cookie: cookie.to_string(),
+        body_len,
+    }
+}
+
