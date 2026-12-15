@@ -25,3 +25,16 @@ pub fn save_tune(tune: Tunes) -> AtuneResult<()> {
         return Err(AtuneError::invalid("内容为空，请检查输入内容"));
     }
     let row = Tunes {
+        tune_name: tune.tune_name,
+        custom_name: tune.custom_name,
+        description: tune.description,
+        create_time: now_string(),
+        work_directory: tune.work_directory,
+        prepare: tune.prepare,
+        tune: tune.tune,
+        restore: tune.restore,
+        notes: tune.notes,
+        ..Tunes::default()
+    };
+    tunedao::save_tune(&row)
+}
