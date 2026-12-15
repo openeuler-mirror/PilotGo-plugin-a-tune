@@ -66,3 +66,16 @@ pub fn upload(cookie: &str, file_path: &str, filename: &str) -> AtuneResult<Resp
     let base_addr = config().http_server.addr;
     let request = build_upload_request(&base_addr, cookie, filename, body.len());
     atune_common::logger::info(&format!("upload {} bytes to {}", request.body_len, request.url));
+    let mut response = Response::ok("上传成功");
+    response.data = Some(serde_json::json!({
+        "filename": filename,
+        "size": body.len(),
+        "content_type": content_type,
+    }));
+    Ok(response)
+}
+
+pub fn upload_result(cookie: &str, file_path: &str, filename: &str) -> AtuneResult<String> {
+    let response = upload(cookie, file_path, filename)?;
+    Ok(response.message)
+}
