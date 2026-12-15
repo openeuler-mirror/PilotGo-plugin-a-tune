@@ -89,3 +89,18 @@ pub struct NotesTuneInfo {
     pub note: String,
 }
 
+impl NotesTuneInfo {
+    pub fn new(base: TuneInfo, note: &str) -> Self {
+        Self { base, note: note.to_string() }
+    }
+
+    pub fn info(&self) -> &TuneInfo {
+        &self.base
+    }
+
+    pub fn has_note(&self) -> bool {
+        !self.note.is_empty()
+    }
+}
+
+pub fn work_directory(tar: &str, addr: &str) -> String {
