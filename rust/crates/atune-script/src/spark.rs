@@ -40,3 +40,17 @@ pub fn set_executor_core(core: u32) -> String {
     format!(
         "sed \"s/^hibench.yarn.executor.cores.*/hibench.yarn.executor.cores\\t{}/\" -i {}/conf/spark.conf",
         core, HIBENCH_HOME
+    )
+}
+
+/// 修改 driver 内存的 sed 命令。
+pub fn set_driver_memory(memory: &str) -> String {
+    format!(
+        "sed \"s/^hibench.driver.memory.*/hibench.driver.memory\\t{}/\" -i {}/conf/spark.conf",
+        memory, HIBENCH_HOME
+    )
+}
+
+/// 默认 spark 集群参数。
+pub struct SparkProfile {
+    pub num_executors: u32,
