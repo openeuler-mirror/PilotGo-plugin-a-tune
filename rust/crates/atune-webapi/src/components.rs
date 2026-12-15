@@ -62,3 +62,15 @@ pub struct TemplateProps {
 
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct atune_webapi_tune_row {
+    pub id: i32,
+    pub tune_name: String,
+    pub custom_name: String,
+}
+
+impl TemplateProps {
+    pub fn edit(is_update: bool) -> Self {
+        Self { is_tune: true, is_update, selected_edit_row: None }
+    }
+
+    pub fn detail() -> Self {
+        Self { is_tune: false, is_update: false, selected_edit_row: None }
