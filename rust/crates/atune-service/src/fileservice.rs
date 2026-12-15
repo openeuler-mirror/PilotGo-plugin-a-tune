@@ -12,3 +12,17 @@ use atune_config::loader::config;
 pub struct Response {
     #[serde(rename = "code", default)]
     pub status_code: i32,
+    #[serde(default)]
+    pub data: Option<Value>,
+    #[serde(rename = "msg", default)]
+    pub message: String,
+}
+
+impl Response {
+    pub fn ok(message: &str) -> Self {
+        Self { status_code: 200, data: None, message: message.to_string() }
+    }
+
+    pub fn is_success(&self) -> bool {
+        self.status_code == 200
+    }
