@@ -20,3 +20,14 @@ impl ShutdownSignal {
             ShutdownSignal::Quit => "SIGQUIT",
         }
     }
+}
+
+/// 等待任意一个退出信号。
+pub async fn wait_for_shutdown() -> AtuneResult<ShutdownSignal> {
+    let mut interrupt = signal(SignalKind::interrupt())
+        .map_err(|err| AtuneError::remote(format!("监听 SIGINT 失败: {}", err)))?;
+    let mut terminate = signal(SignalKind::terminate())
+        .map_err(|err| AtuneError::remote(format!("监听 SIGTERM 失败: {}", err)))?;
+    let mut quit = signal(SignalKind::quit())
+        .map_err(|err| AtuneError::remote(format!("监听 SIGQUIT 失败: {}", err)))?;
+
