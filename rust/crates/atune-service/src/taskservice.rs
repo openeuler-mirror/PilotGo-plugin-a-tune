@@ -118,3 +118,17 @@ pub fn save_task(task_name: &str, description: &str, uuids: &[String], tune_id: 
         uuid_count: uuids.len() as i32,
         ..Tasks::default()
     };
+    let task_id = taskdao::save_task(&task)
+        .map_err(|err| AtuneError::database(format!("保存执行任务失败: {}", err)))?;
+    for uuid in uuids {
+        for command_type in [COMMAND_TYPE_PREPARE, COMMAND_TYPE_TUNE, COMMAND_TYPE_RESTORE] {
+            let row = RunResult::waiting(task_id, uuid, command_type);
+            if let Err(err) = runresultdao::save_result(&row) {
+                atune_common::logger::error(&format!("save result uuid failed: {}", err));
+            }
+        }
+    }
+    Ok(())
+}
+
+pub fn delete_task(task_ids: &[i32]) -> AtuneResult<()> {
