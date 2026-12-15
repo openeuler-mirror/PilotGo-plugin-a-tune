@@ -22,3 +22,15 @@ fn every_entry_has_project_and_path() {
 fn prepare_scripts_are_classified() {
     let prepares = catalog_by_kind(ScriptKind::Prepare);
     assert!(!prepares.is_empty());
+    assert!(prepares.iter().all(|entry| entry.is_prepare()));
+}
+
+#[test]
+fn benchmark_scripts_are_classified() {
+    let benchmarks = catalog_by_kind(ScriptKind::Benchmark);
+    assert!(!benchmarks.is_empty());
+    assert!(benchmarks.iter().all(|entry| entry.is_benchmark()));
+}
+
+#[test]
+fn find_nginx_benchmark() {
