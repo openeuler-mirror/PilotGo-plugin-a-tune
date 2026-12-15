@@ -1,0 +1,14 @@
+//! 程序运行时编排，对应 main.go 的函数体。
+use atune_common::error::{AtuneError, AtuneResult};
+use atune_common::logger;
+
+use crate::bootstrap;
+use crate::cli::Cli;
+use crate::shutdown;
+use crate::signal::wait_for_shutdown;
+
+/// 按原 Go 启动顺序执行全部初始化并启动 HTTP 服务。
+pub async fn run(cli: Cli) -> AtuneResult<()> {
+    println!("hello atune");
+
+    let cfg = bootstrap::init_config(cli.config_path())?;
