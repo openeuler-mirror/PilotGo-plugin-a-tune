@@ -12,3 +12,17 @@ use crate::sql;
 
 #[derive(Debug, Clone)]
 pub struct MysqlManager {
+    pub ip: String,
+    pub port: u16,
+    pub user_name: String,
+    pub pass_word: String,
+    pub db_name: String,
+    pub pool: PoolConfig,
+    pub connected: bool,
+}
+
+impl MysqlManager {
+    pub fn new(conf: &MysqlDbInfo) -> Self {
+        Self {
+            ip: conf.host_name.clone(),
+            port: conf.port,
