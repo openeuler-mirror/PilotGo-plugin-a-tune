@@ -40,3 +40,17 @@ impl MysqlManager {
 
     pub fn ensure_database_sql(&self) -> String {
         sql::create_database_sql(&self.db_name)
+    }
+
+    pub fn connect(&mut self) -> AtuneResult<()> {
+        if self.db_name.is_empty() {
+            return Err(AtuneError::config("database 不能为空"));
+        }
+        self.connected = true;
+        Ok(())
+    }
+
+    pub fn close(&mut self) {
+        self.connected = false;
+    }
+
