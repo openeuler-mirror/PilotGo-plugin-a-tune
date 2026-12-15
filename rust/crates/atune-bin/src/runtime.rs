@@ -12,3 +12,17 @@ pub async fn run(cli: Cli) -> AtuneResult<()> {
     println!("hello atune");
 
     let cfg = bootstrap::init_config(cli.config_path())?;
+    let cfg = bootstrap::override_addr(cfg, cli.addr.as_deref());
+
+    bootstrap::init_logger(&cfg)?;
+    bootstrap::init_db(&cfg)?;
+
+    let registrar = if cli.no_etcd {
+        logger::info("skip etcd registry by cli flag");
+        None
+    } else {
+        Some(bootstrap::register_service(&cfg)?)
+    };
+
+    bootstrap::init_client(&cfg)?;
+    bootstrap::init_tags();
