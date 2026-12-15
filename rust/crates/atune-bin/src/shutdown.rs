@@ -26,3 +26,12 @@ pub fn close_db() {
 
 /// 完整的关闭流程。
 pub fn shutdown(registrar: Option<&ServiceRegistrar>, signal: ShutdownSignal) {
+    report(signal);
+    deregister(registrar);
+    close_db();
+}
+
+/// 未知信号时的提示。
+pub fn unknown(signal: ShutdownSignal) {
+    logger::info(&format!("unknown signal: {}", signal.name()));
+}
