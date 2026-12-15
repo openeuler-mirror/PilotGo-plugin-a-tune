@@ -1,0 +1,14 @@
+//! 对应 server/dao/runresultdao.go。
+use atune_common::error::AtuneResult;
+use atune_common::time::now_string;
+use atune_db::with_db;
+use atune_model::{RunResult, Tasks};
+
+pub fn save_result(result: &RunResult) -> AtuneResult<()> {
+    with_db(|db| {
+        let mut row = result.clone();
+        if row.id == 0 {
+            row.id = db.next_id("run_result");
+        }
+        db.run_results.push(row);
+    });
