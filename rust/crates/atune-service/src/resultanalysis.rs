@@ -119,3 +119,18 @@ pub fn extract_key_value(input: &str) -> HashMap<String, String> {
         if let (Some(key), Some(value)) = (caps.get(1), caps.get(2)) {
             result.insert(key.as_str().to_string(), value.as_str().to_string());
         }
+    }
+    result
+}
+
+pub fn json_string_to_object(input: &str) -> Value {
+    serde_json::from_str(input).unwrap_or(Value::Null)
+}
+
+pub fn json_to_string<T: Serialize>(input: &T) -> String {
+    serde_json::to_string(input).unwrap_or_default()
+}
+
+fn to_value<T: Serialize>(input: T) -> Value {
+    serde_json::to_value(input).unwrap_or(Value::Null)
+}
