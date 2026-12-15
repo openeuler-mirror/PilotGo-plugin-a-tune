@@ -104,3 +104,18 @@ pub fn get_result_analysis(task_id: &str, machine_uuid: &str) -> AtuneResult<Val
     let row = analysis_dao::get_result_analysis(task_id, machine_uuid)?;
     let mut map = Map::new();
     map.insert("id".to_string(), serde_json::json!(row.id));
+    map.insert("task_id".to_string(), serde_json::json!(row.task_id));
+    map.insert("machine_uuid".to_string(), serde_json::json!(row.machine_uuid));
+    map.insert("tuning_result".to_string(), json_string_to_object(&row.tuning_result));
+    map.insert("final_optimization_result".to_string(), json_string_to_object(&row.final_optimization_result));
+    map.insert("final_evaluation_value".to_string(), json_string_to_object(&row.final_evaluation_value));
+    map.insert("baseline_performance".to_string(), json_string_to_object(&row.baseline_performance));
+    Ok(Value::Object(map))
+}
+
+pub fn extract_key_value(input: &str) -> HashMap<String, String> {
+    let mut result = HashMap::new();
+    for caps in RE_KEY_VALUE.captures_iter(input) {
+        if let (Some(key), Some(value)) = (caps.get(1), caps.get(2)) {
+            result.insert(key.as_str().to_string(), value.as_str().to_string());
+        }
