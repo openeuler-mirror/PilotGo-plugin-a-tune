@@ -10,3 +10,15 @@ pub struct ApiResponse<T> {
     pub data: Option<T>,
     pub msg: String,
     pub ok: bool,
+    pub page: usize,
+    pub size: usize,
+    pub total: i64,
+}
+
+impl<T> ApiResponse<T> {
+    pub fn success(data: T, msg: impl Into<String>) -> Self {
+        Self {
+            code: 200,
+            data: Some(data),
+            msg: msg.into(),
+            ok: true,
