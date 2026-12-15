@@ -62,3 +62,18 @@ impl PluginClient {
             RegisteredHandler { method: "GET".to_string(), path: "/plugin/atune/info".to_string() },
             RegisteredHandler { method: "GET".to_string(), path: "/plugin/atune/tasks".to_string() },
         ]
+    }
+
+    pub fn file_upload(&self, dir: &str, filename: &str) -> AtuneResult<String> {
+        let path = Path::new(dir).join(filename);
+        if !path.exists() {
+            return Err(AtuneError::not_found(format!("文件 {} 不存在", path.display())));
+        }
+        let record = path.to_string_lossy().to_string();
+        let mut guard = self.uploads.write().unwrap_or_else(|e| e.into_inner());
+        guard.push(record.clone());
+        Ok(record)
+    }
+
+    pub fn uploads(&self) -> Vec<String> {
+        self.uploads.read().unwrap_or_else(|e| e.into_inner()).clone()
