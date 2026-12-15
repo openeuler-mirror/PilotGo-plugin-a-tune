@@ -31,3 +31,13 @@ pub async fn serve_static(Path(path): Path<String>) -> Response {
     }
 }
 
+pub async fn fallback(uri: Uri) -> Response {
+    if uri.path().starts_with("/plugin/atune/static") {
+        return (StatusCode::NOT_FOUND, "not found").into_response();
+    }
+    Html(read_index()).into_response()
+}
+
+pub fn content_type(path: &str) -> &'static str {
+    if path.ends_with(".js") {
+        "application/javascript"
