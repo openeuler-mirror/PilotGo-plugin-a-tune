@@ -18,3 +18,13 @@ pub struct TuningIterResult {
 pub struct TuningResults {
     #[serde(default)]
     pub id: i32,
+    #[serde(default)]
+    pub task_id: i32,
+    #[serde(default)]
+    pub machine_uuid: String,
+    #[serde(default)]
+    pub tuning_result: String,
+    #[serde(default)]
+    pub final_optimization_result: String,
+    #[serde(default)]
+    pub final_evaluation_value: String,
