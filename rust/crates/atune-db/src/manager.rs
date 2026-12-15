@@ -80,3 +80,16 @@ pub fn ensure_database(conf: &MysqlDbInfo) -> AtuneResult<String> {
     Ok(sql::create_database_sql(&conf.database))
 }
 
+pub fn mysql() -> Option<MysqlManager> {
+    let guard = GLOBAL_MANAGER.read().unwrap_or_else(|e| e.into_inner());
+    guard.clone()
+}
+
+pub fn mysql_url() -> Option<String> {
+    mysql().map(|manager| manager.dsn())
+}
+
+pub fn reset() {
+    let mut guard = GLOBAL_MANAGER.write().unwrap_or_else(|e| e.into_inner());
+    *guard = None;
+}
