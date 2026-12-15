@@ -24,3 +24,16 @@ pub fn override_addr(mut cfg: ServerConfig, addr: Option<&str>) -> ServerConfig 
     if let Some(addr) = addr {
         cfg.http_server.addr = addr.to_string();
     }
+    cfg
+}
+
+/// 初始化日志。
+pub fn init_logger(cfg: &ServerConfig) -> AtuneResult<()> {
+    atune_common::logger::init(&cfg.log.level).map_err(AtuneError::config)
+}
+
+/// 初始化 MySQL 数据库。
+pub fn init_db(cfg: &ServerConfig) -> AtuneResult<()> {
+    atune_db::mysqldb_init(&cfg.mysql)
+}
+
