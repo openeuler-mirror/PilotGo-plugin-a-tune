@@ -28,3 +28,12 @@ pub struct TuningResults {
     pub final_optimization_result: String,
     #[serde(default)]
     pub final_evaluation_value: String,
+    #[serde(default)]
+    pub baseline_performance: String,
+}
+
+impl TuningResults {
+    pub fn has_content(&self) -> bool {
+        !self.tuning_result.is_empty() || !self.final_optimization_result.is_empty()
+    }
+}
