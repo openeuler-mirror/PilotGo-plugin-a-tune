@@ -9,3 +9,14 @@ pub fn service_unit() -> ServiceUnit {
     ServiceUnit {
         description: "PilotGo plugin a-tune".to_string(),
         requires: "network-online.target".to_string(),
+        after: "network-online.target".to_string(),
+        service_type: "simple".to_string(),
+        restart: "always".to_string(),
+        restart_sec: "3s".to_string(),
+        working_directory: INSTALL_PREFIX.to_string(),
+        exec_start: format!("{}/PilotGo-plugin-a-tune", INSTALL_PREFIX),
+    }
+}
+
+/// 将单元渲染为可直接写入 /usr/lib/systemd/system 的文本。
+pub fn service_unit_text() -> String {
