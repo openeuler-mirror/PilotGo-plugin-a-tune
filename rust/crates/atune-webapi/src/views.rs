@@ -153,3 +153,18 @@ impl TuneResultModel {
     pub fn apply(&mut self, payload: &Value) {
         self.baseline = payload.get("baseline_performance").cloned().unwrap_or(Value::Null);
         self.final_evaluation = payload.get("final_evaluation_value").cloned().unwrap_or(Value::Null);
+        self.final_optimization = payload.get("final_optimization_result").cloned().unwrap_or(Value::Null);
+        self.table_data = payload
+            .get("tuning_result")
+            .and_then(|value| value.as_array())
+            .cloned()
+            .unwrap_or_default();
+    }
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct HomeModel {
+    pub show_dialog: bool,
+    pub show_detail: bool,
+    pub selected: Option<Atune>,
+}
