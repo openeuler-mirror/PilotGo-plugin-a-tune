@@ -38,3 +38,16 @@ pub fn save_tune(tune: Tunes) -> AtuneResult<()> {
     };
     tunedao::save_tune(&row)
 }
+
+pub fn delete_tune(tune_ids: &[i32]) -> AtuneResult<()> {
+    if tune_ids.is_empty() {
+        return Err(AtuneError::invalid("请输入调优模板ID"));
+    }
+    let mut not_deleted = Vec::new();
+    for id in tune_ids {
+        if tunedao::delete_tune(*id).is_err() {
+            not_deleted.push(*id);
+        }
+    }
+    if !not_deleted.is_empty() {
+        return Err(AtuneError::database("模板已被任务绑定，不能删除"));
