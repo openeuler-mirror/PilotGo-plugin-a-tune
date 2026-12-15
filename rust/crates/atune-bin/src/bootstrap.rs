@@ -11,3 +11,16 @@ pub fn init_config(path: &str) -> AtuneResult<ServerConfig> {
     let cfg = if path.is_empty() {
         loader::init()?;
         loader::config()
+    } else {
+        let cfg = loader::read_config(path)?;
+        loader::set_config(cfg.clone());
+        cfg
+    };
+    Ok(env::apply_env(cfg))
+}
+
+/// 如果命令行覆盖了地址，则替换配置中的 HTTP 地址。
+pub fn override_addr(mut cfg: ServerConfig, addr: Option<&str>) -> ServerConfig {
+    if let Some(addr) = addr {
+        cfg.http_server.addr = addr.to_string();
+    }
