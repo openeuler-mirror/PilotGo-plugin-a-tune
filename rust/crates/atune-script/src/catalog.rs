@@ -86,3 +86,17 @@ pub fn find_script(project: &str, name: &str) -> Option<ScriptEntry> {
         .into_iter()
         .find(|entry| entry.project == project && entry.name == name)
 }
+
+/// 调优对象名称集合，去重后保持原始顺序。
+pub fn project_names() -> Vec<String> {
+    let mut names: Vec<String> = Vec::new();
+    for entry in catalog() {
+        if !names.contains(&entry.project) {
+            names.push(entry.project);
+        }
+    }
+    names
+}
+
+/// 惰性缓存的清单，避免每次调用都重建向量。
+pub static SCRIPT_CATALOG: Lazy<Vec<ScriptEntry>> = Lazy::new(catalog);
