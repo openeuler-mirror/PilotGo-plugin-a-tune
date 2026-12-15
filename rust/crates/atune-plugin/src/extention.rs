@@ -19,3 +19,13 @@ pub struct Extention {
     #[serde(rename = "Permission")]
     pub permission: String,
 }
+
+impl Extention {
+    pub fn machine(name: &str, url: &str, permission: &str) -> Self {
+        Self {
+            ext_type: ExtentionType::Machine,
+            name: name.to_string(),
+            url: url.to_string(),
+            permission: permission.to_string(),
+        }
+    }
