@@ -12,3 +12,17 @@ pub fn process_result(task_id: i32, result: &atune_plugin::CmdResult, command_ty
     let row = RunResult {
         retcode: result.retcode,
         stdout: format!("{}{}", result.stdout, result.stderr),
+        is_success: status.to_string(),
+        ..RunResult::default()
+    };
+    runresultdao::update_result(task_id, &result.machine_uuid, command_type, &row)
+        .map_err(|err| AtuneError::database(format!("更新命令执行结果失败: {}", err)))?;
+    Ok(status.to_string())
+}
+
+pub fn delete_result(result_ids: &[i32]) -> AtuneResult<()> {
+    if result_ids.is_empty() {
+        return Err(AtuneError::invalid("请输入删除的ID"));
+    }
+    for id in result_ids {
+        if let Err(err) = runresultdao::delete_result(*id) {
