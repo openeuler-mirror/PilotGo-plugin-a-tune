@@ -107,3 +107,18 @@ impl PluginClient {
         if batch.machine_uuids.is_empty() {
             return Err(AtuneError::invalid("机器 UUID 未选中"));
         }
+        let client = self.clone();
+        let batch = batch.clone();
+        let command = command.to_string();
+        tokio::spawn(async move {
+            match client.run_command(&batch, &command).await {
+                Ok(results) => callback(&results),
+                Err(err) => atune_common::logger::error(&format!("远程调用失败: {}", err)),
+            }
+        });
+        Ok(())
+    }
+
+    pub fn on_get_tags(&self, callback: Arc<TagCallback>) {
+        let mut guard = self.tag_callback.write().unwrap_or_else(|e| e.into_inner());
+        *guard = Some(callback);
