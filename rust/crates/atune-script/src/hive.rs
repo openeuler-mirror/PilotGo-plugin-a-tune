@@ -59,3 +59,15 @@ pub fn set_write_cache(value: &str) -> String {
 
 /// 根据脚本名返回该脚本作用说明。
 pub fn describe(name: &str) -> &'static str {
+    match name {
+        "set_blockdev.sh" => "统一调整块设备预读",
+        "set_read_ahead_kb.sh" => "调整 read_ahead_kb",
+        "set_nr_requests.sh" => "调整块设备请求队列长度",
+        "set_max_sectors_kb.sh" => "调整单次请求最大扇区数",
+        "set_rotational.sh" => "标记设备为机械盘或固态盘",
+        "set_rq_affinity.sh" => "调整请求完成亲和性",
+        "set_write_cache.sh" => "开启或关闭写缓存",
+        "set_queue_depth.sh" => "调整设备队列深度",
+        _ => "未知 Hive 参数脚本",
+    }
+}
