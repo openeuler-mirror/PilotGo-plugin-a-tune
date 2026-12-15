@@ -24,3 +24,16 @@ impl Default for TablePage {
     }
 }
 
+impl TablePage {
+    pub fn offset(&self) -> usize {
+        self.current_page.saturating_sub(1) * self.page_size
+    }
+
+    pub fn page_sizes(&self) -> Vec<usize> {
+        vec![10, 20, 25, 50, 75, 100]
+    }
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
+pub struct ButtonProps {
+    pub size: String,
