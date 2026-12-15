@@ -34,3 +34,15 @@ pub fn sample_create() -> CreateTaskForm {
     }
 }
 
+#[test]
+fn success_response_has_code_200() {
+    let json = response::success("ok", "成功");
+    assert_eq!(json.0.code, 200);
+}
+
+#[test]
+fn fail_response_has_message() {
+    let json = response::fail("失败");
+    assert_eq!(json.0.code, 500);
+    assert_eq!(json.0.msg, "失败");
+}
