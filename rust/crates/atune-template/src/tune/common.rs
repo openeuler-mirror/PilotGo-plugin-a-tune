@@ -14,3 +14,18 @@ use super::kafka::KafkaApp;
 use super::key_parameters_select::KeyParametersSelectApp;
 use super::key_parameters_select_variant::KeyParametersSelectVariantApp;
 use super::mariadb::MariadbApp;
+use super::memcached::MemcachedApp;
+use super::memory::MemoryApp;
+use super::mysql_sysbench::MysqlSysbenchApp;
+use super::nginx::NginxApp;
+use super::open_gauss::OpenGaussApp;
+use super::redis::RedisApp;
+use super::spark::SparkApp;
+use super::tensorflow_train::TensorflowTrainApp;
+use super::tidb::TidbApp;
+use super::tomcat::TomcatApp;
+
+pub const TUNE_ROOT: &str = "/tmp/tune";
+pub const TUNE_CONF_DIR: &str = "/etc/atuned/tuning/";
+pub const DOWNLOAD_PREFIX: &str = "/api/v1/download/";
+
