@@ -30,3 +30,13 @@ pub fn update_result_analysis(task_id: i32, machine_uuid: &str, result: &TuningR
     Ok(())
 }
 
+pub fn is_exist_result_analysis(task_id: i32, machine_uuid: &str) -> AtuneResult<bool> {
+    let found = with_db(|db| {
+        db.tuning_results
+            .iter()
+            .any(|row| row.task_id == task_id && row.machine_uuid == machine_uuid && row.id != 0)
+    });
+    Ok(found)
+}
+
+pub fn get_result_analysis(task_id: &str, machine_uuid: &str) -> AtuneResult<TuningResults> {
