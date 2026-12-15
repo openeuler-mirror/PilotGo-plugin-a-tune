@@ -86,3 +86,17 @@ pub struct RectConfig {
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct Result {
     pub code: i32,
+    #[serde(default)]
+    pub msg: String,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct ResultData {
+    #[serde(flatten)]
+    pub base: Result,
+    #[serde(default)]
+    pub data: Vec<Value>,
+    #[serde(default)]
+    pub ok: bool,
+    #[serde(default)]
+    pub page: usize,
