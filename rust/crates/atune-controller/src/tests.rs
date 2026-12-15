@@ -10,3 +10,15 @@ pub fn sample_tune() -> Tunes {
         custom_name: "web".to_string(),
         description: "nginx 调优".to_string(),
         work_directory: "cd /tmp/tune/nginx".to_string(),
+        prepare: "sh prepare.sh".to_string(),
+        tune: "atune-adm tuning --project nginx".to_string(),
+        restore: "atune-adm tuning --restore --project nginx".to_string(),
+        ..Tunes::default()
+    }
+}
+
+pub fn sample_install() -> InstallForm {
+    InstallForm { uuids: vec!["uuid-1".to_string()] }
+}
+
+pub fn sample_start() -> StartTaskForm {
