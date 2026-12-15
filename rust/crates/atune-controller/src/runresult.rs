@@ -16,3 +16,12 @@ pub async fn query_results(Query(query): Query<TaskIdQuery>) -> ApiJson {
         Err(err) => fail_error(&err),
     }
 }
+
+pub async fn delete_result(Json(form): Json<DeleteIds>) -> ApiJson {
+    match resultservice::delete_result(&form.ids) {
+        Ok(()) => success_empty("已删除"),
+        Err(err) => fail_error(&err),
+    }
+}
+
+pub async fn query_tune_results(Query(query): Query<TuneResultQuery>) -> ApiJson {
