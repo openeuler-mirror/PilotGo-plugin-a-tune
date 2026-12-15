@@ -69,3 +69,17 @@ impl Default for RequestClient {
         headers.insert("X-Requested-With".to_string(), "XMLHttpRequest".to_string());
         Self { base_url: String::new(), timeout: 5000, headers }
     }
+}
+
+impl RequestClient {
+    pub fn new(base_url: &str) -> Self {
+        Self { base_url: base_url.to_string(), ..Self::default() }
+    }
+
+    pub fn build(&self, spec: &RequestSpec) -> RequestSpec {
+        RequestSpec {
+            url: format!("{}{}", self.base_url, spec.url),
+            method: spec.method,
+            params: spec.params.clone(),
+            data: spec.data.clone(),
+        }
