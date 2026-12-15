@@ -11,3 +11,15 @@ pub fn reset_store() {
 
 pub fn seed_tune() -> i32 {
     reset_store();
+    let tune = Tunes {
+        tune_name: "nginx".to_string(),
+        custom_name: "web".to_string(),
+        description: "nginx tuning".to_string(),
+        work_directory: "cd /tmp/tune/nginx".to_string(),
+        prepare: "sh prepare.sh".to_string(),
+        tune: "atune-adm tuning".to_string(),
+        restore: "atune-adm tuning --restore".to_string(),
+        ..Tunes::default()
+    };
+    tunedao::save_tune(&tune).unwrap();
+    with_db(|db| db.tunes[0].id)
