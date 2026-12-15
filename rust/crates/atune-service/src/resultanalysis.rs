@@ -89,3 +89,18 @@ pub fn result_analysis(task_id: i32, machine_uuid: &str) -> AtuneResult<()> {
         tuning_result: json_to_string(&parsed.iterations),
         final_optimization_result: json_to_string(&parsed.final_optimization),
         final_evaluation_value: json_to_string(&parsed.final_evaluation),
+        baseline_performance: json_to_string(&parsed.baseline),
+        ..TuningResults::default()
+    };
+    if analysis_dao::is_exist_result_analysis(task_id, machine_uuid)? {
+        analysis_dao::update_result_analysis(task_id, machine_uuid, &tuning_result)?;
+    } else {
+        analysis_dao::save_result_analysis(&tuning_result)?;
+    }
+    Ok(())
+}
+
+pub fn get_result_analysis(task_id: &str, machine_uuid: &str) -> AtuneResult<Value> {
+    let row = analysis_dao::get_result_analysis(task_id, machine_uuid)?;
+    let mut map = Map::new();
+    map.insert("id".to_string(), serde_json::json!(row.id));
