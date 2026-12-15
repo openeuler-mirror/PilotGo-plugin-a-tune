@@ -39,3 +39,16 @@ pub fn install_sysbench_command() -> String {
 /// 生成 source_data.ini 中的一行 key=value。
 pub fn source_data_line(key: &str, value: &str) -> String {
     format!("{}={}", key, value)
+}
+
+/// tidb.sh 默认写入的 tikv 参数，保持与原脚本一致。
+pub fn default_tikv_params() -> Vec<(&'static str, &'static str)> {
+    vec![
+        ("server__grpc_concurrency", "5"),
+        ("server__scheduler_worker_pool_size", "4"),
+        ("storage_block_cache__capacity", "1"),
+        ("raftstore__region_max_size", "256"),
+    ]
+}
+
+/// 把默认参数渲染为 source_data.ini 的行集合。
