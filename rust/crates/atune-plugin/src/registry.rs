@@ -11,3 +11,16 @@ pub struct RegistryOptions {
     pub endpoints: Vec<String>,
     pub service_addr: String,
     pub service_name: String,
+    pub version: String,
+    pub menu_name: String,
+    pub icon: String,
+    pub dial_timeout: u64,
+    pub extentions: Vec<Extention>,
+    pub permissions: Vec<Permission>,
+}
+
+#[derive(Debug, Clone)]
+pub struct ServiceRegistrar {
+    options: RegistryOptions,
+}
+
