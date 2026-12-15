@@ -35,3 +35,15 @@ impl AtuneError {
         Self::NotFound(msg.into())
     }
 
+    pub fn invalid(msg: impl Into<String>) -> Self {
+        Self::Invalid(msg.into())
+    }
+
+    pub fn remote(msg: impl Into<String>) -> Self {
+        Self::Remote(msg.into())
+    }
+
+    pub fn message(&self) -> String {
+        self.to_string()
+    }
+}
