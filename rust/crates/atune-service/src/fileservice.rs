@@ -26,3 +26,17 @@ impl Response {
     pub fn is_success(&self) -> bool {
         self.status_code == 200
     }
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct UploadRequest {
+    pub method: String,
+    pub url: String,
+    pub content_type: String,
+    pub cookie: String,
+    pub body_len: usize,
+}
+
+pub fn get_upload_body(filename: &str) -> AtuneResult<(Vec<u8>, String)> {
+    let bytes = fs::read(filename)
+        .map_err(|err| AtuneError::invalid(format!("读取 {} 失败: {}", filename, err)))?;
