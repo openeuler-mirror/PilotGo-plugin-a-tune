@@ -119,3 +119,18 @@ pub fn compose_command(project: &str, detail: &str) -> String {
         detail = detail
     )
 }
+
+pub fn restore_command(project: &str) -> String {
+    format!("cd /tmp/tune/{project} && atune-adm tuning --restore --project {project}", project = project)
+}
+
+pub struct TuneGroup {
+    pub compress: CompressApp,
+    pub compress_except: CompressExceptApp,
+    pub ffmpeg: FfmpegApp,
+    pub fio: FioApp,
+    pub gcc_compile: GccComplieApp,
+    pub go_gc: GoGcApp,
+    pub graphicsmagick: GraphicsmagickApp,
+    pub iozone: IozoneApp,
+    pub kafka: KafkaApp,
