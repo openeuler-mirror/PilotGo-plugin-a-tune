@@ -62,3 +62,15 @@ impl SqlBuilder {
             .map(|value| escape_literal(value))
             .collect::<Vec<_>>()
             .join(", ");
+        self.clauses.push(format!("{} IN ({})", column, list));
+        self
+    }
+
+    pub fn build_where(&self) -> String {
+        if self.clauses.is_empty() {
+            String::new()
+        } else {
+            format!(" WHERE {}", self.clauses.join(" AND "))
+        }
+    }
+}
