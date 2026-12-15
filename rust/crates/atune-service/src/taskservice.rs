@@ -58,3 +58,18 @@ async fn run_machine(task_id: i32, uuid: &str, command: &TaskCommand) {
     match tune {
         Ok(status) if status != IS_SUCCESS_FAIL => {
             let _ = update_result_status(task_id, uuid, COMMAND_TYPE_TUNE, IS_SUCCESS_SUCCESS);
+        }
+        _ => {
+            let _ = update_result_status_for_tune(task_id, uuid, COMMAND_TYPE_TUNE, IS_SUCCESS_FAIL);
+            return;
+        }
+    }
+    let restore = run_command_and_process_result(task_id, uuid, &command.restore_command, COMMAND_TYPE_RESTORE).await;
+    match restore {
+        Ok(status) if status != IS_SUCCESS_FAIL => {
+            let _ = update_result_status(task_id, uuid, COMMAND_TYPE_RESTORE, IS_SUCCESS_SUCCESS);
+        }
+        _ => {
+            let _ = update_result_status(task_id, uuid, COMMAND_TYPE_RESTORE, IS_SUCCESS_FAIL);
+            return;
+        }
