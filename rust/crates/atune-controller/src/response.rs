@@ -11,3 +11,16 @@ pub type ApiJson = Json<ApiResponse<Value>>;
 
 pub fn to_value<T: Serialize>(data: T) -> Value {
     serde_json::to_value(data).unwrap_or(Value::Null)
+}
+
+pub fn success<T: Serialize>(data: T, msg: &str) -> ApiJson {
+    Json(ApiResponse {
+        code: 200,
+        data: Some(to_value(data)),
+        msg: msg.to_string(),
+        ok: true,
+        page: 1,
+        size: 0,
+        total: 0,
+    })
+}
