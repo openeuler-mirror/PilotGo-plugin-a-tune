@@ -11,3 +11,16 @@ pub struct InstallForm {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct StartTaskForm {
+    #[serde(rename = "tuneId", default)]
+    pub tune_id: i32,
+    #[serde(rename = "taskId", default)]
+    pub task_id: i32,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct CreateTaskForm {
+    #[serde(default)]
+    pub machine_uuids: Vec<String>,
+    #[serde(default)]
+    pub tune_id: i32,
+    #[serde(default)]
