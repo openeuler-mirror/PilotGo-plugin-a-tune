@@ -20,3 +20,13 @@ pub fn update_result_analysis(task_id: i32, machine_uuid: &str, result: &TuningR
             .tuning_results
             .iter_mut()
             .find(|row| row.task_id == task_id && row.machine_uuid == machine_uuid)
+        {
+            row.tuning_result = result.tuning_result.clone();
+            row.final_optimization_result = result.final_optimization_result.clone();
+            row.final_evaluation_value = result.final_evaluation_value.clone();
+            row.baseline_performance = result.baseline_performance.clone();
+        }
+    });
+    Ok(())
+}
+
