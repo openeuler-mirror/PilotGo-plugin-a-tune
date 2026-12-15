@@ -37,3 +37,15 @@ pub fn sysbench_vars(tables: u32, table_size: u32) -> RenderVars {
 /// 拼接 ssh 远程执行命令，处理密钥与无密钥两种情况。
 pub fn ssh_command(host: &str, key: Option<&str>, command: &str) -> String {
     match key {
+        Some(key) => format!("ssh -i {} root@{} -t \"{}\"", key, host, command),
+        None => format!("ssh root@{} -t \"{}\"", host, command),
+    }
+}
+
+/// 拼接 scp 回传结果文件的命令。
+pub fn scp_command(host: &str, key: Option<&str>, remote: &str, local: &str) -> String {
+    match key {
+        Some(key) => format!("scp -i {} root@{}:{} {}", key, host, remote, local),
+        None => format!("scp root@{}:{} {}", host, remote, local),
+    }
+}
