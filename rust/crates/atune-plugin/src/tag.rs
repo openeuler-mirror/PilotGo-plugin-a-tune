@@ -1,0 +1,10 @@
+//! 机器标签回调，对应 SDK common.Tag / OnGetTags。
+use std::sync::Arc;
+
+use serde::{Deserialize, Serialize};
+
+#[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(rename_all = "lowercase")]
+pub enum TagType {
+    Ok,
+    Error,
