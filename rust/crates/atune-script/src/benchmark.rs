@@ -20,3 +20,14 @@ pub fn benchmark_command(project: &str) -> String {
     }
 }
 
+/// httpress 压测 nginx 的命令，对应 nginx_benchmark.sh。
+pub fn httpress(url: &str) -> String {
+    format!("httpress -n 1000000 -c 512 -t 7 -k {}", url)
+}
+
+/// ab 压测 tomcat 的命令，对应 tomcat_benchmark.sh。
+pub fn ab(url: &str) -> String {
+    format!("ab -n 800000 {}", url)
+}
+
+/// redis 压测通过 benchmark.py 执行，对应 redis_benchmark.sh。
