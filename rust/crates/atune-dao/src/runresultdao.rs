@@ -110,3 +110,17 @@ pub fn get_result_by_task_id_and_uuid(task_id: i32, machine_uuid: &str, command_
 
 pub fn all_results() -> Vec<RunResult> {
     with_db(|db| db.run_results.clone())
+}
+
+pub fn task_results(task_id: i32) -> Vec<RunResult> {
+    with_db(|db| db.run_results.iter().filter(|row| row.task_id == task_id).cloned().collect())
+}
+
+pub fn touch_task(task_id: i32, task: &Tasks) {
+    with_db(|db| {
+        if let Some(row) = db.tasks.iter_mut().find(|row| row.id == task_id) {
+            row.task_status = task.task_status.clone();
+            row.update_time = now_string();
+        }
+    });
+}
