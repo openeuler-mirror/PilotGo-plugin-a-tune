@@ -24,3 +24,16 @@ impl Database {
 
     pub fn next_id(&mut self, table: &str) -> i32 {
         let entry = self.next_ids.entry(table.to_string()).or_insert(0);
+        *entry += 1;
+        *entry
+    }
+
+    pub fn count(&self, table: &str) -> usize {
+        match table {
+            "tunes" => self.tunes.len(),
+            "tasks" => self.tasks.len(),
+            "run_results" => self.run_results.len(),
+            "atune_clients" => self.atune_clients.len(),
+            "tuning_results" => self.tuning_results.len(),
+            _ => 0,
+        }
