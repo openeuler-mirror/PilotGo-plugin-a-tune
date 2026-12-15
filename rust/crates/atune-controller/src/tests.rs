@@ -22,3 +22,15 @@ pub fn sample_install() -> InstallForm {
 }
 
 pub fn sample_start() -> StartTaskForm {
+    StartTaskForm { tune_id: 1, task_id: 1 }
+}
+
+pub fn sample_create() -> CreateTaskForm {
+    CreateTaskForm {
+        machine_uuids: vec!["uuid-1".to_string()],
+        tune_id: 1,
+        task_name: "demo".to_string(),
+        description: "demo task".to_string(),
+    }
+}
+
