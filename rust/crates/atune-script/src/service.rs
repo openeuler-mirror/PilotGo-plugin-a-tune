@@ -31,3 +31,14 @@ pub fn service_unit_text() -> String {
         restart_sec = unit.restart_sec,
         workdir = unit.working_directory,
         exec = unit.exec_start,
+    )
+}
+
+/// 单元文件名。
+pub fn unit_filename() -> &'static str {
+    "PilotGo-plugin-a-tune.service"
+}
+
+/// 安装单元的目录。
+pub fn unit_dir() -> &'static str {
+    "/usr/lib/systemd/system"
