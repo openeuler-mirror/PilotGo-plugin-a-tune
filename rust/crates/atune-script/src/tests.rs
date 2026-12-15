@@ -46,3 +46,14 @@ fn project_names_are_unique() {
     dedup.sort();
     dedup.dedup();
     assert_eq!(names.len(), dedup.len());
+}
+
+#[test]
+fn render_replaces_placeholders() {
+    let vars = sysbench_vars(10, 10000);
+    let out = render("tables={tables} size={table_size}", &vars);
+    assert_eq!(out, "tables=10 size=10000");
+}
+
+#[test]
+fn prepare_placeholder_is_replaced() {
