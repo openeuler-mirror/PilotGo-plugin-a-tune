@@ -123,3 +123,18 @@ pub struct TaskDetailModel {
     pub current_uuid: String,
     pub step_command: String,
 }
+
+impl TaskDetailModel {
+    pub fn refresh(&mut self, task: Task, uuids: Vec<Value>) {
+        self.task = task;
+        self.uuids = uuids;
+    }
+
+    pub fn open_compare(&mut self, uuid: &str) {
+        self.current_uuid = uuid.to_string();
+        self.drawer = true;
+    }
+
+    pub fn open_command(&mut self, command: String) {
+        self.step_command = command;
+        self.step_drawer = true;
