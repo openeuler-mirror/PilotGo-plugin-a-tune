@@ -26,3 +26,16 @@ pub struct MysqlDbInfo {
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(default)]
+pub struct Etcd {
+    pub endpoints: Vec<String>,
+    pub service_name: String,
+    pub version: String,
+    pub menu_name: String,
+    pub icon: String,
+    pub dial_timeout: u64,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(default)]
+pub struct LogOpts {
+    pub level: String,
