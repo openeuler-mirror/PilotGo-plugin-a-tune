@@ -16,3 +16,12 @@ pub struct Cli {
     /// 跳过 etcd 服务注册，便于本地调试。
     #[arg(long = "no-etcd", default_value_t = false)]
     pub no_etcd: bool,
+
+    /// 只做初始化检查，不启动 HTTP 服务。
+    #[arg(long = "check", default_value_t = false)]
+    pub check: bool,
+}
+
+impl Cli {
+    /// 解析进程启动参数。
+    pub fn parse_args() -> Self {
