@@ -50,3 +50,15 @@ impl SqlBuilder {
         self
     }
 
+    pub fn where_like(mut self, column: &str, value: &str) -> Self {
+        self.clauses
+            .push(format!("{} LIKE {}", column, escape_literal(&format!("%{}%", value))));
+        self
+    }
+
+    pub fn where_in(mut self, column: &str, values: &[String]) -> Self {
+        let list = values
+            .iter()
+            .map(|value| escape_literal(value))
+            .collect::<Vec<_>>()
+            .join(", ");
