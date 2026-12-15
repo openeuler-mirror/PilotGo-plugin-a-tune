@@ -45,3 +45,14 @@ impl PaginationQ {
         self.page.saturating_sub(1).saturating_mul(self.page_size)
     }
 
+    pub fn limit(&self) -> usize {
+        self.page_size
+    }
+
+    pub fn total_pages(&self, total: i64) -> usize {
+        if self.page_size == 0 {
+            return 0;
+        }
+        ((total as usize) + self.page_size - 1) / self.page_size
+    }
+}
