@@ -24,3 +24,15 @@ pub fn success<T: Serialize>(data: T, msg: &str) -> ApiJson {
         total: 0,
     })
 }
+
+pub fn success_empty(msg: &str) -> ApiJson {
+    Json(ApiResponse {
+        code: 200,
+        data: None,
+        msg: msg.to_string(),
+        ok: true,
+        page: 1,
+        size: 0,
+        total: 0,
+    })
+}
