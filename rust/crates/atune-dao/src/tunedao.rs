@@ -59,3 +59,18 @@ pub fn update_tune(tune_name: &str, tune: &Tunes) -> AtuneResult<()> {
             }
             if !tune.custom_name.is_empty() {
                 row.custom_name = tune.custom_name.clone();
+            }
+            if !tune.update_time.is_empty() {
+                row.update_time = tune.update_time.clone();
+            }
+            if !tune.work_directory.is_empty() {
+                row.work_directory = tune.work_directory.clone();
+            }
+            if !tune.prepare.is_empty() {
+                row.prepare = tune.prepare.clone();
+            }
+            if !tune.tune.is_empty() {
+                row.tune = tune.tune.clone();
+            }
+            if !tune.restore.is_empty() {
+                row.restore = tune.restore.clone();
