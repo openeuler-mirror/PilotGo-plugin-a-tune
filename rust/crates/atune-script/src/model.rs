@@ -43,3 +43,17 @@ pub struct ScriptEntry {
     /// 脚本文件名，例如 prepare.sh。
     pub name: String,
     /// 脚本角色。
+    pub kind: ScriptKind,
+    /// 相对 server/template/template 的路径。
+    pub path: String,
+    /// 解释器，例如 /bin/sh 或 /usr/bin/bash。
+    pub shebang: String,
+    /// 脚本用途说明。
+    pub summary: String,
+    /// 脚本内最核心的一行命令，便于展示与复用。
+    pub command: String,
+}
+
+impl ScriptEntry {
+    /// 构造脚本条目。
+    pub fn new(
