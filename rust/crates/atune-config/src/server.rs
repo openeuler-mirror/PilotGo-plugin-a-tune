@@ -52,3 +52,16 @@ pub struct LogOpts {
 pub struct ServerConfig {
     pub plugin_atune: PluginAtune,
     pub http_server: HttpServer,
+    pub log: LogOpts,
+    pub mysql: MysqlDbInfo,
+    pub etcd: Etcd,
+}
+
+impl ServerConfig {
+    pub fn http_addr(&self) -> String {
+        self.http_server.addr.clone()
+    }
+
+    pub fn log_level(&self) -> String {
+        self.log.level.clone()
+    }
