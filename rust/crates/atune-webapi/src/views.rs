@@ -93,3 +93,18 @@ impl Default for AtuneDetailModel {
 }
 
 impl AtuneDetailModel {
+    pub fn steps(&self) -> Vec<&'static str> {
+        vec!["开始", "环境准备", "调优", "环境恢复"]
+    }
+
+    pub fn next(&mut self) {
+        self.active += 1;
+        if self.active > 3 {
+            self.active = 1;
+        }
+    }
+
+    pub fn current_shell(&self) -> &str {
+        match self.active {
+            2 => self.tune.prepare.as_str(),
+            3 => self.tune.tune.as_str(),
