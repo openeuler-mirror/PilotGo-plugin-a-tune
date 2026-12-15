@@ -68,3 +68,17 @@ pub fn delete_result(result_id: i32) -> AtuneResult<()> {
     Ok(())
 }
 
+pub fn search_result(task_id: &str, machine_uuid: &str) -> AtuneResult<Vec<RunResult>> {
+    let task_id = task_id.parse::<i32>().unwrap_or_default();
+    let rows = with_db(|db| {
+        db.run_results
+            .iter()
+            .filter(|row| row.task_id == task_id && row.machine_uuid == machine_uuid)
+            .cloned()
+            .collect::<Vec<_>>()
+    });
+    Ok(rows)
+}
+
+pub fn get_result_uuid_by_task_id(task_id: &str) -> AtuneResult<Vec<String>> {
+    let task_id = task_id.parse::<i32>().unwrap_or_default();
