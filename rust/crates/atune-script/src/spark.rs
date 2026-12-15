@@ -12,3 +12,17 @@ pub fn install_spark_command() -> String {
     command_for("spark", "install_spark.sh", "sh install_spark.sh")
 }
 
+/// 安装 HiBench。
+pub fn install_hibench_command() -> String {
+    command_for("spark", "install_hibench.sh", "sh install_hibench.sh")
+}
+
+/// 执行 HiBench 压测。
+pub fn benchmark_command() -> String {
+    command_for("spark", "spark_hibench.sh", "sh spark_hibench.sh")
+}
+
+/// 设置 spark 运行时环境变量。
+pub fn run_env_command() -> String {
+    command_for("spark", "run_env.sh", "source run_env.sh")
+}
