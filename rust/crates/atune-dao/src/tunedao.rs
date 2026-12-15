@@ -119,3 +119,18 @@ pub fn search_tune(search: &str, query: &PaginationQ) -> AtuneResult<(Vec<Tunes>
         let total = matched.len() as i64;
         (helpers::paginate(&matched, query), total)
     });
+    Ok((tunes, total))
+}
+
+pub fn query_tune_machines() -> AtuneResult<Vec<AtuneClient>> {
+    let clients = with_db(|db| db.atune_clients.clone());
+    Ok(clients)
+}
+
+pub fn get_tune_by_name(name: &str) -> Option<Tunes> {
+    with_db(|db| db.tunes.iter().find(|tune| tune.tune_name == name).cloned())
+}
+
+pub fn all_tunes() -> Vec<Tunes> {
+    with_db(|db| db.tunes.clone())
+}
