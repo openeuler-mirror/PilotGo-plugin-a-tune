@@ -24,3 +24,16 @@ pub fn create_table_sql(table: &str, columns: &[&str]) -> String {
         .map(|column| format!("  {} TEXT", escape_ident(column)))
         .collect::<Vec<_>>()
         .join(",\n");
+    format!("CREATE TABLE IF NOT EXISTS {} (\n{}\n)", escape_ident(table), body)
+}
+
+pub fn escape_ident(ident: &str) -> String {
+    format!("`{}`", ident.replace('`', "``"))
+}
+
+pub fn escape_literal(value: &str) -> String {
+    format!("'{}'", value.replace('\'', "''"))
+}
+
+#[derive(Debug, Default, Clone)]
+pub struct SqlBuilder {
