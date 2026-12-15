@@ -11,3 +11,16 @@ pub type RenderVars = BTreeMap<String, String>;
 /// 渲染 `{key}` 形式的占位符，未命中的占位符保持原样。
 pub fn render(template: &str, vars: &RenderVars) -> String {
     let mut out = template.to_string();
+    for (key, value) in vars {
+        out = out.replace(&format!("{{{}}}", key), value);
+        out = out.replace(&format!("<{}>", key), value);
+    }
+    out
+}
+
+/// prepare.sh 运行时动态替换的固定占位串。
+pub const PREPARE_PLACEHOLDER: &str = "will be replaced after running prepare.sh";
+
+/// 把 prepare 阶段生成的路径回填到脚本中。
+pub fn apply_prepare_replacements(script: &str, work_dir: &str) -> String {
+    script.replace(PREPARE_PLACEHOLDER, work_dir)
