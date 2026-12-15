@@ -12,3 +12,17 @@ pub struct PluginAtune {
 pub struct HttpServer {
     pub addr: String,
 }
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(default)]
+pub struct MysqlDbInfo {
+    #[serde(rename = "host")]
+    pub host_name: String,
+    pub port: u16,
+    pub user: String,
+    pub password: String,
+    pub database: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(default)]
