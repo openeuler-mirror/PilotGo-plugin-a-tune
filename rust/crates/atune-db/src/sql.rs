@@ -11,3 +11,16 @@ pub fn server_dsn(user: &str, password: &str, host: &str, port: u16) -> String {
     format!("{}:{}@({}:{})/?charset=utf8mb4&parseTime=true", user, password, host, port)
 }
 
+pub fn create_database_sql(database: &str) -> String {
+    format!(
+        "CREATE DATABASE IF NOT EXISTS {} DEFAULT CHARSET utf8 COLLATE utf8_general_ci",
+        escape_ident(database)
+    )
+}
+
+pub fn create_table_sql(table: &str, columns: &[&str]) -> String {
+    let body = columns
+        .iter()
+        .map(|column| format!("  {} TEXT", escape_ident(column)))
+        .collect::<Vec<_>>()
+        .join(",\n");
