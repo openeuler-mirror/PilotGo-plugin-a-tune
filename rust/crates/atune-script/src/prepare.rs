@@ -20,3 +20,14 @@ pub fn has_prepare(project: &str) -> bool {
 /// 生成执行准备脚本的命令；缺少路径时给出提示。
 pub fn prepare_command(project: &str) -> String {
     match prepare_for(project) {
+        Some(entry) => entry.executable(),
+        None => format!("echo \"{} 没有 prepare.sh\"", project),
+    }
+}
+
+/// 准备脚本通常会拷贝 server yaml 到 /etc/atuned/tuning/，这里给出统一前缀。
+pub fn install_tuning_conf(project: &str) -> String {
+    format!(
+        "cp ./{}_server.yaml /etc/atuned/tuning/",
+        project.replace('-', "_")
+    )
