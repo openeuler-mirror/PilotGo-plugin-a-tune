@@ -82,3 +82,16 @@ pub fn endpoint_paths() -> Vec<&'static str> {
         "/plugin/atune/task_run",
         "/plugin/atune/task_delete",
         "/plugin/atune/all",
+        "/plugin/atune/tunes_noPaged",
+        "/plugin/atune/info",
+        "/plugin/atune/tunes",
+        "/plugin/atune/save_tune",
+        "/plugin/atune/delete_tune",
+        "/plugin/atune/search_tune",
+        "/plugin/atune/update_tune",
+    ]
+}
+
+pub fn endpoint_count() -> usize {
+    endpoint_paths().len()
+}
