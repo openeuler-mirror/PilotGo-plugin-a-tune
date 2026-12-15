@@ -34,3 +34,14 @@ impl PoolStats {
         true
     }
 
+    pub fn release(&self) {
+        let current = self.in_use.load(Ordering::SeqCst);
+        if current > 0 {
+            self.in_use.fetch_sub(1, Ordering::SeqCst);
+        }
+    }
+
+    pub fn snapshot(&self) -> (usize, usize) {
+        (self.in_use.load(Ordering::SeqCst), self.idle.load(Ordering::SeqCst))
+    }
+}
