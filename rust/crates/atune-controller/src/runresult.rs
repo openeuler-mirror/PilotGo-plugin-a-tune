@@ -25,3 +25,12 @@ pub async fn delete_result(Json(form): Json<DeleteIds>) -> ApiJson {
 }
 
 pub async fn query_tune_results(Query(query): Query<TuneResultQuery>) -> ApiJson {
+    match resultanalysis::get_result_analysis(&query.task_id, &query.uuid) {
+        Ok(data) => success(data, "获取到调优分析详情"),
+        Err(err) => fail_error(&err),
+    }
+}
+
+pub fn empty_page() -> ApiJson {
+    paginated(Vec::<serde_json::Value>::new(), 0, &PaginationQ::default(), "暂无数据")
+}
