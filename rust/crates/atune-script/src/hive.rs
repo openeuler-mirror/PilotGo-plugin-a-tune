@@ -35,3 +35,15 @@ pub fn set_queue_depth(depth: u32) -> String {
 /// 设置 nr_requests，对应 set_nr_requests.sh。
 pub fn set_nr_requests(value: u32) -> String {
     format!("echo {} > /sys/block/sdX/queue/nr_requests", value)
+}
+
+/// 设置 max_sectors_kb，对应 set_max_sectors_kb.sh。
+pub fn set_max_sectors_kb(value: u32) -> String {
+    format!("echo {} > /sys/block/sdX/queue/max_sectors_kb", value)
+}
+
+/// 设置 rotational，对应 set_rotational.sh。
+pub fn set_rotational(value: u32) -> String {
+    format!("echo {} > /sys/block/sdX/queue/rotational", value)
+}
+
