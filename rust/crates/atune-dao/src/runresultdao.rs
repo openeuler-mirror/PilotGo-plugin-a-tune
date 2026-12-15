@@ -96,3 +96,17 @@ pub fn get_result_uuid_by_task_id(task_id: &str) -> AtuneResult<Vec<String>> {
 pub fn get_result_by_task_id_and_uuid(task_id: i32, machine_uuid: &str, command_type: &str) -> AtuneResult<String> {
     let stdout = with_db(|db| {
         db.run_results
+            .iter()
+            .find(|row| {
+                row.task_id == task_id
+                    && row.machine_uuid == machine_uuid
+                    && row.command_type == command_type
+            })
+            .map(|row| row.stdout.clone())
+            .unwrap_or_default()
+    });
+    Ok(stdout)
+}
+
+pub fn all_results() -> Vec<RunResult> {
+    with_db(|db| db.run_results.clone())
