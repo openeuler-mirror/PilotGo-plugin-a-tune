@@ -1,0 +1,11 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/atune-common",
+    "crates/atune-config",
+    "crates/atune-model",
+    "crates/atune-db",
+    "crates/atune-dao",
+    "crates/atune-plugin",
+    "crates/atune-service",
+    "crates/atune-template",
