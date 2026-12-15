@@ -50,3 +50,16 @@ impl Database {
     }
 }
 
+static DB: Lazy<Mutex<Database>> = Lazy::new(|| Mutex::new(Database::new()));
+
+pub fn with_db<T>(f: impl FnOnce(&mut Database) -> T) -> T {
+    let mut guard = DB.lock().unwrap_or_else(|err| err.into_inner());
+    f(&mut guard)
+}
+
+pub fn mark_initialized() {
+    with_db(|db| db.initialized = true);
+}
+
+pub fn reset() {
+    with_db(|db| db.reset());
