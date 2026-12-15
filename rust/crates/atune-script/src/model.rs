@@ -99,3 +99,17 @@ impl ScriptEntry {
             format!("{} {}", self.shebang, self.path)
         }
     }
+}
+
+/// systemd 单元描述，对应 server/scripts/PilotGo-plugin-a-tune.service。
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ServiceUnit {
+    pub description: String,
+    pub requires: String,
+    pub after: String,
+    pub service_type: String,
+    pub restart: String,
+    pub restart_sec: String,
+    pub working_directory: String,
+    pub exec_start: String,
+}
