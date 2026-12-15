@@ -48,3 +48,15 @@ pub fn fail_error(err: &AtuneError) -> ApiJson {
 pub fn paginated<T: Serialize>(data: T, total: i64, query: &PaginationQ, msg: &str) -> ApiJson {
     Json(ApiResponse {
         code: 200,
+        data: Some(to_value(data)),
+        msg: msg.to_string(),
+        ok: true,
+        page: query.page,
+        size: query.page_size,
+        total,
+    })
+}
+
+pub fn param_error() -> ApiJson {
+    fail("parameter error")
+}
