@@ -26,3 +26,17 @@ impl MysqlManager {
         Self {
             ip: conf.host_name.clone(),
             port: conf.port,
+            user_name: conf.user.clone(),
+            pass_word: conf.password.clone(),
+            db_name: conf.database.clone(),
+            pool: PoolConfig::default(),
+            connected: false,
+        }
+    }
+
+    pub fn dsn(&self) -> String {
+        sql::dsn(&self.user_name, &self.pass_word, &self.ip, self.port, &self.db_name)
+    }
+
+    pub fn ensure_database_sql(&self) -> String {
+        sql::create_database_sql(&self.db_name)
