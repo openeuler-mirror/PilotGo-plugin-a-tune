@@ -41,3 +41,13 @@ pub fn set_config(cfg: ServerConfig) {
 pub fn config() -> ServerConfig {
     try_config().unwrap_or_else(crate::defaults::server_config)
 }
+
+pub fn try_config() -> Option<ServerConfig> {
+    let guard = GLOBAL_CONFIG.read().unwrap_or_else(|e| e.into_inner());
+    guard.clone()
+}
+
+pub fn reset() {
+    let mut guard = GLOBAL_CONFIG.write().unwrap_or_else(|e| e.into_inner());
+    *guard = None;
+}
