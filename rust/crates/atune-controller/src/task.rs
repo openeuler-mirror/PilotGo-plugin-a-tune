@@ -23,3 +23,15 @@ pub async fn start_task(Json(form): Json<StartTaskForm>) -> ApiJson {
     };
     if let Err(err) = taskservice::update_task_status(form.task_id, atune_service::TASK_RUNNING) {
         return fail_error(&err);
+    }
+    match taskservice::run_task(form.task_id, form.tune_id, commands, uuids).await {
+        Ok(()) => success_empty("已启动执行任务"),
+        Err(err) => fail_error(&err),
+    }
+}
+
+pub async fn creat_task(Json(form): Json<CreateTaskForm>) -> ApiJson {
+    match taskservice::save_task(&form.task_name, &form.description, &form.machine_uuids, form.tune_id) {
+        Ok(()) => success_empty("指令下发完成"),
+        Err(err) => fail_error(&err),
+    }
