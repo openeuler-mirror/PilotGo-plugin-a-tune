@@ -44,3 +44,18 @@ pub fn save_tune(tune: &Tunes) -> AtuneResult<()> {
     with_db(|db| {
         let mut row = tune.clone();
         if row.id == 0 {
+            row.id = db.next_id("tunes");
+        }
+        db.tunes.push(row);
+    });
+    Ok(())
+}
+
+pub fn update_tune(tune_name: &str, tune: &Tunes) -> AtuneResult<()> {
+    let updated = with_db(|db| {
+        if let Some(row) = db.tunes.iter_mut().find(|row| row.tune_name == tune_name) {
+            if !tune.description.is_empty() {
+                row.description = tune.description.clone();
+            }
+            if !tune.custom_name.is_empty() {
+                row.custom_name = tune.custom_name.clone();
