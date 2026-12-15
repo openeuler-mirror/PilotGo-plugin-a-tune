@@ -82,3 +82,17 @@ pub fn search_result(task_id: &str, machine_uuid: &str) -> AtuneResult<Vec<RunRe
 
 pub fn get_result_uuid_by_task_id(task_id: &str) -> AtuneResult<Vec<String>> {
     let task_id = task_id.parse::<i32>().unwrap_or_default();
+    let mut uuids: Vec<String> = Vec::new();
+    with_db(|db| {
+        for row in db.run_results.iter().filter(|row| row.task_id == task_id) {
+            if !uuids.contains(&row.machine_uuid) {
+                uuids.push(row.machine_uuid.clone());
+            }
+        }
+    });
+    Ok(uuids)
+}
+
+pub fn get_result_by_task_id_and_uuid(task_id: i32, machine_uuid: &str, command_type: &str) -> AtuneResult<String> {
+    let stdout = with_db(|db| {
+        db.run_results
