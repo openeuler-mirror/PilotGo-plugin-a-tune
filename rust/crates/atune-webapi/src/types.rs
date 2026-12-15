@@ -72,3 +72,17 @@ impl Task {
 }
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
+pub struct RectConfig {
+    pub x: f64,
+    pub y: f64,
+    pub width: f64,
+    pub height: f64,
+    pub fill: String,
+    pub stroke: String,
+    pub shadow_blur: f64,
+    pub corner_radius: f64,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct Result {
+    pub code: i32,
