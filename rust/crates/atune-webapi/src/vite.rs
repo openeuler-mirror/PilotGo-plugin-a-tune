@@ -50,3 +50,16 @@ pub fn default_config() -> ViteConfig {
 
 pub fn rewrite_path(path: &str) -> String {
     path.replacen("/plugin/atune", "", 1)
+}
+
+pub fn proxy_for(path: &str) -> Option<&'static str> {
+    if path.starts_with("/plugin/atune") {
+        Some("http://localhost:8099")
+    } else {
+        None
+    }
+}
+
+pub fn static_prefix() -> String {
+    format!("{}{}", default_config().base, default_config().build.assets_dir)
+}
