@@ -34,3 +34,15 @@ impl<T> ApiResponse<T> {
             data: None,
             msg: msg.into(),
             ok: false,
+            page: 1,
+            size: 0,
+            total: 0,
+        }
+    }
+
+    pub fn paginated(data: T, total: i64, query: &PaginationQ) -> Self {
+        Self {
+            code: 200,
+            data: Some(data),
+            msg: "查询成功".to_string(),
+            ok: true,
