@@ -74,3 +74,18 @@ pub fn update_tune(tune_name: &str, tune: &Tunes) -> AtuneResult<()> {
             }
             if !tune.restore.is_empty() {
                 row.restore = tune.restore.clone();
+            }
+            row.notes = tune.notes.clone();
+            true
+        } else {
+            false
+        }
+    });
+    if updated {
+        Ok(())
+    } else {
+        Err(AtuneError::not_found(format!("调优模板 {} 不存在", tune_name)))
+    }
+}
+
+pub fn delete_tune(tune_id: i32) -> AtuneResult<()> {
