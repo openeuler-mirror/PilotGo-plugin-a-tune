@@ -8,3 +8,13 @@ use serde::{Deserialize, Serialize};
 pub enum TagType {
     Ok,
     Error,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+pub struct Tag {
+    #[serde(rename = "UUID")]
+    pub uuid: String,
+    #[serde(rename = "Type")]
+    pub tag_type: TagType,
+    #[serde(rename = "Data")]
+    pub data: String,
