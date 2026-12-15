@@ -54,3 +54,17 @@ pub fn update_result(task_id: i32, machine_uuid: &str, command_type: &str, resul
                 row.stdout = result.stdout.clone();
             }
             if result.retcode != 0 {
+                row.retcode = result.retcode;
+            }
+        }
+    });
+    Ok(())
+}
+
+pub fn delete_result(result_id: i32) -> AtuneResult<()> {
+    with_db(|db| {
+        db.run_results.retain(|row| row.id != result_id);
+    });
+    Ok(())
+}
+
