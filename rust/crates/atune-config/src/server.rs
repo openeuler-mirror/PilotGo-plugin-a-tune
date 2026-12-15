@@ -39,3 +39,16 @@ pub struct Etcd {
 #[serde(default)]
 pub struct LogOpts {
     pub level: String,
+    pub path: String,
+    pub max_size: u64,
+    pub max_backups: i32,
+    pub max_age: i32,
+    pub compress: bool,
+    pub stdout: bool,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
+#[serde(default)]
+pub struct ServerConfig {
+    pub plugin_atune: PluginAtune,
+    pub http_server: HttpServer,
