@@ -58,3 +58,17 @@ pub struct Task {
     pub description: String,
 }
 
+impl Task {
+    pub fn progress(&self) -> i32 {
+        if self.uuid_count <= 0 {
+            return 0;
+        }
+        (self.success_count * 100) / self.uuid_count
+    }
+
+    pub fn is_running(&self) -> bool {
+        self.task_status == "运行中"
+    }
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
