@@ -25,3 +25,11 @@ pub struct Cli {
 impl Cli {
     /// 解析进程启动参数。
     pub fn parse_args() -> Self {
+        Self::parse()
+    }
+
+    /// 返回生效的配置文件路径。
+    pub fn config_path(&self) -> &str {
+        self.config.as_str()
+    }
+}
