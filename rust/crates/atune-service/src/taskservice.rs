@@ -13,3 +13,18 @@ use crate::resultanalysis::result_analysis;
 use crate::resultservice::*;
 
 pub async fn run_task(
+    task_id: i32,
+    tune_id: i32,
+    commands: HashMap<i32, TaskCommand>,
+    machine_uuids: Vec<String>,
+) -> AtuneResult<()> {
+    if machine_uuids.is_empty() {
+        return Err(AtuneError::invalid("机器uuid未选中"));
+    }
+    let command = commands
+        .get(&tune_id)
+        .cloned()
+        .ok_or_else(|| AtuneError::not_found(format!("调优模板 {} 没有命令", tune_id)))?;
+    let mut handles = Vec::new();
+    for uuid in machine_uuids.iter().cloned() {
+        let command = command.clone();
