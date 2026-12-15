@@ -16,3 +16,12 @@ pub fn shell_escape(value: &str) -> String {
 }
 
 pub fn short(value: &str, max: usize) -> String {
+    let chars: Vec<char> = value.chars().collect();
+    if chars.len() <= max {
+        return value.to_string();
+    }
+    let mut out: String = chars.into_iter().take(max).collect();
+    out.push_str("...");
+    out
+}
+
