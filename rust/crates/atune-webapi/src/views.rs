@@ -14,3 +14,19 @@ pub struct AtuneListModel {
     pub width: String,
     pub is_update: bool,
 }
+
+impl Default for AtuneListModel {
+    fn default() -> Self {
+        Self {
+            tunes: Vec::new(),
+            selected: None,
+            dialog_visible: false,
+            dialog_type: "edit".to_string(),
+            title: "调优模板信息".to_string(),
+            width: "50%".to_string(),
+            is_update: false,
+        }
+    }
+}
+
+impl AtuneListModel {
