@@ -37,3 +37,16 @@ pub fn escape_literal(value: &str) -> String {
 
 #[derive(Debug, Default, Clone)]
 pub struct SqlBuilder {
+    clauses: Vec<String>,
+}
+
+impl SqlBuilder {
+    pub fn new() -> Self {
+        Self::default()
+    }
+
+    pub fn where_eq(mut self, column: &str, value: &str) -> Self {
+        self.clauses.push(format!("{} = {}", column, escape_literal(value)));
+        self
+    }
+
