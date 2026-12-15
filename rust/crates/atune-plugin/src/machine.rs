@@ -25,3 +25,12 @@ impl MachineNode {
             hostname: uuid.to_string(),
         }
     }
+
+    pub fn unknown(uuid: &str) -> Self {
+        Self::new(uuid, "127.0.0.1")
+    }
+
+    pub fn is_valid(&self) -> bool {
+        !self.uuid.is_empty()
+    }
+}
