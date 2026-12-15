@@ -54,3 +54,16 @@ async fn serve(
         signal = wait_for_shutdown() => {
             let signal = signal?;
             shutdown::shutdown(registrar, signal);
+        }
+    }
+    Ok(())
+}
+
+/// 不启动服务时，仅校验配置是否可用。
+pub fn validate(cli: &Cli) -> AtuneResult<()> {
+    let cfg = bootstrap::init_config(cli.config_path())?;
+    if cfg.http_addr().is_empty() {
+        return Err(AtuneError::config("http_server.addr 不能为空"));
+    }
+    Ok(())
+}
