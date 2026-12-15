@@ -56,3 +56,17 @@ pub fn get_tune_info(tune_name: &str) -> Option<Value> {
         TIDB => serde_json::to_value(group.tidb.info()).ok()?,
         TOMCAT => serde_json::to_value(group.tomcat.info()).ok()?,
         _ => return None,
+    };
+    Some(value)
+}
+
+pub fn prepare(tune_name: &str) -> AtuneResult<()> {
+    match tune_name {
+        GCC_COMPILE => TUNE_GROUP_APP.gcc_compile.prepare(),
+        _ => Ok(()),
+    }
+}
+
+pub fn start_tune(tune_name: &str) -> AtuneResult<()> {
+    match tune_name {
+        GCC_COMPILE => TUNE_GROUP_APP.gcc_compile.start_tune(),
