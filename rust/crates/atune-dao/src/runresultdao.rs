@@ -26,3 +26,17 @@ pub fn update_task_result_count(task_id: i32) -> AtuneResult<()> {
                     && row.is_success == "success"
             })
             .count() as i32;
+        if let Some(task) = db.tasks.iter_mut().find(|task| task.id == task_id) {
+            task.success_count = success_count;
+            task.update_time = now_string();
+        }
+    });
+    Ok(())
+}
+
+pub fn update_result(task_id: i32, machine_uuid: &str, command_type: &str, result: &RunResult) -> AtuneResult<()> {
+    with_db(|db| {
+        if let Some(row) = db.run_results.iter_mut().find(|row| {
+            row.task_id == task_id
+                && row.machine_uuid == machine_uuid
+                && row.command_type == command_type
