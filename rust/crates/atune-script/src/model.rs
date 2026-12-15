@@ -57,3 +57,17 @@ pub struct ScriptEntry {
 impl ScriptEntry {
     /// 构造脚本条目。
     pub fn new(
+        project: &str,
+        name: &str,
+        kind: ScriptKind,
+        path: &str,
+        shebang: &str,
+        summary: &str,
+        command: &str,
+    ) -> Self {
+        Self {
+            project: project.to_string(),
+            name: name.to_string(),
+            kind,
+            path: path.to_string(),
+            shebang: shebang.to_string(),
