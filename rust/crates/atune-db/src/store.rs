@@ -11,3 +11,16 @@ pub struct Database {
     pub tunes: Vec<Tunes>,
     pub run_results: Vec<RunResult>,
     pub tasks: Vec<Tasks>,
+    pub atune_clients: Vec<AtuneClient>,
+    pub tuning_results: Vec<TuningResults>,
+    pub next_ids: HashMap<String, i32>,
+    pub initialized: bool,
+}
+
+impl Database {
+    pub fn new() -> Self {
+        Self::default()
+    }
+
+    pub fn next_id(&mut self, table: &str) -> i32 {
+        let entry = self.next_ids.entry(table.to_string()).or_insert(0);
