@@ -12,3 +12,16 @@ pub fn get_command_by_id(tune_id: i32) -> AtuneResult<HashMap<i32, TaskCommand>>
     tunedao::get_tune_command_by_id(tune_id)
 }
 
+pub fn query_tunes_no_paged() -> AtuneResult<Vec<Tunes>> {
+    tunedao::query_tunes_no_paged()
+}
+
+pub fn query_tunes(query: &PaginationQ) -> AtuneResult<(Vec<Tunes>, i64)> {
+    tunedao::query_tunes(query)
+}
+
+pub fn save_tune(tune: Tunes) -> AtuneResult<()> {
+    if tune.tune_name.trim().is_empty() {
+        return Err(AtuneError::invalid("内容为空，请检查输入内容"));
+    }
+    let row = Tunes {
