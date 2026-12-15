@@ -9,3 +9,14 @@ use axum::response::{Html, IntoResponse, Response};
 pub const STATIC_DIR: &str = "../web/dist/static";
 pub const INDEX_FILE: &str = "../web/dist/index.html";
 
+pub fn read_index() -> String {
+    fs::read_to_string(INDEX_FILE).unwrap_or_else(|_| {
+        "<html><body><h1>PilotGo a-tune</h1><p>web/dist/index.html 未构建</p></body></html>"
+            .to_string()
+    })
+}
+
+pub async fn serve_index() -> Html<String> {
+    Html(read_index())
+}
+
