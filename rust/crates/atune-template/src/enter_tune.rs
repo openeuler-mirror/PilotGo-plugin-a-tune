@@ -28,3 +28,17 @@ pub const TENSORFLOW_TRAIN: &str = "tensorflow_train";
 pub const TIDB: &str = "tidb";
 pub const TOMCAT: &str = "tomcat";
 
+pub fn get_tune_info(tune_name: &str) -> Option<Value> {
+    let group = &*TUNE_GROUP_APP;
+    let value = match tune_name {
+        COMPRESS => serde_json::to_value(group.compress.info()).ok()?,
+        COMPRESS_EXCEPT => serde_json::to_value(group.compress_except.info()).ok()?,
+        FFMEG => serde_json::to_value(group.ffmpeg.info()).ok()?,
+        FIO => serde_json::to_value(group.fio.info()).ok()?,
+        GCC_COMPILE => serde_json::to_value(group.gcc_compile.info()).ok()?,
+        GO_GC => serde_json::to_value(group.go_gc.info()).ok()?,
+        GRAPHICSMAGICK => serde_json::to_value(group.graphicsmagick.info()).ok()?,
+        IOZONE => serde_json::to_value(group.iozone.info()).ok()?,
+        KAFKA => serde_json::to_value(group.kafka.info()).ok()?,
+        KEY_PARAMETERS_SELECT => serde_json::to_value(group.key_parameters_select.info()).ok()?,
+        KEY_PARAMETERS_SELECT_VARIANT => {
