@@ -44,3 +44,18 @@ pub fn parse_tuning_log(log: &str) -> ParsedTuning {
             }
         } else if line.contains("recommand parameters") {
             if let Some(caps) = RE_PARAMS.captures(line) {
+                let input = caps.get(1).map(|m| m.as_str()).unwrap_or_default();
+                current.recommand_parameters = to_value(extract_key_value(input));
+            }
+        } else if line.contains("th evaluation value") {
+            if let Some(caps) = RE_EVALUATION.captures(line) {
+                let value = caps.get(1).map(|m| m.as_str()).unwrap_or_default();
+                if let Some(pair) = RE_PAIR.captures(value) {
+                    let eval = pair.get(1).map(|m| m.as_str()).unwrap_or_default();
+                    let percent = pair.get(2).map(|m| m.as_str()).unwrap_or_default();
+                    current.evaluation_value = to_value(extract_key_value(eval));
+                    current.performance_improvement = serde_json::json!(
+                        percent.trim_end_matches('%').parse::<f64>().unwrap_or(0.0)
+                    );
+                    parsed.iterations.push(current.clone());
+                }
