@@ -26,3 +26,16 @@ pub fn auto_run_command() -> String {
     script_or("tidb", "auto_run.sh", "sh auto_run.sh")
 }
 
+/// 安装 tidb 组件。
+pub fn install_tidb_command() -> String {
+    script_or("tidb", "install-tidb.sh", "sh install-tidb.sh")
+}
+
+/// 安装 sysbench。
+pub fn install_sysbench_command() -> String {
+    script_or("tidb", "install-sysbench.sh", "sh install-sysbench.sh")
+}
+
+/// 生成 source_data.ini 中的一行 key=value。
+pub fn source_data_line(key: &str, value: &str) -> String {
+    format!("{}={}", key, value)
