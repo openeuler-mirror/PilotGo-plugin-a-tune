@@ -46,3 +46,19 @@ impl AtuneListModel {
 
     pub fn close(&mut self) {
         self.dialog_visible = false;
+    }
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct TaskListModel {
+    pub tasks: Vec<Task>,
+    pub all_tune: Vec<String>,
+    pub dialog_visible: bool,
+}
+
+impl Default for TaskListModel {
+    fn default() -> Self {
+        Self { tasks: Vec::new(), all_tune: Vec::new(), dialog_visible: false }
+    }
+}
+
