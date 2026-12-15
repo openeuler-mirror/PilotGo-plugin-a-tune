@@ -31,3 +31,13 @@ pub fn read_config(path: &str) -> AtuneResult<ServerConfig> {
     let cfg: ServerConfig = serde_yaml::from_str(&content)
         .map_err(|err| AtuneError::config(format!("yaml 解析失败: {}", err)))?;
     Ok(crate::env::apply_env(cfg))
+}
+
+pub fn set_config(cfg: ServerConfig) {
+    let mut guard = GLOBAL_CONFIG.write().unwrap_or_else(|e| e.into_inner());
+    *guard = Some(cfg);
+}
+
+pub fn config() -> ServerConfig {
+    try_config().unwrap_or_else(crate::defaults::server_config)
+}
