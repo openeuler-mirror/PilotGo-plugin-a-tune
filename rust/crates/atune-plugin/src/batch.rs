@@ -9,3 +9,14 @@ pub struct Batch {
     pub machine_uuids: Vec<String>,
 }
 
+impl Batch {
+    pub fn one(uuid: &str) -> Self {
+        Self { machine_uuids: vec![uuid.to_string()] }
+    }
+
+    pub fn len(&self) -> usize {
+        self.machine_uuids.len()
+    }
+
+    pub fn is_empty(&self) -> bool {
+        self.machine_uuids.is_empty()
