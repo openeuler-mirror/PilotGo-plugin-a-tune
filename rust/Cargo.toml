@@ -20,3 +20,14 @@ members = [
 version = "0.1.0"
 edition = "2021"
 license = "Mulan Permissive Software License, Version 2"
+repository = "https://gitee.com/openeuler/PilotGo-plugin-a-tune"
+rust-version = "1.66.1"
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+serde_yaml = "0.9"
+thiserror = "1"
+once_cell = "1"
+regex = "1"
+chrono = { version = "0.4", features = ["serde"] }
