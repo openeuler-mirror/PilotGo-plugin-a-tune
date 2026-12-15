@@ -77,3 +77,16 @@ pub fn search_tune(search: &str, query: &PaginationQ) -> AtuneResult<(Vec<Tunes>
 pub fn query_tune_machines() -> AtuneResult<Vec<MachineNode>> {
     let clients = tunedao::query_tune_machines()?;
     if clients.is_empty() {
+        return Ok(Vec::new());
+    }
+    let client = global_client();
+    let mut machines = Vec::new();
+    for item in clients {
+        let node = match &client {
+            Some(client) => client.machine_info_by_uuid(&item.machine_uuid)?,
+            None => MachineNode::unknown(&item.machine_uuid),
+        };
+        machines.push(node);
+    }
+    Ok(machines)
+}
