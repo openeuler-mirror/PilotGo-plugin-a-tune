@@ -27,3 +27,12 @@ pub struct Tunes {
     pub notes: String,
 }
 
+impl Tunes {
+    pub fn task_command(&self) -> String {
+        format!("{} && {}", self.work_directory, self.prepare)
+    }
+
+    pub fn is_valid(&self) -> bool {
+        !self.tune_name.trim().is_empty()
+    }
+}
