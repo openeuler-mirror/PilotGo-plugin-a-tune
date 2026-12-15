@@ -37,3 +37,16 @@ impl TablePage {
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct ButtonProps {
     pub size: String,
+    pub round: bool,
+    pub disabled: bool,
+    pub button_type: String,
+}
+
+impl ButtonProps {
+    pub fn small() -> Self {
+        Self { size: "small".to_string(), ..Self::default() }
+    }
+
+    pub fn disabled(mut self, value: bool) -> Self {
+        self.disabled = value;
+        self
