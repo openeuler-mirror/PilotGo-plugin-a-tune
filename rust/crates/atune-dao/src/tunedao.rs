@@ -29,3 +29,18 @@ pub fn get_tune_command_by_id(tune_id: i32) -> AtuneResult<HashMap<i32, TaskComm
 
 pub fn query_tunes_no_paged() -> AtuneResult<Vec<Tunes>> {
     let tunes = with_db(|db| db.tunes.clone());
+    Ok(tunes)
+}
+
+pub fn query_tunes(query: &PaginationQ) -> AtuneResult<(Vec<Tunes>, i64)> {
+    let (tunes, total) = with_db(|db| {
+        let total = db.tunes.len() as i64;
+        (helpers::paginate(&db.tunes, query), total)
+    });
+    Ok((tunes, total))
+}
+
+pub fn save_tune(tune: &Tunes) -> AtuneResult<()> {
+    with_db(|db| {
+        let mut row = tune.clone();
+        if row.id == 0 {
