@@ -34,3 +34,14 @@ impl PaginationQ {
         }
         if self.page_size == 0 {
             self.page_size = 10;
+        }
+        if self.page_size > 1000 {
+            self.page_size = 1000;
+        }
+        self
+    }
+
+    pub fn offset(&self) -> usize {
+        self.page.saturating_sub(1).saturating_mul(self.page_size)
+    }
+
