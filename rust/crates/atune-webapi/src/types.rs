@@ -28,3 +28,18 @@ pub struct Atune {
     pub note: String,
 }
 
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct Task {
+    #[serde(default)]
+    pub id: i32,
+    #[serde(default)]
+    pub uuid_count: i32,
+    #[serde(default)]
+    pub success_count: i32,
+    #[serde(default)]
+    pub task_name: String,
+    #[serde(default)]
+    pub command: String,
+    #[serde(default)]
+    pub task_status: String,
+    #[serde(default)]
