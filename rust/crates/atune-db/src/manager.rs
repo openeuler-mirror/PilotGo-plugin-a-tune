@@ -67,3 +67,16 @@ pub fn mysqldb_init(conf: &MysqlDbInfo) -> AtuneResult<()> {
     manager.connect()?;
     {
         let mut guard = GLOBAL_MANAGER.write().unwrap_or_else(|e| e.into_inner());
+        *guard = Some(manager);
+    }
+    migrate::run_all()?;
+    Ok(())
+}
+
+pub fn ensure_database(conf: &MysqlDbInfo) -> AtuneResult<String> {
+    if conf.database.is_empty() {
+        return Err(AtuneError::config("mysql.database 不能为空"));
+    }
+    Ok(sql::create_database_sql(&conf.database))
+}
+
