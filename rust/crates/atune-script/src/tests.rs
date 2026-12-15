@@ -10,3 +10,15 @@ fn catalog_is_not_empty() {
 }
 
 #[test]
+fn every_entry_has_project_and_path() {
+    for entry in catalog() {
+        assert!(!entry.project.is_empty());
+        assert!(!entry.path.is_empty());
+        assert!(entry.path.contains('/'));
+    }
+}
+
+#[test]
+fn prepare_scripts_are_classified() {
+    let prepares = catalog_by_kind(ScriptKind::Prepare);
+    assert!(!prepares.is_empty());
