@@ -137,3 +137,18 @@ impl PluginClient {
     }
 }
 
+static GLOBAL_CLIENT: Lazy<RwLock<Option<PluginClient>>> = Lazy::new(|| RwLock::new(None));
+
+pub fn set_global_client(client: PluginClient) {
+    let mut guard = GLOBAL_CLIENT.write().unwrap_or_else(|e| e.into_inner());
+    *guard = Some(client);
+}
+
+pub fn global_client() -> Option<PluginClient> {
+    let guard = GLOBAL_CLIENT.read().unwrap_or_else(|e| e.into_inner());
+    guard.clone()
+}
+
+pub fn client() -> AtuneResult<PluginClient> {
+    global_client().ok_or_else(|| AtuneError::remote("插件客户端尚未初始化"))
+}
