@@ -35,3 +35,15 @@ fn tune_crud_roundtrip() {
     let commands = tunedao::get_tune_command_by_id(id).unwrap();
     assert!(commands.contains_key(&id));
 }
+
+#[test]
+fn atune_client_lifecycle() {
+    reset_store();
+    let client = AtuneClient::new("uuid-1");
+    assert!(!atunemanagedao::is_exist("uuid-1").unwrap());
+    atunemanagedao::add_atune_client_list(&client).unwrap();
+    assert!(atunemanagedao::is_exist("uuid-1").unwrap());
+    atunemanagedao::delete_atune_client_list(&client).unwrap();
+    assert!(!atunemanagedao::is_exist("uuid-1").unwrap());
+}
+
