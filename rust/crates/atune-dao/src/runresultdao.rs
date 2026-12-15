@@ -40,3 +40,17 @@ pub fn update_result(task_id: i32, machine_uuid: &str, command_type: &str, resul
             row.task_id == task_id
                 && row.machine_uuid == machine_uuid
                 && row.command_type == command_type
+        }) {
+            if !result.is_success.is_empty() {
+                row.is_success = result.is_success.clone();
+            }
+            if !result.start_time.is_empty() {
+                row.start_time = result.start_time.clone();
+            }
+            if !result.end_time.is_empty() {
+                row.end_time = result.end_time.clone();
+            }
+            if !result.stdout.is_empty() {
+                row.stdout = result.stdout.clone();
+            }
+            if result.retcode != 0 {
