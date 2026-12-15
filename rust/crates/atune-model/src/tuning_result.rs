@@ -8,3 +8,13 @@ pub struct TuningIterResult {
     pub tuning_step: String,
     #[serde(rename = "recommand_parameters", default)]
     pub recommand_parameters: Value,
+    #[serde(rename = "evaluation_value", default)]
+    pub evaluation_value: Value,
+    #[serde(rename = "performance_improvement", default)]
+    pub performance_improvement: Value,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
+pub struct TuningResults {
+    #[serde(default)]
+    pub id: i32,
