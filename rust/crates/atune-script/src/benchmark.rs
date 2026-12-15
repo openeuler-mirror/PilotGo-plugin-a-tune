@@ -31,3 +31,14 @@ pub fn ab(url: &str) -> String {
 }
 
 /// redis 压测通过 benchmark.py 执行，对应 redis_benchmark.sh。
+pub fn redis_benchmark(host: &str) -> String {
+    format!("ssh root@{} -t /usr/bin/python3 /root/benchmark.py", host)
+}
+
+/// 解析压测日志中的耗时行，返回包含关键字的行集合。
+pub fn extract_metric_lines(log: &str, keyword: &str) -> Vec<String> {
+    log.lines()
+        .filter(|line| line.contains(keyword))
+        .map(|line| line.trim().to_string())
+        .collect()
+}
