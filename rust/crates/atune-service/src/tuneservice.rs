@@ -51,3 +51,16 @@ pub fn delete_tune(tune_ids: &[i32]) -> AtuneResult<()> {
     }
     if !not_deleted.is_empty() {
         return Err(AtuneError::database("模板已被任务绑定，不能删除"));
+    }
+    Ok(())
+}
+
+pub fn update_tune(tune: Tunes) -> AtuneResult<()> {
+    let row = Tunes {
+        description: tune.description,
+        custom_name: tune.custom_name,
+        update_time: now_string(),
+        work_directory: tune.work_directory,
+        prepare: tune.prepare,
+        tune: tune.tune,
+        restore: tune.restore,
