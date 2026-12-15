@@ -63,3 +63,15 @@ pub fn register_service(cfg: &ServerConfig) -> AtuneResult<ServiceRegistrar> {
 pub fn init_client(cfg: &ServerConfig) -> AtuneResult<PluginClient> {
     let client = PluginClient::new(cfg.etcd.service_name.clone(), "etcd")?;
     set_global_client(client.clone());
+    Ok(client)
+}
+
+/// 注册标签回调并拉取标签。
+pub fn init_tags() {
+    get_tags();
+}
+
+/// 在缺失配置时使用的默认配置。
+pub fn fallback_config() -> ServerConfig {
+    defaults::server_config()
+}
