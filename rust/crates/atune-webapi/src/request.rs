@@ -27,3 +27,17 @@ pub struct RequestSpec {
     pub url: String,
     pub method: HttpMethod,
     #[serde(skip_serializing_if = "Option::is_none")]
+    pub params: Option<Value>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub data: Option<Value>,
+}
+
+impl RequestSpec {
+    pub fn new(url: &str, method: HttpMethod) -> Self {
+        Self { url: url.to_string(), method, params: None, data: None }
+    }
+
+    pub fn get(url: &str, params: Option<Value>) -> Self {
+        Self { url: url.to_string(), method: HttpMethod::Get, params, data: None }
+    }
+
