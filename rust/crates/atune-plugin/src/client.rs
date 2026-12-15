@@ -92,3 +92,18 @@ impl PluginClient {
             let output = Command::new("sh").arg("-c").arg(command).output().await;
             match output {
                 Ok(output) => {
+                    let stdout = String::from_utf8_lossy(&output.stdout).to_string();
+                    let stderr = String::from_utf8_lossy(&output.stderr).to_string();
+                    let retcode = output.status.code().unwrap_or(-1);
+                    results.push(CmdResult { machine_uuid: uuid.clone(), retcode, stdout, stderr });
+                }
+                Err(err) => results.push(CmdResult::failed(uuid, err.to_string())),
+            }
+        }
+        Ok(results)
+    }
+
+    pub fn run_command_async(&self, batch: &Batch, command: &str, callback: ResultCallback) -> AtuneResult<()> {
+        if batch.machine_uuids.is_empty() {
+            return Err(AtuneError::invalid("机器 UUID 未选中"));
+        }
