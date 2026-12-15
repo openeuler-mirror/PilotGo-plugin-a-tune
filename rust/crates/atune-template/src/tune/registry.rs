@@ -31,3 +31,14 @@ pub fn tune_entries() -> Vec<TuneEntry> {
         TuneEntry { name: "tensorflow_train", module: "tensorflow_train", has_note: false },
         TuneEntry { name: "tidb", module: "tidb", has_note: true },
         TuneEntry { name: "tomcat", module: "tomcat", has_note: true },
+    ]
+}
+
+pub fn all_names() -> Vec<&'static str> {
+    tune_entries().iter().map(|entry| entry.name).collect()
+}
+
+pub fn find_entry(name: &str) -> Option<TuneEntry> {
+    tune_entries().into_iter().find(|entry| entry.name == name)
+}
+
