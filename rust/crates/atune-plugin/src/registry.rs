@@ -36,3 +36,15 @@ impl ServiceRegistrar {
     }
 
     pub fn service_addr(&self) -> &str {
+        &self.options.service_addr
+    }
+
+    pub fn service_name(&self) -> &str {
+        &self.options.service_name
+    }
+
+    pub fn register(&self) -> AtuneResult<()> {
+        atune_common::logger::info(&format!(
+            "register plugin {} to {:?}",
+            self.options.service_name, self.options.endpoints
+        ));
