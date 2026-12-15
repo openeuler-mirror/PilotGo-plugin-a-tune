@@ -35,3 +35,15 @@ pub async fn creat_task(Json(form): Json<CreateTaskForm>) -> ApiJson {
         Ok(()) => success_empty("指令下发完成"),
         Err(err) => fail_error(&err),
     }
+}
+
+pub async fn task_lists(Query(query): Query<PaginationQ>) -> ApiJson {
+    let query = query.normalize();
+    match taskservice::query_task_lists(&query) {
+        Ok((data, total)) => paginated(data, total, &query, "获取到任务列表"),
+        Err(err) => fail_error(&err),
+    }
+}
+
+pub async fn delete_task(Json(form): Json<DeleteIds>) -> ApiJson {
+    match taskservice::delete_task(&form.ids) {
