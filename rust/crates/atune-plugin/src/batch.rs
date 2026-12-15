@@ -20,3 +20,13 @@ impl Batch {
 
     pub fn is_empty(&self) -> bool {
         self.machine_uuids.is_empty()
+    }
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct CmdResult {
+    #[serde(rename = "machineUUID", default)]
+    pub machine_uuid: String,
+    #[serde(default)]
+    pub retcode: i32,
+    #[serde(default)]
