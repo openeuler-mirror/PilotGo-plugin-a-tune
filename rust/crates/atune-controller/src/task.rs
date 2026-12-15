@@ -47,3 +47,15 @@ pub async fn task_lists(Query(query): Query<PaginationQ>) -> ApiJson {
 
 pub async fn delete_task(Json(form): Json<DeleteIds>) -> ApiJson {
     match taskservice::delete_task(&form.ids) {
+        Ok(()) => success_empty("已删除任务"),
+        Err(err) => fail_error(&err),
+    }
+}
+
+pub async fn search_task(Query(params): Query<SearchParams>) -> ApiJson {
+    let query = task_pagination(&params);
+    match taskservice::search_task(params.keyword(), &query) {
+        Ok((data, total)) => paginated(data, total, &query, "搜索成功"),
+        Err(err) => fail_error(&err),
+    }
+}
