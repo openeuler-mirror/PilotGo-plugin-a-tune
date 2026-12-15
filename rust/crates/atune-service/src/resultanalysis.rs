@@ -74,3 +74,18 @@ pub fn parse_tuning_log(log: &str) -> ParsedTuning {
             if let Some(caps) = RE_BASELINE.captures(line) {
                 let input = caps.get(1).map(|m| m.as_str()).unwrap_or_default();
                 parsed.baseline = to_value(extract_key_value(input));
+            }
+        }
+    }
+    parsed
+}
+
+pub fn result_analysis(task_id: i32, machine_uuid: &str) -> AtuneResult<()> {
+    let log = runresultdao::get_result_by_task_id_and_uuid(task_id, machine_uuid, COMMAND_TYPE_TUNE)?;
+    let parsed = parse_tuning_log(&log);
+    let tuning_result = TuningResults {
+        task_id,
+        machine_uuid: machine_uuid.to_string(),
+        tuning_result: json_to_string(&parsed.iterations),
+        final_optimization_result: json_to_string(&parsed.final_optimization),
+        final_evaluation_value: json_to_string(&parsed.final_evaluation),
