@@ -16,3 +16,12 @@ pub struct MachineNode {
 }
 
 impl MachineNode {
+    pub fn new(uuid: &str, ip: &str) -> Self {
+        Self {
+            uuid: uuid.to_string(),
+            ip: ip.to_string(),
+            cpu_arch: std::env::consts::ARCH.to_string(),
+            os: "openEuler".to_string(),
+            hostname: uuid.to_string(),
+        }
+    }
