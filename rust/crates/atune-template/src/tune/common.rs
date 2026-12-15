@@ -59,3 +59,18 @@ impl TuneInfo {
             work_directory,
             prepare: prepare.to_string(),
             tune: tune.to_string(),
+            restore: restore.to_string(),
+        }
+    }
+
+    pub fn with_description(mut self, description: &str) -> Self {
+        self.description = description.to_string();
+        self
+    }
+
+    pub fn project(&self) -> String {
+        self.tune_name.clone()
+    }
+
+    pub fn validate(&self) -> bool {
+        !self.tune_name.trim().is_empty() && !self.work_directory.trim().is_empty()
