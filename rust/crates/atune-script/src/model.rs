@@ -71,3 +71,17 @@ impl ScriptEntry {
             kind,
             path: path.to_string(),
             shebang: shebang.to_string(),
+            summary: summary.to_string(),
+            command: command.to_string(),
+        }
+    }
+
+    /// 是否为准备脚本。
+    pub fn is_prepare(&self) -> bool {
+        self.kind == ScriptKind::Prepare
+    }
+
+    /// 是否为压测脚本。
+    pub fn is_benchmark(&self) -> bool {
+        self.kind == ScriptKind::Benchmark
+    }
