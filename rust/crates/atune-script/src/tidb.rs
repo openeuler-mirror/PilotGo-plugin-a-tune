@@ -52,3 +52,16 @@ pub fn default_tikv_params() -> Vec<(&'static str, &'static str)> {
 }
 
 /// 把默认参数渲染为 source_data.ini 的行集合。
+pub fn source_data_lines() -> Vec<String> {
+    default_tikv_params()
+        .into_iter()
+        .map(|(key, value)| source_data_line(key, value))
+        .collect()
+}
+
+fn script_or(project: &str, name: &str, fallback: &str) -> String {
+    match find_script(project, name) {
+        Some(entry) if entry.kind != ScriptKind::Benchmark => entry.executable(),
+        _ => fallback.to_string(),
+    }
+}
