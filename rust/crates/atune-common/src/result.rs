@@ -46,3 +46,14 @@ impl<T> ApiResponse<T> {
             data: Some(data),
             msg: "查询成功".to_string(),
             ok: true,
+            page: query.page,
+            size: query.page_size,
+            total,
+        }
+    }
+
+    pub fn with_msg(mut self, msg: impl Into<String>) -> Self {
+        self.msg = msg.into();
+        self
+    }
+}
