@@ -20,3 +20,14 @@ pub fn service_unit() -> ServiceUnit {
 
 /// 将单元渲染为可直接写入 /usr/lib/systemd/system 的文本。
 pub fn service_unit_text() -> String {
+    let unit = service_unit();
+    format!(
+        "[Unit]\nDescription={description}\nRequires={requires}\nAfter={after}\n\n[Service]\nType={service_type}\nRestart={restart}\nRestartSec={restart_sec}\nWorkingDirectory={workdir}\nExecStart={exec}\n",
+        description = unit.description,
+        requires = unit.requires,
+        after = unit.after,
+        service_type = unit.service_type,
+        restart = unit.restart,
+        restart_sec = unit.restart_sec,
+        workdir = unit.working_directory,
+        exec = unit.exec_start,
