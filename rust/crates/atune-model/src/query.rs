@@ -61,3 +61,15 @@ pub struct SearchParams {
     pub search: String,
     #[serde(default)]
     pub page: usize,
+    #[serde(rename = "pageSize", alias = "size", default)]
+    pub page_size: usize,
+}
+
+impl SearchParams {
+    pub fn keyword(&self) -> &str {
+        self.search.as_str()
+    }
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct TuneForm(pub Tunes);
