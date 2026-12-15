@@ -40,3 +40,17 @@ pub fn get_atune_all_name() -> RequestSpec {
 
 /// 获取所有的调优列表
 pub fn get_atune_all_list() -> RequestSpec {
+    RequestSpec::get("/plugin/atune/tunes_noPaged", None)
+}
+
+/// 获取某个调优对象的具体信息
+pub fn get_atune_info(data: Value) -> RequestSpec {
+    RequestSpec::get("/plugin/atune/info", Some(data))
+}
+
+/// 获取调优模板列表分页
+pub fn get_tune_lists(data: Value) -> RequestSpec {
+    RequestSpec::get("/plugin/atune/tunes", Some(data))
+}
+
+/// 保存调优模板
