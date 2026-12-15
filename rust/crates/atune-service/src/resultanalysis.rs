@@ -29,3 +29,18 @@ static RE_KEY_VALUE: Lazy<Regex> = Lazy::new(|| Regex::new(r"(\w+)=([\w.]+)").un
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ParsedTuning {
     pub iterations: Vec<TuningIterResult>,
+    pub final_optimization: Value,
+    pub final_evaluation: Value,
+    pub baseline: Value,
+}
+
+pub fn parse_tuning_log(log: &str) -> ParsedTuning {
+    let mut parsed = ParsedTuning::default();
+    let mut current = TuningIterResult::default();
+    for line in log.lines() {
+        if line.contains("Current Tuning Progress") {
+            if let Some(caps) = RE_STEP.captures(line) {
+                current.tuning_step = caps.get(1).map(|m| m.as_str().to_string()).unwrap_or_default();
+            }
+        } else if line.contains("recommand parameters") {
+            if let Some(caps) = RE_PARAMS.captures(line) {
