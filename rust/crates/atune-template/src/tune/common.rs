@@ -44,3 +44,18 @@ pub struct TuneInfo {
     #[serde(default)]
     pub restore: String,
 }
+
+impl TuneInfo {
+    pub fn new(
+        tune_name: &str,
+        work_directory: String,
+        prepare: &str,
+        tune: &str,
+        restore: &str,
+    ) -> Self {
+        Self {
+            tune_name: tune_name.to_string(),
+            description: String::new(),
+            work_directory,
+            prepare: prepare.to_string(),
+            tune: tune.to_string(),
