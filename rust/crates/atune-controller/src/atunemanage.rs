@@ -31,3 +31,14 @@ async fn handle_batch(uuids: Vec<String>, command: &str, command_type: &str) -> 
     };
     let batch = Batch { machine_uuids: uuids };
     match client.run_command(&batch, command).await {
+        Ok(results) => {
+            for result in &results {
+                if let Err(err) = atune_manage(result, command_type) {
+                    atune_common::logger::error(&format!("处理结果失败: {}", err));
+                }
+            }
+            success_empty("指令下发完成")
+        }
+        Err(err) => fail(&err.to_string()),
+    }
+}
