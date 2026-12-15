@@ -22,3 +22,15 @@ pub struct PoolStats {
 
 impl PoolStats {
     pub fn new(max_open: u32) -> Self {
+        Self { in_use: AtomicUsize::new(0), idle: AtomicUsize::new(0), max_open }
+    }
+
+    pub fn acquire(&self) -> bool {
+        let current = self.in_use.load(Ordering::SeqCst);
+        if current >= self.max_open as usize {
+            return false;
+        }
+        self.in_use.fetch_add(1, Ordering::SeqCst);
+        true
+    }
+
