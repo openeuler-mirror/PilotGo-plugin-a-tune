@@ -138,3 +138,18 @@ impl TaskDetailModel {
     pub fn open_command(&mut self, command: String) {
         self.step_command = command;
         self.step_drawer = true;
+    }
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct TuneResultModel {
+    pub baseline: Value,
+    pub final_evaluation: Value,
+    pub final_optimization: Value,
+    pub table_data: Vec<Value>,
+}
+
+impl TuneResultModel {
+    pub fn apply(&mut self, payload: &Value) {
+        self.baseline = payload.get("baseline_performance").cloned().unwrap_or(Value::Null);
+        self.final_evaluation = payload.get("final_evaluation_value").cloned().unwrap_or(Value::Null);
