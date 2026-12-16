@@ -14,3 +14,18 @@ impl TomcatApp {
             "cd /tmp/tune/tomcat && sh prepare.sh tomcat_root",
             "cd /tmp/tune/tomcat && atune-adm tuning --project tomcat --detail tomcat.yaml",
             "cd /tmp/tune/tomcat && atune-adm tuning --restore --project tomcat",
+        );
+        NotesTuneInfo::new(base, TOMCAT_NOTE)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::TomcatApp;
+
+    #[test]
+    fn info_is_valid() {
+        let info = TomcatApp.info();
+        assert!(!info.base.tune_name.is_empty());
+    }
+}
