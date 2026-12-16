@@ -20,3 +20,13 @@ pub fn note_of(name: &str) -> Option<&'static str> {
         "iozone" => Some(IOZONE_NOTE),
         "kafka" => Some(KAFKA_NOTE),
         "mariadb" => Some(MARIADB_NOTE),
+        "mysql_sysbench" => Some(MYSQL_SYSBENCH_NOTE),
+        "nginx" => Some(NGINX_NOTE),
+        "openGauss" => Some(OPEN_GAUSS_NOTE),
+        "redis" => Some(REDIS_NOTE),
+        "spark" => Some(SPARK_NOTE),
+        "tidb" => Some(TIDB_NOTE),
+        "tomcat" => Some(TOMCAT_NOTE),
+        _ => None,
+    }
+}
