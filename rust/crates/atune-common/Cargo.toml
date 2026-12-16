@@ -8,3 +8,12 @@ license.workspace = true
 repository.workspace = true
 description = "a-tune 插件公共错误、日志、时间与分页工具"
 
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+once_cell.workspace = true
+regex.workspace = true
+chrono.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
