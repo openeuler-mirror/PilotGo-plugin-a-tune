@@ -24,3 +24,15 @@ impl RouteRecord {
     pub fn with_child(mut self, child: RouteRecord) -> Self {
         self.children.push(child);
         self
+    }
+}
+
+pub fn routes() -> Vec<RouteRecord> {
+    vec![
+        RouteRecord::new("", "root", "", "redirect:/task"),
+        RouteRecord::new("/task", "task", "任务列表", "Home").with_child(
+            RouteRecord::new("detail", "taskDetail", "任务详情", "taskDetail"),
+        ),
+        RouteRecord::new("/template", "template", "模板列表", "atuneList"),
+    ]
+}
