@@ -18,3 +18,12 @@ pub fn build_tags(uuids: &[String]) -> Vec<Tag> {
     tags
 }
 
+pub fn tag_callback() -> Arc<atune_plugin::TagCallback> {
+    callback_arc(|uuids| build_tags(&uuids))
+}
+
+pub fn get_tags() {
+    if let Some(client) = global_client() {
+        client.on_get_tags(tag_callback());
+    }
+}
