@@ -13,3 +13,17 @@ impl MemcachedApp {
             "cd /tmp/tune/memcached && sh prepare.sh",
             "cd /tmp/tune/memcached_memaslap && atune-adm tuning --project memcached_memaslap --detail memcached_memaslap_client.yaml",
             "cd /tmp/tune/memcached_memaslap && atune-adm tuning --restore --project memcached_memaslap",
+        )
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::MemcachedApp;
+
+    #[test]
+    fn info_is_valid() {
+        let info = MemcachedApp.info();
+        assert!(!info.tune_name.is_empty());
+    }
+}
