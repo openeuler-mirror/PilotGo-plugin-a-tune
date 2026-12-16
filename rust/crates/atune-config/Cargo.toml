@@ -1,0 +1,15 @@
+# PilotGo-plugin-a-tune (Rust rewrite)
+# 仅新增文件，不修改上游 Go/Vue 仓库。
+[package]
+name = "atune-config"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "config.yml 配置模型与加载器"
+
+[dependencies]
+atune-common = { path = "../atune-common" }
+serde.workspace = true
+serde_yaml.workspace = true
+once_cell.workspace = true
