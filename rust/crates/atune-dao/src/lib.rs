@@ -7,3 +7,12 @@
 //! - `tunedao` 对应 dao/tunedao.go，维护调优参数与取值。
 //! - `schema` 与 `helpers` 提供建表语句与通用 SQL 片段。
 pub mod atunemanagedao;
+pub mod helpers;
+pub mod resultanalysis;
+pub mod runresultdao;
+pub mod schema;
+pub mod taskdao;
+pub mod tunedao;
+
+#[cfg(test)]
+pub mod tests;
