@@ -8,3 +8,12 @@ pub struct BootstrapStep {
 
 pub fn bootstrap_steps() -> Vec<BootstrapStep> {
     vec![
+        BootstrapStep { order: 1, action: "import main.css" },
+        BootstrapStep { order: 2, action: "createApp(App)" },
+        BootstrapStep { order: 3, action: "register el-dialog" },
+        BootstrapStep { order: 4, action: "register my-table" },
+        BootstrapStep { order: 5, action: "register my-button" },
+        BootstrapStep { order: 6, action: "use pinia" },
+        BootstrapStep { order: 7, action: "use router" },
+        BootstrapStep { order: 8, action: "use ElementPlus" },
+        BootstrapStep { order: 9, action: "mount #app" },
