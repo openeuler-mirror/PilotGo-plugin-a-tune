@@ -9,3 +9,13 @@ impl GccComplieApp {
         let addr = config().http_server.addr;
         TuneInfo::new(
             "gcc_compile",
+            work_directory("gcc_compile.tar.gz", &addr),
+            "cd /tmp/tune/gcc_compile && sh prepare.sh",
+            "cd /tmp/tune/gcc_compile && atune-adm tuning --project gcc_compile --detail gcc_compile_client.yaml",
+            "cd /tmp/tune/gcc_compile && atune-adm tuning --restore --project gcc_compile",
+        )
+    }
+
+    pub fn prepare(&self) -> atune_common::error::AtuneResult<()> {
+        Ok(())
+    }
