@@ -8,3 +8,13 @@ license.workspace = true
 repository.workspace = true
 description = "axum HTTP 处理器，对应 server/controller"
 
+[dependencies]
+atune-common = { path = "../atune-common" }
+atune-model = { path = "../atune-model" }
+atune-dao = { path = "../atune-dao" }
+atune-plugin = { path = "../atune-plugin" }
+atune-service = { path = "../atune-service" }
+atune-template = { path = "../atune-template" }
+axum.workspace = true
+serde.workspace = true
+serde_json.workspace = true
