@@ -1,0 +1,10 @@
+# PilotGo-plugin-a-tune (Rust rewrite)
+# 仅新增文件，不修改上游 Go/Vue 仓库。
+[package]
+name = "atune-router"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "路由注册、静态资源与 HTTP 服务启动"
+
