@@ -14,3 +14,18 @@ pub const IS_SUCCESS_RUNNING: &str = "running";
 pub const IS_SUCCESS_FAIL: &str = "fail";
 pub const IS_SUCCESS_SUCCESS: &str = "success";
 
+pub const TASK_WAITING: &str = "等待";
+pub const TASK_RUNNING: &str = "运行中";
+pub const TASK_END: &str = "完成";
+
+pub const COMMAND_TYPE_PREPARE: &str = "环境准备";
+pub const COMMAND_TYPE_TUNE: &str = "调优";
+pub const COMMAND_TYPE_RESTORE: &str = "环境恢复";
+
+pub fn is_install_type(command_type: &str) -> bool {
+    command_type == COMMAND_INSTALL_TYPE
+}
+
+pub fn is_uninstall_type(command_type: &str) -> bool {
+    command_type == COMMAND_UNINSTALL_TYPE
+}
