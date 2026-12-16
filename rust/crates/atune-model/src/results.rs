@@ -14,3 +14,18 @@ pub struct Results {
     #[serde(rename = "cpuArch", default)]
     pub cpu_arch: String,
     #[serde(default)]
+    pub os: String,
+    #[serde(default)]
+    pub result: Vec<RunResult>,
+}
+
+impl Results {
+    pub fn with_machine(task_id: &str, uuid: &str, ip: &str) -> Self {
+        Self {
+            task_id: task_id.to_string(),
+            machine_uuid: uuid.to_string(),
+            machine_ip: ip.to_string(),
+            ..Self::default()
+        }
+    }
+}
