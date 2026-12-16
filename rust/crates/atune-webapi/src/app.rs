@@ -9,3 +9,14 @@ pub struct AppComponent {
 }
 
 impl AppComponent {
+    pub fn new(name: &str, tag: &str, source: &str) -> Self {
+        Self { name: name.to_string(), tag: tag.to_string(), source: source.to_string() }
+    }
+}
+
+pub fn default_components() -> Vec<AppComponent> {
+    vec![
+        AppComponent::new("el-dialog", "ElDialog", "element-plus"),
+        AppComponent::new("my-table", "MyTable", "@/components/table.vue"),
+        AppComponent::new("my-button", "MyButton", "@/components/myButton.vue"),
+    ]
