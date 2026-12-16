@@ -10,3 +10,15 @@ pub struct RouteSpec {
 
 pub fn api_routes() -> Vec<RouteSpec> {
     vec![
+        RouteSpec { method: "POST", path: "/plugin/atune/atune_install", handler: "atune_client_install", permission: "plugin.atune.agent/install" },
+        RouteSpec { method: "POST", path: "/plugin/atune/atune_uninstall", handler: "atune_client_remove", permission: "plugin.atune.agent/uninstall" },
+        RouteSpec { method: "GET", path: "/plugin/atune/all", handler: "get_atune_all", permission: "plugin.atune.page/menu" },
+        RouteSpec { method: "GET", path: "/plugin/atune/info", handler: "get_atune_info", permission: "plugin.atune.page/menu" },
+        RouteSpec { method: "GET", path: "/plugin/atune/tunes", handler: "query_tunes", permission: "plugin.atune.page/menu" },
+        RouteSpec { method: "GET", path: "/plugin/atune/tunes_noPaged", handler: "query_tunes_no_paged", permission: "plugin.atune.page/menu" },
+        RouteSpec { method: "POST", path: "/plugin/atune/save_tune", handler: "save_tune", permission: "atune_operate/button" },
+        RouteSpec { method: "POST", path: "/plugin/atune/update_tune", handler: "update_tune", permission: "atune_operate/button" },
+        RouteSpec { method: "DELETE", path: "/plugin/atune/delete_tune", handler: "delete_tune", permission: "atune_operate/button" },
+        RouteSpec { method: "GET", path: "/plugin/atune/search_tune", handler: "search_tune", permission: "plugin.atune.page/menu" },
+        RouteSpec { method: "GET", path: "/plugin/atune/tune_machine", handler: "get_tune_machines", permission: "plugin.atune.page/menu" },
+        RouteSpec { method: "POST", path: "/plugin/atune/task_run", handler: "start_task", permission: "atune_operate/button" },
