@@ -16,3 +16,12 @@ pub fn atune_manage(result: &CmdResult, command_type: &str) -> AtuneResult<()> {
     }
     if exists && command_type == COMMAND_UNINSTALL_TYPE && result_opt_stdout(result) {
         atunemanagedao::delete_atune_client_list(&client)
+            .map_err(|err| AtuneError::database(format!("删除 atune 客户端失败: {}", err)))?;
+    }
+    Ok(())
+}
+
+pub fn result_opt_stdout(result: &CmdResult) -> bool {
+    RESULT_OPT_MSG
+        .iter()
+        .any(|message| result.stdout.contains(message))
