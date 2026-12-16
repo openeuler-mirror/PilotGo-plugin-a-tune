@@ -22,3 +22,15 @@ pub fn api_routes() -> Vec<RouteSpec> {
         RouteSpec { method: "GET", path: "/plugin/atune/search_tune", handler: "search_tune", permission: "plugin.atune.page/menu" },
         RouteSpec { method: "GET", path: "/plugin/atune/tune_machine", handler: "get_tune_machines", permission: "plugin.atune.page/menu" },
         RouteSpec { method: "POST", path: "/plugin/atune/task_run", handler: "start_task", permission: "atune_operate/button" },
+        RouteSpec { method: "POST", path: "/plugin/atune/task_new", handler: "creat_task", permission: "atune_operate/button" },
+        RouteSpec { method: "GET", path: "/plugin/atune/tasks", handler: "task_lists", permission: "plugin.atune.page/menu" },
+        RouteSpec { method: "DELETE", path: "/plugin/atune/task_delete", handler: "delete_task", permission: "atune_operate/button" },
+        RouteSpec { method: "GET", path: "/plugin/atune/task_search", handler: "search_task", permission: "plugin.atune.page/menu" },
+        RouteSpec { method: "GET", path: "/plugin/atune/result", handler: "query_results", permission: "plugin.atune.page/menu" },
+        RouteSpec { method: "GET", path: "/plugin/atune/tune_result", handler: "query_tune_results", permission: "plugin.atune.page/menu" },
+        RouteSpec { method: "DELETE", path: "/plugin/atune/result_delete", handler: "delete_result", permission: "atune_operate/button" },
+    ]
+}
+
+pub fn static_routes() -> Vec<RouteSpec> {
+    vec![
