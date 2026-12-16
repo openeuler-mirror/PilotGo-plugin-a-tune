@@ -20,3 +20,13 @@ pub async fn http_server_init(conf: &HttpServer) -> AtuneResult<()> {
         .map_err(|err| AtuneError::remote(format!("http server 退出: {}", err)))
 }
 
+pub async fn serve_with(addr: SocketAddr) -> AtuneResult<()> {
+    axum::Server::bind(&addr)
+        .serve(build_router().into_make_service())
+        .await
+        .map_err(|err| AtuneError::remote(err.to_string()))
+}
+
+pub fn describe(conf: &HttpServer) -> String {
+    format!("http://{}", conf.addr)
+}
