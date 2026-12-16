@@ -12,3 +12,16 @@ impl AppState {
     }
 
     pub fn with_client(client: PluginClient) -> Self {
+        Self { client: Some(client) }
+    }
+
+    pub fn require_client(&self) -> atune_common::error::AtuneResult<PluginClient> {
+        self.client
+            .clone()
+            .ok_or_else(|| atune_common::error::AtuneError::remote("插件客户端尚未初始化"))
+    }
+
+    pub fn is_ready(&self) -> bool {
+        self.client.is_some()
+    }
+}
