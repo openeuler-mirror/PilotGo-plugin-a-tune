@@ -9,3 +9,14 @@ repository.workspace = true
 description = "业务服务层，对应 server/service"
 
 [dependencies]
+atune-common = { path = "../atune-common" }
+atune-config = { path = "../atune-config" }
+atune-model = { path = "../atune-model" }
+atune-dao = { path = "../atune-dao" }
+atune-plugin = { path = "../atune-plugin" }
+serde.workspace = true
+serde_json.workspace = true
+regex.workspace = true
+chrono.workspace = true
+tokio.workspace = true
+once_cell.workspace = true
