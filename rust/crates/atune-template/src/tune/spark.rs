@@ -14,3 +14,18 @@ impl SparkApp {
             "cd /tmp/tune/spark && sh run_env.sh",
             "",
             "",
+        );
+        NotesTuneInfo::new(base, SPARK_NOTE)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::SparkApp;
+
+    #[test]
+    fn info_is_valid() {
+        let info = SparkApp.info();
+        assert!(!info.base.tune_name.is_empty());
+    }
+}
