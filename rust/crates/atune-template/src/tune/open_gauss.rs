@@ -14,3 +14,18 @@ impl OpenGaussApp {
             "cd /tmp/tune/openGauss && sh prepare.sh",
             "cd /tmp/tune/openGauss_tpcc && atune-adm tuning --project openGauss_tpcc --detail openGauss_client.yaml",
             "cd /tmp/tune/openGauss_tpcc && atune-adm tuning --restore --project openGauss_tpcc",
+        );
+        NotesTuneInfo::new(base, OPEN_GAUSS_NOTE)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::OpenGaussApp;
+
+    #[test]
+    fn info_is_valid() {
+        let info = OpenGaussApp.info();
+        assert!(!info.base.tune_name.is_empty());
+    }
+}
