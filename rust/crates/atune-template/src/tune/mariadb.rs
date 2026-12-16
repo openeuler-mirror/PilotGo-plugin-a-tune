@@ -14,3 +14,18 @@ impl MariadbApp {
             "cd /tmp/tune/mariadb && sh prepare.sh 25",
             "cd /tmp/tune/mariadb && atune-adm tuning --project mariadb --detail mariadb_client.yaml",
             "cd /tmp/tune/mariadb && atune-adm tuning --restore --project mariadb",
+        );
+        NotesTuneInfo::new(base, MARIADB_NOTE)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::MariadbApp;
+
+    #[test]
+    fn info_is_valid() {
+        let info = MariadbApp.info();
+        assert!(!info.base.tune_name.is_empty());
+    }
+}
