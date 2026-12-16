@@ -1,0 +1,15 @@
+# PilotGo-plugin-a-tune (Rust rewrite)
+# 仅新增文件，不修改上游 Go/Vue 仓库。
+[package]
+name = "atune-webapi"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "前端 API/Store/Router 的 Rust 等价实现"
+
+[dependencies]
+# 前端模型序列化与错误类型。
+atune-common = { path = "../atune-common" }
+serde.workspace = true
+serde_json.workspace = true
