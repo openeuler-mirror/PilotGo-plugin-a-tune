@@ -1,0 +1,15 @@
+# PilotGo-plugin-a-tune (Rust rewrite)
+# 仅新增文件，不修改上游 Go/Vue 仓库。
+[package]
+name = "atune-model"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "调优模板、任务、执行结果数据模型"
+
+[dependencies]
+# 数据模型全部派生 Serialize/Deserialize，供 HTTP 层与 dao 层复用。
+# 仅使用 workspace 统一版本，避免各 crate 依赖漂移。
+serde.workspace = true
+serde_json.workspace = true
