@@ -10,3 +10,14 @@ pub struct AtuneStore {
 impl AtuneStore {
     pub fn new() -> Self {
         Self { task_row: None, persisted: true }
+    }
+
+    pub fn set_task_row(&mut self, row: Task) {
+        self.task_row = Some(row);
+    }
+
+    pub fn task_row(&self) -> Option<&Task> {
+        self.task_row.as_ref()
+    }
+
+    pub fn clear_task_row(&mut self) {
