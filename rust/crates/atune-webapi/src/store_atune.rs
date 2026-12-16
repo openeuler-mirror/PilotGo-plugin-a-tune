@@ -21,3 +21,14 @@ impl AtuneStore {
     }
 
     pub fn clear_task_row(&mut self) {
+        self.task_row = None;
+    }
+
+    pub fn persist_key(&self) -> &'static str {
+        "atune"
+    }
+
+    pub fn progress(&self) -> i32 {
+        self.task_row.as_ref().map(|row| row.progress()).unwrap_or(0)
+    }
+}
