@@ -34,3 +34,15 @@ pub fn api_routes() -> Vec<RouteSpec> {
 
 pub fn static_routes() -> Vec<RouteSpec> {
     vec![
+        RouteSpec { method: "GET", path: "/plugin/atune/static/*path", handler: "serve_static", permission: "" },
+        RouteSpec { method: "GET", path: "/plugin/atune", handler: "serve_index", permission: "" },
+    ]
+}
+
+pub fn route_paths() -> Vec<&'static str> {
+    api_routes().iter().map(|route| route.path).collect()
+}
+
+pub fn route_count() -> usize {
+    api_routes().len()
+}
