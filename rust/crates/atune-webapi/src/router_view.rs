@@ -36,3 +36,15 @@ pub fn routes() -> Vec<RouteRecord> {
         RouteRecord::new("/template", "template", "模板列表", "atuneList"),
     ]
 }
+
+pub fn route_names() -> Vec<String> {
+    routes().into_iter().map(|route| route.name).collect()
+}
+
+pub fn base_route(window_value: Option<&str>) -> String {
+    window_value.unwrap_or("/").to_string()
+}
+
+pub fn redirect_target() -> &'static str {
+    "/task"
+}
