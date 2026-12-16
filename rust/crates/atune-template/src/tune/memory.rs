@@ -13,3 +13,17 @@ impl MemoryApp {
             "cd /tmp/tune/memory && sh prepare.sh",
             "cd /tmp/tune/stream && atune-adm tuning --project stream --detail tuning_stream_client.yaml",
             "cd /tmp/tune/stream && atune-adm tuning --restore --project stream",
+        )
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::MemoryApp;
+
+    #[test]
+    fn info_is_valid() {
+        let info = MemoryApp.info();
+        assert!(!info.tune_name.is_empty());
+    }
+}
