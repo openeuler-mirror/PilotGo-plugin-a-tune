@@ -17,3 +17,12 @@ pub fn bootstrap_steps() -> Vec<BootstrapStep> {
         BootstrapStep { order: 7, action: "use router" },
         BootstrapStep { order: 8, action: "use ElementPlus" },
         BootstrapStep { order: 9, action: "mount #app" },
+    ]
+}
+
+pub fn mount_selector() -> &'static str {
+    "#app"
+}
+
+pub fn plugin_base() -> &'static str {
+    "/plugin/atune/"
