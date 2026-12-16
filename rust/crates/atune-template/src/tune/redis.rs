@@ -14,3 +14,18 @@ impl RedisApp {
             "cd /tmp/tune/redis && sh prepare.sh",
             "cd /tmp/tune/redis && atune-adm tuning --project redis --detail ./redis_client.yaml",
             "cd /tmp/tune/redis && atune-adm tuning --restore --project redis",
+        );
+        NotesTuneInfo::new(base, REDIS_NOTE)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::RedisApp;
+
+    #[test]
+    fn info_is_valid() {
+        let info = RedisApp.info();
+        assert!(!info.base.tune_name.is_empty());
+    }
+}
