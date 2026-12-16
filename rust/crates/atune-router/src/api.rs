@@ -33,3 +33,14 @@ pub fn build_router() -> Router {
         .fallback(static_files::fallback)
         .layer(middleware::from_fn(request_logger))
 }
+
+pub fn registered_routes() -> Vec<String> {
+    crate::routes::api_routes()
+        .iter()
+        .map(|route| format!("{} {}", route.method, route.path))
+        .collect()
+}
+
+pub fn router_summary() -> String {
+    format!("registered {} api routes", crate::routes::route_count())
+}
