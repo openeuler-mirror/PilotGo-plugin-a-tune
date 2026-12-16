@@ -1,0 +1,16 @@
+# PilotGo-plugin-a-tune (Rust rewrite)
+# 仅新增文件，不修改上游 Go/Vue 仓库。
+[package]
+name = "atune-db"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "MySQL 连接管理、迁移与内存表存储"
+
+[dependencies]
+atune-common = { path = "../atune-common" }
+atune-config = { path = "../atune-config" }
+atune-model = { path = "../atune-model" }
+serde.workspace = true
+once_cell.workspace = true
