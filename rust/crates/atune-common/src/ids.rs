@@ -10,3 +10,14 @@ pub fn stable_key(input: &str) -> String {
     for byte in input.as_bytes() {
         hash ^= *byte as u64;
         hash = hash.wrapping_mul(1099511628211);
+    }
+    format!("{:016x}", hash)
+}
+
+pub fn machine_key(uuid: &str) -> String {
+    format!("machine-{}", stable_key(uuid))
+}
+
+pub fn request_id(prefix: &str) -> String {
+    format!("{}-{}", prefix, chrono::Local::now().timestamp_millis())
+}
