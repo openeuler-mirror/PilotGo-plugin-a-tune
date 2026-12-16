@@ -14,3 +14,18 @@ impl FfmpegApp {
             "cd /tmp/tune/ffmpeg && sh prepare.sh",
             "cd /tmp/tune/ffmpeg && atune-adm tuning --project ffmpeg --detail ffmpeg_client.yaml",
             "cd /tmp/tune/ffmpeg && atune-adm tuning --restore --project ffmpeg",
+        );
+        NotesTuneInfo::new(base, FFMPEG_NOTE)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::FfmpegApp;
+
+    #[test]
+    fn info_is_valid() {
+        let info = FfmpegApp.info();
+        assert!(!info.base.tune_name.is_empty());
+    }
+}
