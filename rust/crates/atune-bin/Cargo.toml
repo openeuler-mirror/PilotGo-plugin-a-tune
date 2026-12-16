@@ -9,3 +9,14 @@ repository.workspace = true
 description = "a-tune 插件主程序"
 
 [dependencies]
+atune-common = { path = "../atune-common" }
+atune-config = { path = "../atune-config" }
+atune-db = { path = "../atune-db" }
+atune-dao = { path = "../atune-dao" }
+atune-plugin = { path = "../atune-plugin" }
+atune-service = { path = "../atune-service" }
+atune-router = { path = "../atune-router" }
+tokio.workspace = true
+clap.workspace = true
+tracing.workspace = true
+serde.workspace = true
