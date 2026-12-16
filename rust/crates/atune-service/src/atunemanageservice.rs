@@ -25,3 +25,12 @@ pub fn result_opt_stdout(result: &CmdResult) -> bool {
     RESULT_OPT_MSG
         .iter()
         .any(|message| result.stdout.contains(message))
+}
+
+pub fn client_installed(uuid: &str) -> AtuneResult<bool> {
+    atunemanagedao::is_exist(uuid)
+}
+
+pub fn installed_clients() -> AtuneResult<Vec<AtuneClient>> {
+    atunemanagedao::list_clients()
+}
