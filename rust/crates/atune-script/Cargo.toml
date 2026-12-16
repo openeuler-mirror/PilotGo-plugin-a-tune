@@ -1,0 +1,15 @@
+# PilotGo-plugin-a-tune (Rust rewrite)
+# 仅新增文件，不修改上游 Go/Vue 仓库。
+[package]
+name = "atune-script"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "调优模板脚本与 systemd 单元的数据化实现"
+
+[dependencies]
+# 脚本清单使用 once_cell 惰性缓存。
+atune-common = { path = "../atune-common" }
+serde.workspace = true
+once_cell.workspace = true
