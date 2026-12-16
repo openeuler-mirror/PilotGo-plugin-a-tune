@@ -12,3 +12,16 @@ fn registry_contains_all_templates() {
 
 #[test]
 fn every_template_has_info() {
+    for name in all_names() {
+        let info = get_tune_info(name);
+        assert!(info.is_some(), "missing info for {}", name);
+    }
+}
+
+#[test]
+fn notes_are_registered() {
+    assert_eq!(note_tunes().len(), 12);
+    assert!(prepare("gcc_compile").is_ok());
+    assert!(start_tune("gcc_compile").is_ok());
+    assert!(restore("gcc_compile").is_ok());
+}
