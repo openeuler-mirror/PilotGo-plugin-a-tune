@@ -14,3 +14,18 @@ impl KafkaApp {
             "cd /tmp/tune/kafka && sh prepare.sh",
             "cd /tmp/tune/kafka && atune-adm tuning --project kafka --detail ./kafka_client.yaml",
             "cd /tmp/tune/kafka && atune-adm tuning --restore --project kafka",
+        );
+        NotesTuneInfo::new(base, KAFKA_NOTE)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::KafkaApp;
+
+    #[test]
+    fn info_is_valid() {
+        let info = KafkaApp.info();
+        assert!(!info.base.tune_name.is_empty());
+    }
+}
