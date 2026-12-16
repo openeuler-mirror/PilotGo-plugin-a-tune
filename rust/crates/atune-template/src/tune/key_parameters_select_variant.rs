@@ -13,3 +13,17 @@ impl KeyParametersSelectVariantApp {
             "cd /tmp/tune/key_parameters_select_variant && sh prepare.sh",
             "cd /tmp/tune/key_parameters_select_variant && atune-adm tuning --project key_parameters_select_variant --detail key_parameters_select_variant_client.yaml",
             "cd /tmp/tune/key_parameters_select_variant && atune-adm tuning --restore --project key_parameters_select_variant",
+        )
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::KeyParametersSelectVariantApp;
+
+    #[test]
+    fn info_is_valid() {
+        let info = KeyParametersSelectVariantApp.info();
+        assert!(!info.tune_name.is_empty());
+    }
+}
