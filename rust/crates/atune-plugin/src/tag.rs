@@ -18,3 +18,13 @@ pub struct Tag {
     pub tag_type: TagType,
     #[serde(rename = "Data")]
     pub data: String,
+}
+
+impl Tag {
+    pub fn ok(uuid: &str) -> Self {
+        Self { uuid: uuid.to_string(), tag_type: TagType::Ok, data: "atune".to_string() }
+    }
+
+    pub fn error(uuid: &str) -> Self {
+        Self { uuid: uuid.to_string(), tag_type: TagType::Error, data: String::new() }
+    }
