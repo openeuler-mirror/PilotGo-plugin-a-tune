@@ -14,3 +14,18 @@ impl NginxApp {
             "cd /tmp/tune/nginx && sh prepare.sh",
             "cd /tmp/tune/nginx && atune-adm tuning --project nginx --detail nginx_client.yaml",
             "cd /tmp/tune/nginx && atune-adm tuning --restore --project nginx",
+        );
+        NotesTuneInfo::new(base, NGINX_NOTE)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::NginxApp;
+
+    #[test]
+    fn info_is_valid() {
+        let info = NginxApp.info();
+        assert!(!info.base.tune_name.is_empty());
+    }
+}
