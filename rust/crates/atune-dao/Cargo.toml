@@ -1,0 +1,16 @@
+# PilotGo-plugin-a-tune (Rust rewrite)
+# 仅新增文件，不修改上游 Go/Vue 仓库。
+[package]
+name = "atune-dao"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "数据访问层，对应 server/dao"
+
+[dependencies]
+atune-common = { path = "../atune-common" }
+atune-db = { path = "../atune-db" }
+atune-model = { path = "../atune-model" }
+chrono.workspace = true
+once_cell.workspace = true
