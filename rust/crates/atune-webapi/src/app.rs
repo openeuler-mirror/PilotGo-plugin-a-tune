@@ -31,3 +31,13 @@ pub fn mount_target() -> &'static str {
 }
 
 pub fn app_css() -> &'static str {
+    "./assets/main.css"
+}
+
+pub fn app_class() -> &'static str {
+    "app"
+}
+
+pub fn registered_names() -> Vec<String> {
+    default_components().into_iter().map(|component| component.name).collect()
+}
