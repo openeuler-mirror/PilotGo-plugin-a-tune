@@ -28,3 +28,13 @@ impl Tag {
     pub fn error(uuid: &str) -> Self {
         Self { uuid: uuid.to_string(), tag_type: TagType::Error, data: String::new() }
     }
+}
+
+pub type TagCallback = dyn Fn(Vec<String>) -> Vec<Tag> + Send + Sync + 'static;
+
+pub fn callback_arc<F>(f: F) -> Arc<TagCallback>
+where
+    F: Fn(Vec<String>) -> Vec<Tag> + Send + Sync + 'static,
+{
+    Arc::new(f)
+}
