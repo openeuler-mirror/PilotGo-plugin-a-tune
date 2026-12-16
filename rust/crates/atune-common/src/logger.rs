@@ -9,3 +9,13 @@ pub fn init(level: &str) -> Result<(), String> {
         .try_init()
         .map_err(|err| err.to_string())
 }
+
+pub fn debug(msg: &str) {
+    tracing::debug!("{}", msg);
+}
+
+pub fn info(msg: &str) {
+    tracing::info!("{}", msg);
+}
+
+pub fn warn(msg: &str) {
