@@ -13,3 +13,17 @@ impl GraphicsmagickApp {
             "cd /tmp/tune/graphicsmagick && sh prepare.sh",
             "cd /tmp/tune/graphicsmagick && atune-adm tuning --project graphicsmagick --detail gm_client.yaml",
             "cd /tmp/tune/graphicsmagick && atune-adm tuning --restore --project graphicsmagick",
+        )
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::GraphicsmagickApp;
+
+    #[test]
+    fn info_is_valid() {
+        let info = GraphicsmagickApp.info();
+        assert!(!info.tune_name.is_empty());
+    }
+}
