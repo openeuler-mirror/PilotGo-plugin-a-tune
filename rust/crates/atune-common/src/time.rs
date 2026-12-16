@@ -11,3 +11,16 @@ pub fn format_seconds(secs: i64) -> String {
     match chrono::DateTime::from_timestamp(secs, 0) {
         Some(dt) => dt.format(TIME_FORMAT).to_string(),
         None => String::new(),
+    }
+}
+
+pub fn parse(value: &str) -> Option<NaiveDateTime> {
+    NaiveDateTime::parse_from_str(value, "%Y-%m-%d %H:%M:%S").ok()
+}
+
+pub fn is_expired(value: &str, now: NaiveDateTime) -> bool {
+    match parse(value) {
+        Some(ts) => ts < now,
+        None => true,
+    }
+}
