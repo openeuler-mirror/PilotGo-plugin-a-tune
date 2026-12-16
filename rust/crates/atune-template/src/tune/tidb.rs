@@ -14,3 +14,18 @@ impl TidbApp {
             "cd /tmp/tune/tidb && sh prepare.sh",
             "cd /tmp/tune/tidb && atune-adm tuning --project tidb --detail tidb_client.yaml",
             "cd /tmp/tune/tidb && atune-adm tuning --restore --project tidb",
+        );
+        NotesTuneInfo::new(base, TIDB_NOTE)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::TidbApp;
+
+    #[test]
+    fn info_is_valid() {
+        let info = TidbApp.info();
+        assert!(!info.base.tune_name.is_empty());
+    }
+}
