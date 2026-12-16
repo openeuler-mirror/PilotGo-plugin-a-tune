@@ -29,3 +29,13 @@ impl GccComplieApp {
     }
 }
 
+#[cfg(test)]
+mod tests {
+    use super::GccComplieApp;
+
+    #[test]
+    fn info_is_valid() {
+        let info = GccComplieApp.info();
+        assert!(!info.tune_name.is_empty());
+    }
+}
