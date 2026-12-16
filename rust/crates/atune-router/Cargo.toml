@@ -8,3 +8,12 @@ license.workspace = true
 repository.workspace = true
 description = "路由注册、静态资源与 HTTP 服务启动"
 
+[dependencies]
+atune-common = { path = "../atune-common" }
+atune-config = { path = "../atune-config" }
+atune-controller = { path = "../atune-controller" }
+atune-plugin = { path = "../atune-plugin" }
+axum.workspace = true
+tower.workspace = true
+tower-http.workspace = true
+tracing.workspace = true
