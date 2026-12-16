@@ -10,3 +10,14 @@ pub fn get_extentions() -> Vec<Extention> {
             permission: "plugin.atune.agent/install".to_string(),
         },
         Extention {
+            ext_type: ExtentionType::Machine,
+            name: "卸载a-tune".to_string(),
+            url: "/plugin/atune/atune_uninstall".to_string(),
+            permission: "plugin.atune.agent/uninstall".to_string(),
+        },
+        Extention {
+            ext_type: ExtentionType::Page,
+            name: "任务列表".to_string(),
+            url: "/task".to_string(),
+            permission: "plugin.atune.page/menu".to_string(),
+        },
