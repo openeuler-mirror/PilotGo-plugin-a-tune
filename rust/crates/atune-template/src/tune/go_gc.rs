@@ -13,3 +13,17 @@ impl GoGcApp {
             "cd /tmp/tune/go_gc && sh prepare.sh",
             "cd /tmp/tune/go_gc && atune-adm tuning --project go_gc --detail go_gc_client.yaml",
             "cd /tmp/tune/go_gc && atune-adm tuning --restore --project go_gc",
+        )
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::GoGcApp;
+
+    #[test]
+    fn info_is_valid() {
+        let info = GoGcApp.info();
+        assert!(!info.tune_name.is_empty());
+    }
+}
