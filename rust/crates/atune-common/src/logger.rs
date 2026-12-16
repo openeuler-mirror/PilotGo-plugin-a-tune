@@ -19,3 +19,13 @@ pub fn info(msg: &str) {
 }
 
 pub fn warn(msg: &str) {
+    tracing::warn!("{}", msg);
+}
+
+pub fn error(msg: &str) {
+    tracing::error!("{}", msg);
+}
+
+pub fn request(method: &str, path: &str, status: u16) {
+    tracing::info!(method = method, path = path, status = status, "http request");
+}
