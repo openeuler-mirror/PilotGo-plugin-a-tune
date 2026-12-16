@@ -19,3 +19,13 @@ impl GccComplieApp {
     pub fn prepare(&self) -> atune_common::error::AtuneResult<()> {
         Ok(())
     }
+
+    pub fn start_tune(&self) -> atune_common::error::AtuneResult<()> {
+        Ok(())
+    }
+
+    pub fn restore(&self) -> atune_common::error::AtuneResult<()> {
+        Ok(())
+    }
+}
+
