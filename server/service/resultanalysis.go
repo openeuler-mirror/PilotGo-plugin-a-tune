@@ -125,10 +125,10 @@ func GetResultAnalisis(taskId, machine_uuid string) (interface{}, error) {
 
 func extractKeyValue(input string) map[string]string {
 	result := make(map[string]string)
-	re := regexp.MustCompile(`(\w+)=([\w.]+)`)
+	re := regexp.MustCompile(`([\w.-]+)=([^,]*)`)
 	matches := re.FindAllStringSubmatch(input, -1)
 	for _, match := range matches {
-		result[match[1]] = match[2]
+		result[match[1]] = strings.TrimSpace(match[2])
 	}
 	return result
 }
