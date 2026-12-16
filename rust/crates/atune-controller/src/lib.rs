@@ -7,3 +7,12 @@
 //! - `response` 与 `extract` 提供统一响应与请求参数解析。
 pub mod atunemanage;
 pub mod extract;
+pub mod response;
+pub mod runresult;
+pub mod task;
+pub mod tune;
+
+#[cfg(test)]
+pub mod tests;
+
+pub use response::{fail, success};
