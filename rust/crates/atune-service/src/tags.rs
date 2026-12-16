@@ -27,3 +27,12 @@ pub fn get_tags() {
         client.on_get_tags(tag_callback());
     }
 }
+
+pub fn get_tags_with(client: &PluginClient, uuids: &[String]) -> Vec<Tag> {
+    client.get_tags(uuids.to_vec())
+}
+
+pub fn install_tag_callback(client: PluginClient) {
+    client.on_get_tags(tag_callback());
+    set_global_client(client);
+}
