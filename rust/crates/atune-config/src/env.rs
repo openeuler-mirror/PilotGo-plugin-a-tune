@@ -14,3 +14,18 @@ pub fn apply_env(mut cfg: ServerConfig) -> ServerConfig {
         if let Ok(port) = value.parse::<u16>() {
             cfg.mysql.port = port;
         }
+    }
+    if let Ok(value) = env::var("ATUNE_MYSQL_USER") {
+        cfg.mysql.user = value;
+    }
+    if let Ok(value) = env::var("ATUNE_MYSQL_PASSWORD") {
+        cfg.mysql.password = value;
+    }
+    if let Ok(value) = env::var("ATUNE_MYSQL_DATABASE") {
+        cfg.mysql.database = value;
+    }
+    if let Ok(value) = env::var("ATUNE_LOG_LEVEL") {
+        cfg.log.level = value;
+    }
+    cfg
+}
