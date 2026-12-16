@@ -13,3 +13,17 @@ impl TensorflowTrainApp {
             "cd /tmp/tune/tensorflow_train && sh prepare.sh",
             "cd /tmp/tune/tensorflow_train && atune-adm tuning --project tensorflow_train --detail tensorflow_train_client.yaml",
             "cd /tmp/tune/tensorflow_train && atune-adm tuning --restore --project tensorflow_train",
+        )
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::TensorflowTrainApp;
+
+    #[test]
+    fn info_is_valid() {
+        let info = TensorflowTrainApp.info();
+        assert!(!info.tune_name.is_empty());
+    }
+}
