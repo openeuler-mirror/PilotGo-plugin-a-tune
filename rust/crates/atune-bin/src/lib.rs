@@ -7,3 +7,12 @@
 //! - `bootstrap` 完成各项初始化。
 //! - `signal` 监听 SIGINT/SIGTERM/SIGQUIT。
 //! - `shutdown` 处理注销与资源释放。
+//! - `runtime` 编排整个启动与运行流程。
+pub mod bootstrap;
+pub mod cli;
+pub mod runtime;
+pub mod shutdown;
+pub mod signal;
+
+pub use cli::Cli;
+pub use runtime::run;
