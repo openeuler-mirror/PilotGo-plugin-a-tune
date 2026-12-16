@@ -13,3 +13,17 @@ impl CompressExceptApp {
             "cd /tmp/tune/compress_Except_example && sh prepare.sh enwik8.zip",
             "cd /tmp/tune/compress_Except_example && atune-adm tuning --project compress_Except_example --detail compress_Except_example_client.yaml",
             "cd /tmp/tune/compress_Except_example && atune-adm tuning --restore --project compress_Except_example",
+        )
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::CompressExceptApp;
+
+    #[test]
+    fn info_is_valid() {
+        let info = CompressExceptApp.info();
+        assert!(!info.tune_name.is_empty());
+    }
+}
