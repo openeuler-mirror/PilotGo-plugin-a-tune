@@ -20,3 +20,14 @@ pub fn default_components() -> Vec<AppComponent> {
         AppComponent::new("my-table", "MyTable", "@/components/table.vue"),
         AppComponent::new("my-button", "MyButton", "@/components/myButton.vue"),
     ]
+}
+
+pub fn locale() -> &'static str {
+    "element-plus/es/locale/lang/zh-cn"
+}
+
+pub fn mount_target() -> &'static str {
+    "#app"
+}
+
+pub fn app_css() -> &'static str {
