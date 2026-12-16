@@ -32,3 +32,14 @@ pub fn get_extentions() -> Vec<Extention> {
 
 pub fn machine_extentions() -> Vec<Extention> {
     get_extentions()
+        .into_iter()
+        .filter(|item| item.ext_type == ExtentionType::Machine)
+        .collect()
+}
+
+pub fn page_extentions() -> Vec<Extention> {
+    get_extentions()
+        .into_iter()
+        .filter(|item| item.ext_type == ExtentionType::Page)
+        .collect()
+}
