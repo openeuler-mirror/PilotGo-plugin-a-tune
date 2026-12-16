@@ -21,3 +21,14 @@ pub fn get_extentions() -> Vec<Extention> {
             url: "/task".to_string(),
             permission: "plugin.atune.page/menu".to_string(),
         },
+        Extention {
+            ext_type: ExtentionType::Page,
+            name: "调优模板".to_string(),
+            url: "/template".to_string(),
+            permission: "plugin.atune.page/menu".to_string(),
+        },
+    ]
+}
+
+pub fn machine_extentions() -> Vec<Extention> {
+    get_extentions()
