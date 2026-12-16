@@ -26,3 +26,12 @@ pub fn mount_selector() -> &'static str {
 
 pub fn plugin_base() -> &'static str {
     "/plugin/atune/"
+}
+
+pub fn history_base(runtime_value: Option<&str>) -> String {
+    runtime_value.unwrap_or("/").to_string()
+}
+
+pub fn step_names() -> Vec<&'static str> {
+    bootstrap_steps().into_iter().map(|step| step.action).collect()
+}
