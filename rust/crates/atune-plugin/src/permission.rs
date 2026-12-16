@@ -8,3 +8,13 @@ pub struct Permission {
     #[serde(rename = "Operate")]
     pub operate: String,
 }
+
+impl Permission {
+    pub fn new(resource: &str, operate: &str) -> Self {
+        Self { resource: resource.to_string(), operate: operate.to_string() }
+    }
+
+    pub fn key(&self) -> String {
+        format!("{}/{}", self.resource, self.operate)
+    }
+}
